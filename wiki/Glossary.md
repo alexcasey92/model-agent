@@ -18,7 +18,7 @@ Definitions for terms used throughout the M&A Skill Stack.
 
 **Cross-Sell Retention Uplift** — A visible, scenario-toggleable parameter in Control_Toggle that adjusts cross-sell customer retention rates relative to standalone curves. Set by the Corp Dev Manager per deal based on current Acquirer multi-product retention data. Zeroed when Synergy Switch is OFF or when empirical channel-specific data exists in the Calibration tab.
 
-**Cross-sell Base** — The Acquirer installed customer base used for synergy modeling. Deal-specific — could be [Core Product] subscribers, Credit Karma members, Mailchimp accounts, TurboTax filers, or ProTax preparer accounts.
+**Cross-sell Base** — The Acquirer installed customer base used for synergy modeling. Deal-specific — could be subscribers of any Acquirer product line. Get the specific base from the Corp Dev Manager during deal intake.
 
 **Cube** — Raw customer-level data file (typically 100K–1M rows) sourced from the data room or target company management. Input to Phase 0.5. Contains individual customer records with activation dates, revenue, product usage, and segment attributes.
 

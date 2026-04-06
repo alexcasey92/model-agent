@@ -51,12 +51,12 @@ The single source of truth for all model assumptions. Every hardcoded input in t
 - **Display Currency** (Row 4): Native currency of seller model. USD for US targets, GBP/EUR/etc. for international.
 - **Period View Toggle** (Row 5): FY (Acquirer Aug–Jul) or CY (seller native). Controls display labels only — underlying data is always stored in both bases.
 - **Time & Deal Parameters**: Close date, stub months, forecast horizon, first full FY post-close.
-- **Synergy Parameters**: Acquirer cross-sell base definition (deal-specific — could be [Core Product] subscribers, Credit Karma users, Mailchimp accounts, TurboTax filers, etc.), penetration rates (per scenario), base size, growth rate, gross margin assumption, volume driver assumptions (deposits, spend, subscriptions, leads, etc.). All linked from here to Synergy_Forecast.
+- **Synergy Parameters**: Acquirer cross-sell base definition (deal-specific — could be core product subscribers, secondary platform users, adjacent product accounts, etc.), penetration rates (per scenario), base size, growth rate, gross margin assumption, volume driver assumptions (deposits, spend, subscriptions, leads, etc.). All linked from here to Synergy_Forecast.
 - **Standalone Parameters**: Summary of seller model's key metrics — customer count, revenue, GP, growth trajectory. These are *display-only summaries* that reference the seller model; they don't drive calculations.
 - **Rate Sensitivity**: SOFR (or equivalent rate) override toggle, manual rate input, basis-point shock. Only relevant for rate-sensitive business models (deposits, lending).
 - **Segment Mix Override**: Toggle to override seller's segment projections with manual assumptions. Useful when seller's mix assumptions are questionable.
 - **Incremental Business Line Toggles**: Individual ON/OFF switches for each of the seller's product lines. Allows IC to evaluate the deal with/without speculative revenue streams.
-- **Acquirer Expense Allocation**: Org mapping (deal-specific — could be SBSG, PTG, CG, etc.), integration cost source toggle (detailed vs. % of revenue), integration window (8Q standard), retention RSU duration (3yr standard), deal costs treatment (GAAP-only, acct 80016).
+- **Acquirer Expense Allocation**: Org mapping (deal-specific — maps to Acquirer's business unit structure), integration cost source toggle (detailed vs. % of revenue), integration window (8Q standard), retention RSU duration (3yr standard), deal costs treatment (GAAP-only, acct 80016).
 - **Synergy OpEx Parameters**: Toggle between three modes — (0) 100% GP→EBITDA passthrough, (1) % of synergy revenue, (2) headcount-driven. Mode 0 for early-stage analysis, switch to 1 or 2 as integration planning matures.
 - **Deal Dashboard**: Live summary pulling from Detailed_PL — revenue, GP, EBITDA, BU Impact, UFCF, customer metrics, per-customer economics. This is the "at a glance" panel that should match the IC deck's key metrics exactly.
 - **Model Information Block**: Version, date, currency, FY definition, tab count, author, source model reference.
@@ -80,7 +80,7 @@ The monthly-granularity cross-sell revenue engine. This is where the actual syne
 
 **Required Sections**:
 - **Assumptions Block**: All inputs linked to Control_Toggle. No hardcoded values.
-- **Monthly Customer Build**: Acquirer installed base (deal-specific — e.g., [Core Product] subscribers, CK users, Mailchimp accounts) × penetration rate × synergy switch = synergy customers per month. Penetration rates ramp according to the scenario-dependent schedule from Control_Toggle. Typically 55+ columns covering the post-close forecast horizon.
+- **Monthly Customer Build**: Acquirer installed base (deal-specific — e.g., core product subscribers, secondary platform users) × penetration rate × synergy switch = synergy customers per month. Penetration rates ramp according to the scenario-dependent schedule from Control_Toggle. Typically 55+ columns covering the post-close forecast horizon.
 - **Monthly Revenue Build by Product**: For each cross-sellable product, compute at the monthly level: synergy customers × deal-specific volume driver (deposits, spend, subscriptions, ad impressions, leads, seats, transactions) × take rate or unit price = revenue. Monthly granularity captures seasonality, ramp timing, and the precise CY-to-FY aggregation required by Dynamic_Time.
 - **Monthly Synergy GP**: Revenue × synergy margin assumption, computed monthly.
 - **Monthly Synergy OpEx** (if toggled on): S&M, R&D, G&A allocations against synergy revenue, monthly.
@@ -612,7 +612,7 @@ These questions are additive to the universal checklist in Part C2. Apply this m
 
 **D. Cross-Sell / Synergy Mechanics (Acquirer Deals)**
 
-18. **Addressable base definition**: How is the Acquirer SAM (serviceable addressable market) defined? Which product user bases are included ([Core Product], Mailchimp, Credit Karma, TurboTax, etc.)? How are mutual/overlapping users deduplicated? (Finish reference: [Core Product] paid users + Mailchimp, deduplicated for mutual users → total SBSG paid users → assumed SAM within ICP.)
+18. **Addressable base definition**: How is the Acquirer SAM (serviceable addressable market) defined? Which product user bases are included? How are mutual/overlapping users deduplicated? (Example from a prior deal: core product paid users + secondary platform, deduplicated for mutual users → total paid users → assumed SAM within ICP.)
 
 19. **Attach rate model**: Is cross-sell penetration modeled via an **attach rate** (% of addressable base converted per period), a **CAC/spend model** (marketing budget → logos via cost-per-acquisition), or both? The recommended approach is to model both mechanisms and allow them to be toggled independently. (Finish reference: organic cross-sell via attach rate on the ecosystem base, plus paid cross-sell via marketing spend.)
 

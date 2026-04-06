@@ -1,6 +1,6 @@
-# Rhino style memory
+# Corporate design system style memory
 
-Source archive: `/Users/alex/Library/Mobile Documents/com~apple~CloudDocs/rhino_agent_master_v6.zip`
+Source archive: (prior deal chart package)
 
 ## Extracted primitives
 
@@ -26,18 +26,18 @@ Source archive: `/Users/alex/Library/Mobile Documents/com~apple~CloudDocs/rhino_
 ## Port decisions for the workflow demo
 
 - Use `#236CFF` as the single dominant accent.
-- Use Rhino neutrals for body copy, borders, and muted states:
+- Use corporate design system neutrals for body copy, borders, and muted states:
   - text `#333333`
   - muted text `#6B6C72`
   - notes `#999999`
   - borders `#D9D9D9`
-- Keep warning/error states aligned to Rhino chart accents:
+- Keep warning/error states aligned to corporate design system chart accents:
   - warning `#FF8000`
   - critical `#E63946`
 - Preserve the paired structure of narrative + evidence on each phase screen rather than using a purely decorative animation shell.
-- Extracted Rhino fonts are stored in `src/assets/fonts/` for future app wiring or export.
-- Real Rhino chart images were removed from the demo package. The current charts are synthetic SVG components that preserve the visual language without retaining sensitive deal data.
+- Extracted corporate design system fonts are stored in `src/assets/fonts/` for future app wiring or export.
+- Real corporate design system chart images were removed from the demo package. The current charts are synthetic SVG components that preserve the visual language without retaining sensitive deal data.
 
 ## Known constraint
 
-- The workflow component imports the Rhino font files directly. That works in modern React bundlers that support asset imports. If this is moved into a different environment, the font-loading step may need to be adapted to that build system.
+- The workflow component imports the corporate design system font files directly. That works in modern React bundlers that support asset imports. If this is moved into a different environment, the font-loading step may need to be adapted to that build system.

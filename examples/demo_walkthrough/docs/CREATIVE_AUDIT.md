@@ -6,8 +6,8 @@
 - Replaced emojis with custom line icons so the demo reads as a product experience instead of a novelty animation.
 - Removed decorative glow, glass, and blinking-terminal effects in favor of white cards, thin borders, subtle motion, and cleaner hierarchy.
 - Reframed the story around leadership outcomes: risk surfaced, assumptions corrected, approvals locked, audit issues caught.
-- Ported Rhino-derived style primitives into the demo: `Inter`, `#236CFF`, `#6B6C72`, `#333333`, `#D9D9D9`, `#999999`, plus orange/red attention states.
-- Replaced copied Rhino deal charts with scrubbed interactive SVG charts so the presentation keeps the finance-native feel without carrying sensitive data.
+- Ported prior deal-derived style primitives into the demo: `Inter`, `#236CFF`, `#6B6C72`, `#333333`, `#D9D9D9`, `#999999`, plus orange/red attention states.
+- Replaced copied prior deal deal charts with scrubbed interactive SVG charts so the presentation keeps the finance-native feel without carrying sensitive data.
 
 ## Why this is stronger
 

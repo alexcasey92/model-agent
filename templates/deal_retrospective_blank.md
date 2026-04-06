@@ -69,7 +69,7 @@ Assumptions baked into the model during Phase 1 that IC, diligence, or subsequen
 
 | # | Assumption | Source | What Actually Happened | Impact |
 |---|-----------|--------|----------------------|--------|
-| 1 | [TODO: e.g., "QB penetration rate of 5% in Year 1"] | [TODO: Corp Dev Manager input / Agent default / Seller model] | [TODO: What the real number was or why it was wrong] | [TODO: Valuation impact if known] |
+| 1 | [TODO: e.g., "Cross-sell penetration rate of 5% in Year 1"] | [TODO: Corp Dev Manager input / Agent default / Seller model] | [TODO: What the real number was or why it was wrong] | [TODO: Valuation impact if known] |
 | 2 | [TODO] | [TODO] | [TODO] | [TODO] |
 
 ---

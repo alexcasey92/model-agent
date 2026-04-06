@@ -67,7 +67,7 @@ When a tab exceeds the scan limits, it is partially scanned and a truncation war
 
 ### Known Limitations
 
-- **Tested on two models**: Project Finish (56 tabs, 599K formulas, SaaS archetype) and iteratively debugged. The scripts will run on any `.xlsx` but keyword lists and classification heuristics may need expansion for archetypes not yet encountered.
+- **Tested on prior deal models** (including a 56-tab, 599K-formula SaaS model) and iteratively debugged. The scripts will run on any `.xlsx` but keyword lists and classification heuristics may need expansion for archetypes not yet encountered.
 - **Row/column cap**: Default 5,000 rows × 500 columns per tab. Large Payments/Deposits cohort models may need `--max-rows 10000`. The scripts warn when truncation occurs.
 - **No `.xlsm` macro analysis**: The scripts read formulas and values but do not execute or analyze VBA macros.
 - **openpyxl `max_row` / `max_column` can overcount**: openpyxl reports the maximum used row/column, which may include empty-but-formatted cells. This means dimensions can appear larger than the actual data range.
@@ -146,7 +146,7 @@ The `wiki/` directory contains GitHub Wiki pages. To publish to the wiki:
 
 ```bash
 # Clone the wiki repo (first time only)
-git clone github.example.com/alexcasey92/model-agent-build.wiki.git /tmp/wiki-staging
+git clone github.com/your-org/model-agent.wiki.git /tmp/wiki-staging
 
 # Sync wiki pages
 cp wiki/*.md /tmp/wiki-staging/

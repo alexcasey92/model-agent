@@ -12,7 +12,7 @@ Key acronyms used throughout: VDR (Virtual Data Room), BUC (Business Unit Contri
 ## Before You Start
 
 **You need:**
-- Access to this repo (`github.example.com/alexcasey92/model-agent-build`)
+- Access to this repo
 - One of: Claude Code, Cursor, or Claude App (Enterprise)
 - The seller model (Excel) from the advisor
 - Basic deal context: target name, what they do, which Acquirer BU is the buyer, economic archetype(s)
@@ -60,7 +60,7 @@ If you want an attachable fake deal for Planner rehearsal, use the repo-owned pa
 ### Claude Code
 
 ```bash
-git clone https://github.example.com/alexcasey92/model-agent.git
+git clone https://github.com/your-org/model-agent.git
 ```
 
 Point your project to the repo root. The Planner will find everything it needs.
@@ -80,10 +80,10 @@ Open a new conversation in your project. The first message should give the Plann
 > - **Codename**: [your codename]
 > - **Target**: [company name — will be scrubbed to codename in all outputs]
 > - **What they do**: [1–2 sentences]
-> - **Buyer BU**: [SBSG / PTG / CG / Cross-BU]
+> - **Buyer BU**: [Business Unit name or Cross-BU]
 > - **Seller's advisor**: [bank name]
 > - **Economic archetype(s)**: [SaaS / Payments / Deposits / Lending / Marketplace / Ad-Lead-Gen — can be multiple]
-> - **Cross-sell base**: [[Core Product] / Credit Karma / Mailchimp / TurboTax / ProTax — whichever installed base we'd sell into]
+> - **Cross-sell base**: [Acquirer product line — whichever installed base we'd sell into]
 > - **Customer cube available?**: [Yes / No]
 > - **Seller model attached**: [attach the Excel file]
 
@@ -178,7 +178,7 @@ Common (e.g., a fintech with both Payments and Deposits revenue). The Planner ha
 That's what input tiers are for. A Tier 3 input (sparse data) means Phase 0 will be short and Phase 1 will require more Corp Dev Manager input on assumptions. The system adapts.
 
 **"How do I give feedback on the skill stack?"**
-See [How to Give Feedback](wiki/How-to-Give-Feedback.md) for details. The fastest path: fill out the deal retrospective template after your deal, or post in the repo Discussions tab on GHE.
+See [How to Give Feedback](wiki/How-to-Give-Feedback.md) for details. The fastest path: fill out the deal retrospective template after your deal, or post in the repo Discussions tab.
 
 **"I'm getting errors / the agent is confused."**
 Check that you're on the latest version of the repo (`git pull`). Verify the Planner has access to `SKILL.md` and references. If the problem persists, reach out to Alex with the conversation export.

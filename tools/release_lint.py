@@ -139,7 +139,7 @@ def check_test_count(root, test_count, skip_count, results):
 
 
 def check_zip_structure(zip_path, results):
-    """Verify the archive's top-level directory is model-agent-build/."""
+    """Verify the archive's top-level directory is model-agent/."""
     if not os.path.exists(zip_path):
         results.append(("FAIL", f"Zip structure: {zip_path} not found"))
         return
@@ -149,13 +149,13 @@ def check_zip_structure(zip_path, results):
         if not names:
             results.append(("FAIL", "Zip structure: archive is empty"))
             return
-        bad = [n for n in names if not n.startswith("model-agent-build/")]
+        bad = [n for n in names if not n.startswith("model-agent/")]
         if bad:
             results.append(("FAIL",
-                f"Zip structure: {len(bad)} entries outside 'model-agent-build/' "
+                f"Zip structure: {len(bad)} entries outside 'model-agent/' "
                 f"(first: '{bad[0]}')"))
         else:
-            results.append(("PASS", "Zip structure: all entries under model-agent-build/"))
+            results.append(("PASS", "Zip structure: all entries under model-agent/"))
 
         # Check for .pytest_cache contamination
         pytest_cache = [n for n in names if ".pytest_cache" in n]
@@ -182,7 +182,7 @@ def check_blob_master_links(root, results):
             count += hits
 
     if count > 0:
-        results.append(("INFO", f"blob/master links: {count} found in wiki/ (expected on GHE)"))
+        results.append(("INFO", f"blob/master links: {count} found in wiki/ (expected on GitHub)"))
     else:
         results.append(("PASS", "blob/master links: none found in wiki/"))
 

@@ -12,7 +12,7 @@ Use its binaries directly if `node` and `npm` are not on your shell path.
 
 ## Commands
 
-From `/Users/alex/Documents/Playground/model-agent-build/examples/demo_walkthrough`:
+From `/Users/alex/Documents/Playground/model-agent/examples/demo_walkthrough`:
 
 ```bash
 PATH=/Users/alex/Documents/Playground/.local/node-v24.14.1-darwin-arm64/bin:$PATH npm install
@@ -36,7 +36,7 @@ To preview the built static app without Vite:
 - `npm install` completed successfully with the portable local Node toolchain.
 - `npm run build` completed successfully under Vite.
 - `npm run dev -- --host 127.0.0.1 --port 4173` started cleanly and returned `HTTP/1.1 200 OK`.
-- The current demo uses synthetic interactive charts, so no Rhino deal visuals are embedded in the served app.
+- The current demo uses synthetic interactive charts, so no real deal visuals are embedded in the served app.
 
 ## Why this helps
 

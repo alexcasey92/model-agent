@@ -36,7 +36,7 @@ When a new deal arrives, execute these five steps in order:
 - Codename (e.g., "a prior deal")
 - Target name and business description
 - Seller's advisor (investment bank, advisory firm, company-built, or other)
-- Acquirer BU mapping (SBSG, PTG, CG, or cross-BU)
+- Acquirer BU mapping (or cross-BU)
 - Expected close date and deal stage
 - Any supplemental files (CIMs, data room extracts, management presentations)
 
@@ -48,7 +48,7 @@ When a new deal arrives, execute these five steps in order:
 - Marketplace / Platform
 - Ad / Lead-Gen
 
-**Step 3 — Identify the cross-sell base.** The Acquirer installed base for synergy modeling is deal-specific. Do not assume [Core Product]. Could be any of: [Core Product] subscribers, Credit Karma members, Mailchimp accounts, TurboTax filers, ProTax preparer accounts. Get this from the Corp Dev Manager.
+**Step 3 — Identify the cross-sell base.** The Acquirer installed base for synergy modeling is deal-specific. Do not assume any single product. The cross-sell base could be subscribers of any Acquirer product line. Get this from the Corp Dev Manager.
 
 **Step 4 — Classify input material.** Determine the tier:
 - **Tier 1**: Full seller model (15–55+ tabs, detailed forecast engine, bottoms-up revenue build)
@@ -167,7 +167,7 @@ Read `references/agent_patterns.md` for the full pattern library. Quick referenc
 Before writing the handoff, run a self-assessment against every deliverable produced this session. This is not optional — the session that built the work knows where the shortcuts are better than any receiving session will. Answer four questions per deliverable:
 
 1. **Pragmatism over robustness**: Where did you choose "good enough" over correct? What would you do differently with unlimited context/compute?
-2. **Deal-specific assumptions**: What assumptions came from a prior deal/Crown/Finish data shapes rather than generalizable logic? Would this break on a target with different data?
+2. **Deal-specific assumptions**: What assumptions came from prior deal data shapes rather than generalizable logic? Would this break on a target with different data?
 3. **Unhandled edge cases**: What did you think about but decide not to handle? What inputs would produce wrong output?
 4. **Implicit knowledge gaps**: Where would a fresh session reading only the deliverables — not having watched you build them — misunderstand your intent or miss context you hold in-session?
 

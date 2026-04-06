@@ -238,7 +238,7 @@ def compute_whale_overlap(
 ) -> dict:
     """
     Identify top N% logos by each metric and compute overlap matrix.
-    Rhino finding: GP whales ∩ treasury whales = only 23%.
+    Prior deal finding: GP whales ∩ treasury whales = only 23%.
     """
     if status_col and status_col in df.columns:
         active = df[df[status_col] == True]

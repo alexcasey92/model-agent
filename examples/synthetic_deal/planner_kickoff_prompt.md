@@ -3,7 +3,7 @@ I'm starting a new synthetic test deal. Here are the parameters:
 - **Codename**: Project Aurora
 - **Target**: LumenFlow
 - **What they do**: Synthetic SMB SaaS platform for field-service businesses with subscription revenue, modest seat expansion, and improving gross margin.
-- **Buyer BU**: SBSG
+- **Buyer BU**: Business Unit A
 - **Seller's advisor**: Synthetic Advisory Partners
 - **Economic archetype(s)**: SaaS / Subscription
 - **Cross-sell base**: [Core Product]

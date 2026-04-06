@@ -845,7 +845,7 @@ def assess_temporal_coverage(df: pd.DataFrame, schema: dict) -> dict:
 def test_activity_flag(df: pd.DataFrame, schema: dict) -> dict:
     """
     Test whether status/activity flags are point-in-time or retroactively stamped.
-    The Rhino lesson: ACTIVE_LOGO was static across all months per logo.
+    Prior deal lesson: ACTIVE_LOGO was static across all months per logo.
     """
     status_cols = schema.get("status", [])
     id_col = schema["identifier"][0] if schema["identifier"] else None

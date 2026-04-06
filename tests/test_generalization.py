@@ -7,7 +7,7 @@ archetypes the tools were NOT built on (marketplace, lending, opaque
 column names, minimal data). Tests for graceful degradation rather
 than perfect output.
 
-The bar is NOT "does it produce the same quality as Rhino/Finish?"
+The bar is NOT "does it produce the same quality as prior deals?"
 The bar IS:
   1. Does it run without crashing?
   2. Does it classify most columns reasonably?

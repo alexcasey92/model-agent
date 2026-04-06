@@ -15,7 +15,7 @@ Nothing in this folder is derived from a real deal.
 
 - Codename: Project Aurora
 - Target: LumenFlow
-- Buyer BU: SBSG
+- Buyer BU: Business Unit A
 - Advisor: Synthetic Advisory Partners
 - Archetype: SaaS / Subscription
 - Cross-sell base: [Core Product]

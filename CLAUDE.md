@@ -6,7 +6,7 @@
 
 A domain-specific M&A skill stack for Acquirer Corp Dev. It codifies the deal workflow — seller model interrogation through CEO-ready model and deck — into structured instruction docs, Python tools, and reference files that AI agents follow across separate sessions.
 
-This is **not** a framework, not a library, not an open-source project. It's an internal tool for one team. The primary user is Alex Casey (Manager, Corp Dev) who orchestrates agents through this system. Key acronyms: VDR, BU Impact, DCF, WACC, PGR — see `wiki/Glossary.md` for definitions.
+This is **not** a framework, not a library. It's a domain-specific tool for a Corp Dev team. The primary user is the Corp Dev Manager who orchestrates agents through this system. Key acronyms: VDR, BU Impact, DCF, WACC, PGR — see `wiki/Glossary.md` for definitions.
 
 ## Repo Layout
 
@@ -34,7 +34,7 @@ wiki/                  ← Getting Started, Glossary, How-to-Give-Feedback
 
 This file is the canonical onboarding doc for agent sessions. Human operators should start from [README.md](README.md).
 
-The canonical artifact is the **zip file** (`model-agent-v1_3_22.zip`). Claude.ai sessions start by uploading the zip. Claude Code handles GitHub Enterprise pushes. They must stay in sync — if they diverge, the most recently tested zip is authoritative.
+The canonical artifact is the **zip file** (`model-agent-v1_3_22.zip`). Claude.ai sessions start by uploading the zip. Claude Code handles pushes. They must stay in sync — if they diverge, the most recently tested zip is authoritative.
 
 **Typical deal flow:** NDA signed → VDR files downloaded → seller model uploaded to agent → Phase 0 → Phase 0.5 (conditional) → Phase 1 → Phase 2 (planned — instructions not yet shipped) → Phase 3 → CEO approval. For safe process rehearsal, use the repo-owned synthetic pack in `examples/synthetic_deal/`.
 
@@ -88,6 +88,6 @@ Current version: **v1.3.23** (2026-03-30). 173 passed, 2 skipped (optional engin
 - Phase 0.5 eval only: `python tools/eval/run_phase05_eval.py --manifest tools/eval/fixtures/phase05_seed_manifest.json --output-dir ../eval_output`
 - All changes must pass the full test suite before creating a new zip
 - Version bumps touch: COMPATIBILITY.md (header + footer), README.md version table, SKILL.md compatibility string + decision count, phase_orchestration.md footer, CHANGELOG.md, wiki/Home.md (version + test count + decision count), wiki/Getting-Started.md (version string)
-- **Wiki links:** `wiki/*.md` files use `../blob/master/` relative paths. These resolve on GitHub Enterprise but NOT in zip-uploaded Claude.ai sessions. This is expected — wiki is a GHE-native feature. In zip sessions, navigate files by path instead.
+- **Wiki links:** `wiki/*.md` files use `../blob/master/` relative paths. These resolve on GitHub but NOT in zip-uploaded Claude.ai sessions. In zip sessions, navigate files by path instead.
 - New locked decisions append to `locked_decisions.md` with sequential numbering, provenance, and date
 - The CHANGELOG reconstructs session work — each entry should capture what changed, why, and what was tested

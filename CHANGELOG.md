@@ -155,10 +155,10 @@ v1.3.23 entry below.
 
 ## [v1.3.19] — 2026-03-29
 
-### Changed — GHE Readiness Remediation (Codex GHE audit of v1.3.18, five blockers)
+### Changed — Readiness Remediation (Codex audit of v1.3.18, five blockers)
 
-- **[BLOCKER] Removed deal-specific examples**: Deleted `examples/handoff_planner5_rhino.md` and `handoff_planner7_rhino.md` (contained real target identity and financials). Replaced with `examples/handoff_example_generic.md` using fictional target. Scrubbed all "Rhino" / "Rho" references from README and CLAUDE.md.
-- **[BLOCKER] Unified onboarding paths**: Two canonical paths — zip artifact for agent sessions (CLAUDE.md), repo clone for human onboarding (README/QUICKSTART). Fixed clone URL to `model-agent-build.git`. Added Option A/B structure to Claude App setup.
+- **[BLOCKER] Removed deal-specific examples**: Deleted deal-specific example handoffs (contained real target identity and financials). Replaced with `examples/handoff_example_generic.md` using fictional target. Scrubbed deal codename references from README and CLAUDE.md.
+- **[BLOCKER] Unified onboarding paths**: Two canonical paths — zip artifact for agent sessions (CLAUDE.md), repo clone for human onboarding (README/QUICKSTART). Fixed clone URL. Added Option A/B structure to Claude App setup.
 - **[BLOCKER] Phase 2 marked as planned**: All Phase 2 references now explicitly say "planned but not yet included in this release."
 - **[BLOCKER] Test count metadata corrected**: All surfaced docs updated to match actual test output (118 passed, 2 skipped in review env).
 - **[BLOCKER] .pytest_cache exclusion**: Added to release_lint zip contamination check.
@@ -171,11 +171,11 @@ v1.3.23 entry below.
 
 ## [1.3.18] — 2026-03-29
 
-### Fixed — Identifier Demotion + Release Tooling + GHE Readiness
+### Fixed — Identifier Demotion + Release Tooling + Repo Readiness
 
 - **[P2] Decision #46 — Protected identifier patterns**: `classify_columns()` no longer demotes canonical identifier column names (`customer_id`, `account_id`, `*_id`, etc.) to segment at low cardinality. Ambiguous partial matches (e.g., `loan_type` matching "loan") are still demoted. Small-panel cubes (≤50 logos) now pass intake without schema overrides.
 - **Release lint script**: New `tools/release_lint.py` validates version strings, decision counts, and zip structure across all surfaced docs before packaging. Catches the class of P2/P3 doc-drift bugs that Codex has flagged in three consecutive cycles.
-- **GHE readiness**: Added `.gitignore`, wiki link documentation in CLAUDE.md, error classification reference stub, eval framework design stub.
+- **Repo readiness**: Added `.gitignore`, wiki link documentation in CLAUDE.md, error classification reference stub, eval framework design stub.
 - 8 new tests (4 identifier protection + 4 release lint). Total: 118 tests (2 skipped).
 - Locked decision #46. Total: 46 locked decisions.
 
@@ -229,7 +229,7 @@ Ran the v1.3.14 zip + handoff through Codex (o3, xHigh) as an independent audit.
 
 ### Added — Seller P&L Value Extraction
 
-- **`tools/phase0/pl_extractor.py`**: New Phase 0 tool that opens a seller model with `data_only=True`, auto-detects P&L tabs (dual scoring: tab name heuristics + row content matching), matches revenue/COGS/GP rows via general keyword patterns, detects period columns (monthly, quarterly, annual, A/E labels), and outputs `seller_pl.json` for cube reconciliation. Monthly sources produce JSON directly compatible with `cube_ingest.py --seller-pl`; annual/quarterly sources require manual redistribution to monthly keys. Also outputs `pl_extraction_report.md` with confidence-tagged mappings, units detection, ambiguity warnings, and a human review checklist. Supports `--tab` for explicit tab selection and `--list-tabs` for candidate enumeration. Designed with general heuristics (not deal-specific) to avoid overfitting to Rhino/Crown patterns.
+- **`tools/phase0/pl_extractor.py`**: New Phase 0 tool that opens a seller model with `data_only=True`, auto-detects P&L tabs (dual scoring: tab name heuristics + row content matching), matches revenue/COGS/GP rows via general keyword patterns, detects period columns (monthly, quarterly, annual, A/E labels), and outputs `seller_pl.json` for cube reconciliation. Monthly sources produce JSON directly compatible with `cube_ingest.py --seller-pl`; annual/quarterly sources require manual redistribution to monthly keys. Also outputs `pl_extraction_report.md` with confidence-tagged mappings, units detection, ambiguity warnings, and a human review checklist. Supports `--tab` for explicit tab selection and `--list-tabs` for candidate enumeration. Designed with general heuristics (not deal-specific) to avoid overfitting to prior deal patterns.
 - **`tests/test_pl_extractor.py`** (33 tests): Covers period normalization (13 tests), tab name scoring (6 tests), tab identification on synthetic workbooks (3 tests), period detection (2 tests), and full extraction pipeline (9 tests) including standard monthly, annual, ambiguous multi-tab, explicit tab override, indented labels, and JSON format compatibility with `reconcile_to_pl`.
 - Locked decision #42: `pl_extractor.py` is a separate tool from `workbook_scanner.py` (different data mode — values vs. formulas — and different cognitive role in the workflow).
 - Total test count: 91 (58 existing + 33 new).
@@ -324,7 +324,7 @@ Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice,
 - `tools/phase05/cube_output.py` (931 lines) — Step 6: Output Assembly. Assumption validation pairs, Calibration tab (Excel via openpyxl), Cube Analysis Report (9-section markdown). Reads all upstream JSON reports. Validation pair evaluation with tolerance thresholds and aggressive flags.
 - `tests/conftest.py` (262 lines) — 6 synthetic cube generators (SaaS monthly, Payments deposits, wide-format, minimal, large-scale, edge-case).
 - `tests/test_unit.py` (313 lines) — 23 unit tests covering column classification, grain detection, churn derivation, parametric fit, segmentation, dual LTV, concentration, native type conversion.
-- `tests/test_generalization.py` (280 lines) — 21 generalization tests verifying tools handle archetype-agnostic inputs (non-Rhino/Finish data shapes, mixed column types, missing fields).
+- `tests/test_generalization.py` (280 lines) — 21 generalization tests verifying tools handle archetype-agnostic inputs (varied data shapes, mixed column types, missing fields).
 
 ### Changed
 - `tools/phase05/cube_ingest.py`: Refactored column classification to output `classification_detail` field in profile JSON (used by cube_output.py Section 10 Schema Mapping Appendix).
@@ -358,8 +358,8 @@ Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice,
 
 ### Added — Pipeline Process Improvements (from adversarial/reflective prompt review)
 - **Pre-Handoff Red Team Protocol** (SKILL.md §6, handoff templates, planner_handoff_blank): Mandatory self-assessment before every Planner handoff. Four questions per deliverable: pragmatism shortcuts, deal-specific assumptions, unhandled edge cases, implicit knowledge gaps. New `## RED TEAM SELF-ASSESSMENT` section in both handoff templates. Enforcement: SKILL instruction + template fields + quality guidance.
-- **Context Budget Planning** (agent_patterns.md §7): Proactive session load estimation before dispatch. Dispatch payload baseline table (measured token counts per phase), work product cost estimates calibrated from Rhino/Crown, pre-dispatch budget check with 70%/85% decision thresholds, pre-planned split points by phase. Added to SKILL.md §5 as quick reference.
-- **Analysis Availability Matrix** (phase05_cube_instructions.md, between Step 0 and Step 1): Graceful degradation framework for cubes that don't match Rhino/Finish data shapes. Four lookup tables: by grain type, by column availability, by scale, by temporal depth. Explicit ✅/⚠️/⛔ indicators per analysis step. Degradation protocol: document, flag for Phase 1, proceed with available steps, report to Planner. Added data shape awareness note to SKILL.md Phase 0.5 dispatch.
+- **Context Budget Planning** (agent_patterns.md §7): Proactive session load estimation before dispatch. Dispatch payload baseline table (measured token counts per phase), work product cost estimates calibrated from prior deals, pre-dispatch budget check with 70%/85% decision thresholds, pre-planned split points by phase. Added to SKILL.md §5 as quick reference.
+- **Analysis Availability Matrix** (phase05_cube_instructions.md, between Step 0 and Step 1): Graceful degradation framework for cubes that don't match prior deal data shapes. Four lookup tables: by grain type, by column availability, by scale, by temporal depth. Explicit ✅/⚠️/⛔ indicators per analysis step. Degradation protocol: document, flag for Phase 1, proceed with available steps, report to Planner. Added data shape awareness note to SKILL.md Phase 0.5 dispatch.
 - **IC Simulation Agent** (phase_orchestration.md, SKILL.md, agent_patterns.md): Optional post-Phase 3 analytical stress test. New "Challenging" cognitive mode — tests persuasiveness, not mechanical correctness. Full prompt template, three-tier severity framework (DEAL-LEVEL / VALUATION-LEVEL / DILIGENCE-LEVEL), dispatch checklist, Planner review protocol. Added to mode definitions, naming scope table, and enforcement examples.
 - **Comprehension Check / Drift Detection** (handoff_templates.md, agent_dispatch_blank.md, SKILL.md §5): `## FIRST ACTION — Comprehension Check` section in all agent handoff templates. Agents restate task/inputs/outputs/scope boundaries in two paragraphs before building. Corp Dev Manager confirms before work begins. Planner-side drift signal guidance in Field Guidance section. agent_dispatch_blank.md renumbered (now 10 sections).
 
@@ -376,10 +376,10 @@ Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice,
 
 ### Added
 - `tools/shared/excel_reader.py` — Safe openpyxl wrapper and audit toolkit. DualWorkbook (formula + value views), IB color standard compliance checks, cross-tab reconciliation helpers, CHOOSE() formula discovery, labeled row extraction, sheet scanning with configurable limits. CLI modes: scan, errors, choose, colors. Consolidates patterns from Phase 0 tools and Phase 3 audit code.
-- `tools/phase05/cube_ingest.py` — Phase 0.5 Steps 0–1: Cube Intake & Data Quality Assessment. File profiling, column auto-classification (10 analytical categories via keyword heuristics), grain detection (logo×month, wide-format, transaction-level, snapshot), type coercion with corruption tracking, SHA-256 fingerprint, row cleaning, missing value assessment, segment distribution with thin-segment flags, temporal coverage analysis, Rhino-pattern activity flag retroactive stamping detection, outlier scan (flagged, not removed). Outputs `cube_profile.json` + `schema.json`. Evaluates all Step 0 + Step 1 acceptance gates from the instruction doc.
+- `tools/phase05/cube_ingest.py` — Phase 0.5 Steps 0–1: Cube Intake & Data Quality Assessment. File profiling, column auto-classification (10 analytical categories via keyword heuristics), grain detection (logo×month, wide-format, transaction-level, snapshot), type coercion with corruption tracking, SHA-256 fingerprint, row cleaning, missing value assessment, segment distribution with thin-segment flags, temporal coverage analysis, retroactive activity flag stamping detection, outlier scan (flagged, not removed). Outputs `cube_profile.json` + `schema.json`. Evaluates all Step 0 + Step 1 acceptance gates from the instruction doc.
 
 ### Changed
-- `templates/risk_register_blank.md` — Populated with five-category framework (Revenue Methodology, Customer/Volume, Margin/Unit Economics, Rate/External, Internal Consistency), archetype-specific risk patterns from Rhino/Finish, Data Room Requests tracker, and Phase 0.5 Readiness Assessment section. No longer blank.
+- `templates/risk_register_blank.md` — Populated with five-category framework (Revenue Methodology, Customer/Volume, Margin/Unit Economics, Rate/External, Internal Consistency), archetype-specific risk patterns from prior deals, Data Room Requests tracker, and Phase 0.5 Readiness Assessment section. No longer blank.
 - `tools/shared/README.md` — excel_reader.py documented with CLI usage, importable functions, and design decisions
 - `tools/phase05/README.md` — Updated from scaffold to full documentation of cube_ingest.py + planned tools roadmap (Steps 2–6)
 - `tools/README.md` — Shared Utilities and Phase 0.5 sections updated
@@ -392,7 +392,7 @@ Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice,
 ## [1.3.6] — 2026-03-27
 
 ### Added
-- `instructions/phase3_audit_instructions.md` — Phase 3 Audit Instructions (v1.0). Two-tier audit architecture: Tier 1 Continuous Audit Library (7 modular check suites that run after every meaningful model change) and Tier 2 Terminal IC Audit (deep formula audit, structural stress testing, calibration validation, narrative audit). Features: per-suite independence (run full suite or targeted subset), pre-meeting and post-iteration audit protocols, remediation dispatch with scoped re-audit, Tier 1/Tier 2 report templates, openpyxl code patterns for font color checks / reconciliation / scenario cycling. Appendix A: 14 common audit findings from Rhino and Finish. Appendix B: trigger-to-suite dispatch guide.
+- `instructions/phase3_audit_instructions.md` — Phase 3 Audit Instructions (v1.0). Two-tier audit architecture: Tier 1 Continuous Audit Library (7 modular check suites that run after every meaningful model change) and Tier 2 Terminal IC Audit (deep formula audit, structural stress testing, calibration validation, narrative audit). Features: per-suite independence (run full suite or targeted subset), pre-meeting and post-iteration audit protocols, remediation dispatch with scoped re-audit, Tier 1/Tier 2 report templates, openpyxl code patterns for font color checks / reconciliation / scenario cycling. Appendix A: 14 common audit findings from prior deals. Appendix B: trigger-to-suite dispatch guide.
 
 ### Changed
 - README: `instructions/` row updated, Claude App upload list updated, Contributing paragraph updated, Mermaid diagram Phase 3 node updated, v1.3.6 in version history
@@ -408,7 +408,7 @@ Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice,
 ## [1.3.5] — 2026-03-27
 
 ### Added
-- `instructions/phase05_cube_instructions.md` — Phase 0.5 Cube Analysis Agent Instructions (v1.1). Dispatch-ready instruction doc for the conditional customer cube analysis phase. 6-step analysis order with per-step acceptance gates. Features: schema-agnostic column classification, wide-format cube support (SaaS billing exports), three retention derivation paths, SaaS MRR waterfall decomposition with GDR/NDR, between-months marginal retention, NRR methodology variants, multi-dimensional retention (12+ segment axes), dual LTV methodology with overstatement trap detection, plan/tier migration analysis, two-layer output architecture, scale patterns for 20K–5M+ row cubes. Appendix A: 8 failure modes from Rhino and Finish. Appendix D SaaS Extension expanded from Project Finish cube analysis (v1.1).
+- `instructions/phase05_cube_instructions.md` — Phase 0.5 Cube Analysis Agent Instructions (v1.1). Dispatch-ready instruction doc for the conditional customer cube analysis phase. 6-step analysis order with per-step acceptance gates. Features: schema-agnostic column classification, wide-format cube support (SaaS billing exports), three retention derivation paths, SaaS MRR waterfall decomposition with GDR/NDR, between-months marginal retention, NRR methodology variants, multi-dimensional retention (12+ segment axes), dual LTV methodology with overstatement trap detection, plan/tier migration analysis, two-layer output architecture, scale patterns for 20K–5M+ row cubes. Appendix A: 8 failure modes from prior deals. Appendix D SaaS Extension expanded from prior SaaS deal cube analysis (v1.1).
 
 ### Changed
 - README: `instructions/` row updated, Claude App upload list updated, Contributing paragraph updated, v1.3.5 in version history
@@ -421,7 +421,7 @@ Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice,
 ## [1.3.4] — 2026-03-26
 
 ### Added
-- `instructions/phase1_payments_builder.md` — Phase 1 Builder Instructions for Payments/Interchange and Deposits/Banking deals (v1.0). Second dispatch-ready builder doc. 9-step build order (Dynamic_Time through UE_Dashboard) with Synergy_Forecast monthly cross-sell engine, product-level revenue decomposition (card interchange, checking/treasury/savings interest), per-tab acceptance gates, and common failure modes from Projects Crown and Rhino.
+- `instructions/phase1_payments_builder.md` — Phase 1 Builder Instructions for Payments/Interchange and Deposits/Banking deals (v1.0). Second dispatch-ready builder doc. 9-step build order (Dynamic_Time through UE_Dashboard) with Synergy_Forecast monthly cross-sell engine, product-level revenue decomposition (card interchange, checking/treasury/savings interest), per-tab acceptance gates, and common failure modes from prior deals.
 
 ### Changed
 - README: `instructions/` row updated, Claude App upload list updated, Contributing paragraph updated, v1.3.4 in version history
@@ -472,7 +472,7 @@ Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice,
   - SaaS/Subscription module expanded from 8 questions to 24 (matching Model Spec v1.3 framework)
   - Added Available Tools section referencing pipeline scripts
   - Added Phase 0.5 Readiness Assessment (Step 6) with structured output format
-  - Appendix A expanded: 6 Finish lessons added alongside 9 Rhino lessons (now 15 total)
+  - Appendix A expanded: 6 lessons from a SaaS deal added alongside 9 from a prior deal (now 15 total)
   - Deliverable count corrected to seven
 - Model Spec A1 dependency chain diagram corrected: Dynamic_Time → Control_Toggle (was reversed)
 - CHANGELOG version ordering fixed (descending, newest first)
@@ -489,13 +489,13 @@ Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice,
 ## [1.3.0] — 2026-03-26
 
 ### Added
-- SaaS/Subscription archetype module — full 24-question interrogation framework with recommended waterfall architecture (from Project Finish analysis)
+- SaaS/Subscription archetype module — full 24-question interrogation framework with recommended waterfall architecture (from prior SaaS deal analysis)
 - Calibration tab (Tab 8) — empirical reference layer bridging customer cube data to model assumptions
 - BUC Output tab (Tab 9) — dedicated presentation tab for BU Impact
 - Unit Economics Dashboard tab (Tab 10) — per-channel and per-segment unit economics consolidation
 - Phase 0.5: Customer Cube Analysis — conditional workflow phase for deriving model parameters from raw customer data
 - Cross-Sell Retention Uplift parameter — visible, scenario-toggleable retention uplift for cross-sell customers in Control_Toggle
-- Six new Lessons Learned from Project Finish (items 7-12 in Appendix)
+- Six new Lessons Learned from a prior SaaS deal (items 7-12 in Appendix)
 
 ### Changed
 - Model Spec version bumped to v1.3
@@ -503,7 +503,7 @@ Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice,
 - Phase 1 build order updated to include Calibration, BUC_Output, and UE_Dashboard
 - Phase 3 audit checklist expanded with Calibration validation
 - SaaS/Subscription checklist replaced (was 6 questions, now 24-question framework)
-- Template lineage updated to include Project Finish
+- Template lineage updated to include the prior SaaS deal
 - README, wiki, and planner skill updated to reflect all changes
 - Company names scrubbed per confidentiality policy
 
@@ -534,10 +534,10 @@ Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice,
 - Model Specification v1 (`spec/model_spec_v1.md`) — reference architecture for all Acquirer Corp Dev acquisition models
 - Phase 0 Agent Instructions (`phase0_agent_instructions.md`) — dispatch-ready seller model interrogation agent
 - Planner Skill (`planner_skill/SKILL.md`) with reference documents for handoff templates, phase orchestration, and agent patterns
-- Example Planner handoffs from Project Rhino (Planner 5 and Planner 7)
+- Example Planner handoffs from the initial deal (Planner 5 and Planner 7)
 - README with setup instructions for Claude Code, Cursor, and Claude App
 
 ### Notes
-- Payments/Interchange and Deposits/Banking archetype modules are well-developed from Project Rhino
+- Payments/Interchange and Deposits/Banking archetype modules are well-developed from the initial deal
 - SaaS/Subscription, Lending/Credit, Marketplace/Platform, and Ad/Lead-Gen modules are starter checklists — will deepen with future deals
 - Phase 1/2/3 standalone agent instruction docs are planned for extraction when patterns repeat across deals

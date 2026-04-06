@@ -83,8 +83,8 @@ FMT_ZERO_DASH = '#,##0_);(#,##0);"-"'   # zero displayed as dash
 
 **Cross-sheet formula pattern**: When referencing the seller model, use SUM() with column ranges from Dynamic_Time:
 ```python
-# Example: FY27 revenue = sum of seller model's Aug 2026 – Jul 2027 columns
-# Dynamic_Time tells you those are columns AG through AR
+# Example: FY[N+1] revenue = sum of seller model's columns spanning the Acquirer FY period
+# Dynamic_Time tells you those column boundaries (e.g., AG through AR for a 12-month FY)
 ws.cell(row=10, column=col).value = "=SUM('Summary PL'!AG7:AR7)/1000000"
 ws.cell(row=10, column=col).font = GREEN_LINK
 ```
@@ -193,9 +193,9 @@ Human-modified workbook scan (received from CDM):
 
 **Row 1 — Deal Parameters**:
 - Close date (from Planner dispatch)
-- FY start month: always 8 (August)
-- Stub months: months from close to next Jul 31. Formula: `=MOD(8 - MONTH(close_date), 12)` — but hardcode the computed value (blue font) since this is a gating input.
-- First full FY: the FY that starts on the first Aug 1 after close.
+- FY start month: configurable parameter from the Planner dispatch (e.g., 8 for an Aug-Jul FY, 1 for a calendar-year FY, 7 for a Jul-Jun FY). Blue font, yellow fill — this is a key gating input.
+- Stub months: months from close to next FY-end. Formula: `=MOD(FY_start_month - MONTH(close_date), 12)` — but hardcode the computed value (blue font) since this is a gating input.
+- First full FY: the FY that starts on the first FY-start-month 1st after close.
 - Forecast horizon: from Planner dispatch (typically 5 full FY + stub, but may be longer for 10yr DCF).
 
 **Row 3+ — Monthly Time Map**: One column per post-close month, extending through the forecast horizon. Each column contains:
@@ -204,7 +204,7 @@ Human-modified workbook scan (received from CDM):
 |-----|---------|---------|
 | Calendar date | Serial date (1st of month) | 2026-02-01 |
 | Acquirer FY | FY label | FY26 |
-| FY month number | 1–12 within the FY | 6 (Feb = month 6 of Aug-start FY) |
+| FY month number | 1–12 within the FY | Depends on FY start month (e.g., Feb = month 6 in an Aug-start FY, month 2 in a Jan-start FY) |
 | Calendar Year | CY label | CY2026 |
 | Days in month | =DAY(EOMONTH(date,0)) | 28 |
 | Stub flag | 1 if in stub period, 0 otherwise | 1 |
@@ -215,19 +215,21 @@ Human-modified workbook scan (received from CDM):
 - End column in the seller model (the following July column)
 - Number of months (12 for full years, stub months for the first period)
 
-This is the lookup table that Detailed_PL uses to build SUM() ranges. Example output:
+This is the lookup table that Detailed_PL uses to build SUM() ranges. Example output (for an Aug-Jul FY):
 
 ```
 FY27 = Aug 2026 – Jul 2027 = Seller cols AG:AR (12 months)
 FY28 = Aug 2027 – Jul 2028 = Seller cols AS:BD (12 months)
 ```
 
+The column ranges and month boundaries vary based on the Acquirer's FY start month parameter in Row 1. All downstream tabs derive their SUM ranges from this table — never hardcode FY boundaries.
+
 **Mechanical approach**: Read the seller model's time axis first. Use the Phase 0 Structural Mapping (or scan row 1/2/3/5 of the seller's P&L tab) to identify which row contains dates and which columns contain which periods. Build the mapping from the seller's actual layout, not from assumptions about it.
 
 **Gate**:
 - [ ] FY/CY mapping is correct for every month in the forecast horizon
 - [ ] Column ranges match the seller model's actual column positions (verify against 2–3 spot checks)
-- [ ] Stub months are correct (count of months from close date to Jul 31)
+- [ ] Stub months are correct (count of months from close date to FY-end, based on the FY start month parameter)
 - [ ] First full FY label is correct
 - [ ] `recalc.py` reports zero errors
 
@@ -248,7 +250,7 @@ This is the largest tab and takes the most time. For SaaS deals, Control_Toggle 
 - Row 5: Period View Toggle — FY or CY display labels
 
 **Section B — Time & Deal Parameters** (Rows 12–25):
-- Close date, stub months, forecast horizon, first full FY
+- FY start month (configurable — from Planner dispatch), close date, stub months, forecast horizon, first full FY
 - All linked from Dynamic_Time where computed; hardcoded (blue) where inputs
 
 **Section C — Segment Definitions** (Rows 27–60):
@@ -281,7 +283,7 @@ Per channel (standalone, organic cross-sell, paid cross-sell, outbound sales):
 - Channel toggle switches (ON/OFF per channel, independent of scenario)
 
 **Section F — Cross-Sell Base Definition** (Rows 142–160):
-- Acquirer addressable base identity (e.g., "[Core Product] paid users")
+- Acquirer addressable base identity (e.g., "Acquirer core product paid users" — the specific product name comes from the Planner dispatch)
 - Base size at close — CHOOSE per scenario
 - Annual base growth rate — CHOOSE per scenario
 - Deduplication methodology note (text)
@@ -563,9 +565,9 @@ Total MRR[month] = SUM(Seg_1_250!R400:month, Seg_251_500!R400:month, ...)
 
 **FY annualization formula pattern**:
 ```
-FY27 Subscription Revenue = SUM(Summary!AG_col:AR_col) / 1000000
+FY[N+1] Subscription Revenue = SUM(Summary![start_col]:[end_col]) / 1000000
 ```
-Where AG_col:AR_col are the columns corresponding to Aug 2026 – Jul 2027 per Dynamic_Time. This is the 7/12 + 5/12 bridge in action — you're summing the right 12 months regardless of which calendar year they fall in.
+Where the column range is determined by Dynamic_Time's FY column mapping. The CY-to-FY bridge aggregates months from the Acquirer's FY start month through FY end month (e.g., for an Aug-Jul FY: 5 months of CY_N + 7 months of CY_N+1 = FY_N+1). The exact split depends on the Acquirer's FY start month parameter — you are summing the right 12 months regardless of which calendar year they fall in.
 
 **Gate**:
 - [ ] Total subscription revenue = sum of all monthly MRR values for the period (annualization correct)

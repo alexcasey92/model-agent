@@ -52,7 +52,7 @@ The skill stack (v1.3.23) has deep coverage for three economic archetypes, with 
 
 | Archetype | Status | Lineage |
 |-----------|--------|---------|
-| SaaS / Subscription | Deep | Project Finish |
+| SaaS / Subscription | Deep | Prior SaaS deal |
 | Payments / Interchange | Deep | Multiple real deal engagements |
 | Deposits / Banking | Deep | Multiple real deal engagements |
 | Lending / Credit | In development — studying existing team models | — |

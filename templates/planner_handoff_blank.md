@@ -37,7 +37,7 @@ Present to the Corp Dev Manager. Wait for review before proceeding.
 | **Seller's advisor** | [TODO: Bank/advisor] |
 | **Stage** | [TODO: Current stage] |
 | **Economic archetypes** | [TODO: SaaS / Payments / Deposits / Lending / Marketplace / Ad-Lead-Gen] |
-| **Cross-sell base** | [TODO: [Core Product] / CK / Mailchimp / TurboTax / ProTax] |
+| **Cross-sell base** | [TODO: Acquirer product line used for synergy modeling] |
 | **Customer cube available?** | [TODO: Yes/No — if Yes, Phase 0.5 will run] |
 | **Cross-Sell Retention Uplift** | [TODO: X% per {source}, confirmed by {Corp Dev Manager}] |
 

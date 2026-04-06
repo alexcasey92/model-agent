@@ -12,17 +12,17 @@ This is the canonical list of design decisions that are locked across the M&A Sk
 
 ## Model Architecture Decisions
 
-**1. Crown is the template for all future deal models.**
-Crown established the tab architecture (Control_Toggle → Synergy_Waterfall → Integration_Costs → EVP_PL → DCF) and the wrapping pattern for seller models. All new deals start from this template, not from scratch.
-*Provenance: Project Crown build sessions. Locked because Crown was the first clean-sheet Acquirer layer build and the architecture proved sound through IC.*
+**1. The initial deal build is the template for all future deal models.**
+The initial deal established the tab architecture (Control_Toggle → Synergy_Waterfall → Integration_Costs → EVP_PL → DCF) and the wrapping pattern for seller models. All new deals start from this template, not from scratch.
+*Provenance: Initial deal build sessions. Locked because it was the first clean-sheet Acquirer layer build and the architecture proved sound through IC.*
 
 **2. openpyxl for formulas/formatting; never save in data_only mode.**
 `data_only=True` loads cached values instead of formulas. Saving in this mode destroys all formula definitions. Use `data_only=True` only for reading values (in a separate workbook load), never as the workbook you write back.
-*Provenance: Project Crown — early session accidentally saved in data_only mode and lost formula definitions. Locked immediately.*
+*Provenance: Initial deal build — early session accidentally saved in data_only mode and lost formula definitions. Locked immediately.*
 
 **3. Integration_Costs stores positive absolutes; EVP_PL imports with sign-flip.**
 Integration cost line items are stored as positive numbers in the Integration_Costs tab. EVP_PL references them with a negative sign to show them as expenses. This prevents double-negative confusion and makes the Integration_Costs tab readable as a standalone schedule.
-*Provenance: Project Crown architecture. Locked because the alternative (storing negatives) caused sign confusion in three separate agent sessions during a prior deal.*
+*Provenance: Initial deal build architecture. Locked because the alternative (storing negatives) caused sign confusion in three separate agent sessions during a prior deal.*
 
 **4. BU Impact = Pre-Integration EBITDA + Integration Costs (net of deal costs).**
 BU Impact is Acquirer's primary M&A valuation metric. Integration costs are included (they're real cash costs). Deal costs (account 80016) are GAAP-only and excluded from BU Impact. This is Acquirer corporate policy, not a modeling choice.
@@ -30,7 +30,7 @@ BU Impact is Acquirer's primary M&A valuation metric. Integration costs are incl
 
 **5. CHOOSE() architecture for scenario switching; B2 = active toggle.**
 All scenario-dependent formulas use `CHOOSE($B$2, ...)` keyed to a single cell in Control_Toggle. This allows one-click scenario switching across the entire model. B2 is the canonical toggle cell.
-*Provenance: Project Crown. Locked because it enables the scenario comparison architecture and all downstream tabs depend on this convention.*
+*Provenance: Initial deal build. Locked because it enables the scenario comparison architecture and all downstream tabs depend on this convention.*
 
 **6. IB color standard: Blue = hardcoded, Black = same-sheet formula, Green = cross-sheet link.**
 Blue (#0000FF) = hardcoded inputs. Black (#000000) = formulas referencing same-sheet cells. Green (#008000) = formulas referencing other sheets. Yellow fill = key assumptions. No exceptions.
@@ -48,15 +48,15 @@ Each agent session operates in exactly one cognitive mode (questioning, building
 
 **9. Handoff doc IS the institutional memory — verbal summaries are not handoffs.**
 If context isn't written in the handoff, the next session doesn't have it. There is no other mechanism for cross-session memory. Verbal summaries, chat recaps, and "the agent will remember" are not handoffs.
-*Provenance: Project Crown — a session was lost when verbal context wasn't captured. Locked immediately.*
+*Provenance: Initial deal build — a session was lost when verbal context wasn't captured. Locked immediately.*
 
 **10. Zero new formula errors as acceptance criterion.**
 Every model deliverable must pass recalc.py with zero new errors. Pre-existing seller model errors are left as-is and documented (see Decision #7). The distinction is between errors the agent introduced and errors that were already there.
-*Provenance: Project Crown. Locked because formula errors compound — one uncaught error in a source tab propagates to every downstream tab.*
+*Provenance: Initial deal build. Locked because formula errors compound — one uncaught error in a source tab propagates to every downstream tab.*
 
 **11. str_replace over file rewrites.**
 When editing files, use targeted str_replace operations, not full file rewrites. Full rewrites risk introducing unintended changes in large files (1,000+ line instruction docs, multi-tab Python scripts).
-*Provenance: Multiple sessions across Crown and a prior deal. Locked after a full rewrite silently dropped a 40-line section.*
+*Provenance: Multiple sessions across early deals. Locked after a full rewrite silently dropped a 40-line section.*
 
 **12. Separate agents for build/audit/remediation.**
 The builder does not self-audit. The auditor does not fix what it finds. Remediation goes to a targeted fix agent. This enforces cognitive mode separation (Decision #8) at the dispatch level.
@@ -93,7 +93,7 @@ Tier 1 is a 7-suite continuous audit library that runs throughout the deal. Tier
 *Provenance: v1.3.7 session — Phase 3 instruction doc design. Locked because the two-tier architecture reflects the iterative reality of deal work (1–2 months of model changes before IC).*
 
 **20. Charting deprioritized below all other work (code exists in separate repo).**
-Chart engine code lives in `alexcasey92/acquirer-chart-engine`. Charting instruction doc is planned but deprioritized below all Phase 0/0.5/1/3 instruction docs and pipeline tools.
+Chart engine code lives in a separate repository. Charting instruction doc is planned but deprioritized below all Phase 0/0.5/1/3 instruction docs and pipeline tools.
 *Provenance: v1.3.7 prioritization decision. Locked until all builder and audit docs are complete.*
 
 **21. excel_reader.py is read-only by design — never saves workbooks.**
@@ -173,8 +173,8 @@ Steps 2–6 tools (cube_segment through cube_output) read schema.json and cube_p
 *Provenance: v1.3.10 tool implementation. Locked because re-derivation would create consistency bugs across the 6-tool pipeline — a segment boundary computed differently in Step 2 vs. Step 4 would make the Calibration tab internally contradictory.*
 
 **33. Test suite uses synthetic cubes, not real deal data.**
-conftest.py generates synthetic cubes with controlled distributions. Real deal cubes (a prior deal, Finish) are never committed to the repo. Tests validate structural correctness and edge-case handling, not deal-specific accuracy.
-*Provenance: v1.3.10 test infrastructure design. Locked because deal cubes contain confidential customer-level data that cannot be committed to a shared repo, even on GitHub Enterprise.*
+conftest.py generates synthetic cubes with controlled distributions. Real deal cubes are never committed to the repo. Tests validate structural correctness and edge-case handling, not deal-specific accuracy.
+*Provenance: v1.3.10 test infrastructure design. Locked because deal cubes contain confidential customer-level data that cannot be committed to a shared repo.*
 
 ## Decisions from v1.3.11 Session
 

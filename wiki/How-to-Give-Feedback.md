@@ -4,7 +4,7 @@ The skill stack improves with every deal and every piece of feedback. There are 
 
 1. **Discussions tab** — Post in the repo's [Discussions](../discussions) tab for open-ended feedback, questions, or ideas. This is the best place for general impressions, feature requests, or questions about how something works.
 
-2. **Direct to Alex** — Slack or email Alex Casey with specific feedback, corrections, or suggestions. Especially useful for deal-specific findings or time-sensitive corrections.
+2. **Direct message** — Slack or email the Corp Dev Manager with specific feedback, corrections, or suggestions. Especially useful for deal-specific findings or time-sensitive corrections.
 
 3. **Edit the wiki** — If you see something that needs updating in the Glossary or other wiki pages, you can edit them directly. Each wiki page has an **Edit** button in the top right corner — click it, make your changes, and save.
 

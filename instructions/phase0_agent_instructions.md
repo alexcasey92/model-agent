@@ -430,12 +430,12 @@ Map the target's revenue streams to one or more of these archetypes:
 
 | Archetype | Key Signal | Example Acquirer Fit |
 |-----------|-----------|-------------------|
-| **SaaS / Subscription** | Recurring revenue, ARR/MRR, seat-based pricing | [Core Product], Mailchimp, TurboTax Live |
-| **Payments / Interchange** | Transaction volume × take rate, interchange economics | GoPayment, [Core Product] Payments |
-| **Deposits / Banking** | Balance × yield spread, interest income, deposit funding | Credit Karma Money, [Core Product] Money |
-| **Lending / Credit** | Loan book, NIM, credit losses, provision methodology | Credit Karma personal loans |
-| **Marketplace / Platform** | GMV × take rate, two-sided network, supply/demand churn | Credit Karma marketplace |
-| **Ad / Lead-Gen** | Impressions × CPM, leads × conversion × CPA | Credit Karma offers, TurboTax attach |
+| **SaaS / Subscription** | Recurring revenue, ARR/MRR, seat-based pricing | Core platform subscriptions, marketing automation, professional services |
+| **Payments / Interchange** | Transaction volume × take rate, interchange economics | Embedded payments, POS/commerce products |
+| **Deposits / Banking** | Balance × yield spread, interest income, deposit funding | Consumer/SMB banking, money management products |
+| **Lending / Credit** | Loan book, NIM, credit losses, provision methodology | Consumer or SMB lending platforms |
+| **Marketplace / Platform** | GMV × take rate, two-sided network, supply/demand churn | Financial product marketplaces, lead-gen platforms |
+| **Ad / Lead-Gen** | Impressions × CPM, leads × conversion × CPA | Offer walls, partner marketing, upsell/attach funnels |
 
 **Example**: A target company spanned three archetypes — Payments (card interchange), Deposits (checking + treasury + savings yield spread), and SaaS (software subscription fees). The Phase 0 agent applied all three checklists.
 
@@ -487,7 +487,7 @@ Map the target's revenue streams to one or more of these archetypes:
 - [ ] What is the gross-to-net revenue waterfall? (Gross interchange → network fees → cashback/rewards → net revenue)
 - [ ] Are take rates assumed constant, declining, or improving? What drives the assumption?
 - [ ] Is there a volume concentration risk? (Prior deal: top 1% of card spend = 47% of interchange volume)
-- [ ] Are there partner revenue share agreements embedded in COGS? (Prior deal: Webster Bank revenue share on deposit balances)
+- [ ] Are there partner revenue share agreements embedded in COGS? (Prior deal: partner bank revenue share on deposit balances)
 - [ ] Does the model separate organic volume growth from customer acquisition-driven growth?
 - [ ] What is the regulatory risk? (Durbin amendment applicability, interchange cap proposals)
 - [ ] Cross-border vs. domestic transaction mix and its impact on interchange rates?
@@ -759,16 +759,16 @@ These findings from prior deal engagements are the canonical training examples f
 
 Acquisition targets can map to any Acquirer product family. This taxonomy helps the Phase 0 agent understand where synergies might apply and which Acquirer installed base is relevant.
 
-| Product Family | Key Products | Synergy Base for Cross-Sell |
-|---------------|-------------|---------------------------|
-| **[Core Product]** | [Core Product], [Core Product] Advanced, [Core Product] Payroll, [Core Product] Self-Employed, [Core Product] Time, [Core Product] Money, [Core Product] Commerce, GoPayment, [Core Product] Live, [Core Product] Accountant, [Core Product] Desktop | ~4.6M US [Core Product] subscribers (deal-specific; verify current count) |
-| **TurboTax** | Personal Tax, Business Tax, Assisted Tax, TurboTax Desktop | ~XX M filers (seasonal; verify current count) |
-| **Credit Karma** | Consumer Banking, Consumer Loans, Credit Cards, Insurance, Personal Finance | ~XX M members (verify current count) |
-| **Mailchimp** | Marketing, CRM, Transactional Email | ~XX M accounts (verify current count) |
-| **ProTax** | Lacerte, ProSeries, ProConnect Tax Online | ~XX K professional tax preparer accounts |
-| **Operations Hub** | Marketing Hub | Internal platform |
+**This appendix is deal-specific.** The Corp Dev Manager maintains the current product taxonomy and installed base counts. Before Phase 0 begins, request the current taxonomy from the Corp Dev Manager, including:
 
-The Corp Dev Manager will specify which installed base applies to the deal. The Phase 0 agent should note in the risk register if the target's products could plausibly map to multiple Acquirer families (e.g., a payments company could cross-sell to [Core Product] users AND Credit Karma members).
+| Information Needed | Why |
+|-------------------|-----|
+| Product families and key products within each | Maps target's revenue streams to potential synergy vectors |
+| Installed base size per product family (subscribers, users, accounts) | Determines the addressable market for cross-sell synergies |
+| Overlap between product families (shared users) | Prevents double-counting in cross-sell TAM |
+| Seasonal or usage patterns (if applicable) | Affects timing assumptions in synergy ramp |
+
+The Corp Dev Manager will specify which installed base applies to the deal. The Phase 0 agent should note in the risk register if the target's products could plausibly map to multiple Acquirer product families (e.g., a payments company could cross-sell to both SMB platform users and consumer finance members).
 
 ---
 

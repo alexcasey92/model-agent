@@ -5,8 +5,8 @@ Generates synthetic cubes representing different deal archetypes,
 including shapes the pipeline was NOT designed around (holdout set).
 
 Training archetypes (pipeline was built on these):
-  - Payments/Deposits (Rhino-like): logo×month, ICP segments, balance/revenue cols
-  - SaaS (Finish-like): wide-format or logo×month, MRR, plan tiers
+  - Payments/Deposits: logo×month, ICP segments, balance/revenue cols
+  - SaaS: wide-format or logo×month, MRR, plan tiers
 
 Holdout archetypes (pipeline must generalize to these):
   - Marketplace: buyer_id, seller_id, gmv, take_rate
@@ -37,7 +37,7 @@ def tmp_dir():
 
 @pytest.fixture
 def payments_cube(tmp_dir):
-    """Rhino-like: logo×month panel with ICP segments, balances, revenue."""
+    """Payments/Deposits: logo×month panel with ICP segments, balances, revenue."""
     np.random.seed(42)
     n_logos = 500
     n_months = 18
@@ -77,7 +77,7 @@ def payments_cube(tmp_dir):
 
 @pytest.fixture
 def saas_cube(tmp_dir):
-    """Finish-like: logo×month with MRR, plan tiers, subscription/usage split."""
+    """SaaS: logo×month with MRR, plan tiers, subscription/usage split."""
     np.random.seed(43)
     n_logos = 600
     n_months = 24

@@ -50,7 +50,7 @@ CONTEXT = OrderedDict(
             "Synthetic SMB SaaS platform for field-service businesses with "
             "subscription revenue, modest seat expansion, and improving gross margin.",
         ),
-        ("buyer_bu", "SBSG"),
+        ("buyer_bu", "Business Unit A"),
         ("advisor", "Synthetic Advisory Partners"),
         ("archetypes", ["SaaS / Subscription"]),
         ("cross_sell_base", "[Core Product]"),

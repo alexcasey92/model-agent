@@ -1174,11 +1174,11 @@ class TestReleaseLint:
         assert any("wiki/Home.md" in f[1] for f in failures)
 
     def test_release_lint_catches_malformed_zip(self, tmp_path):
-        """Release lint should fail when zip has entries outside model-agent-build/."""
+        """Release lint should fail when zip has entries outside model-agent/."""
         import zipfile
         zip_path = tmp_path / "bad.zip"
         with zipfile.ZipFile(zip_path, "w") as zf:
-            zf.writestr("model-agent-build/CLAUDE.md", "content")
+            zf.writestr("model-agent/CLAUDE.md", "content")
             zf.writestr("README.md", "stray top-level file")
         sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "tools"))
         from release_lint import check_zip_structure

@@ -6,7 +6,7 @@ This runbook is for opening the Acquirer workflow demo in a browser window on th
 
 In Finder, go to:
 
-`/Users/alex/Documents/Playground/model-agent-build/examples/demo_walkthrough`
+`/Users/alex/Documents/Playground/model-agent/examples/demo_walkthrough`
 
 Then double-click:
 
@@ -33,7 +33,7 @@ When finished:
 2. Run:
 
 ```bash
-cd /Users/alex/Documents/Playground/model-agent-build/examples/demo_walkthrough
+cd /Users/alex/Documents/Playground/model-agent/examples/demo_walkthrough
 PATH=/Users/alex/Documents/Playground/.local/node-v24.14.1-darwin-arm64/bin:$PATH /Users/alex/Documents/Playground/.local/node-v24.14.1-darwin-arm64/bin/npm run dev -- --host 127.0.0.1 --port 4173
 ```
 

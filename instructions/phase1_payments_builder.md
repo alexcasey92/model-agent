@@ -12,7 +12,7 @@ You are the **Phase 1 Builder Agent** for a Payments/Deposits deal. Your cogniti
 
 **Your deliverable**: A working Excel model with all Acquirer tabs built, all formulas functional, zero new formula errors, and all integrity checks passing.
 
-**What distinguishes this archetype**: Payments/Deposits targets generate revenue through card interchange, interest on deposits, and treasury/banking product fees — not subscriptions. The cross-sell thesis is: take the Acquirer's installed customer base (typically [Core Product] subscribers) and cross-sell the target's deposit and card products. Revenue is driven by customer count × product attach rates × balance/spend per customer × take rates — all modeled at monthly granularity to capture the CY→FY bridge.
+**What distinguishes this archetype**: Payments/Deposits targets generate revenue through card interchange, interest on deposits, and treasury/banking product fees — not subscriptions. The cross-sell thesis is: take the Acquirer's installed customer base (typically subscribers to the Acquirer's core product, as specified in the Planner dispatch) and cross-sell the target's deposit and card products. Revenue is driven by customer count × product attach rates × balance/spend per customer × take rates — all modeled at monthly granularity to capture the CY→FY bridge.
 
 ---
 
@@ -25,7 +25,7 @@ The Planner dispatches you with:
 | **Model Spec** (`spec/model_spec_v1.md`) | Reference architecture. Tab structure, formatting conventions, sign conventions, Payments and Deposits archetype modules. | Yes |
 | **Seller model** (Excel) | The target's forecast model, as interrogated in Phase 0. Typically provided by the seller's advisor (GS, JPM, Qatalyst, or company-built). May be 15–55+ tabs. | Yes |
 | **Phase 0 deliverable** | Structural Mapping, Data Flow Diagram, Assumption Deep Dive, Risk Register. Use the Structural Mapping for tab layout and the Risk Register for resolved decisions. | Yes |
-| **Synergy parameters** | Corp Dev Manager's resolved assumptions: cross-sell base identity (e.g., [Core Product] US subscribers), [Core Product] penetration rate schedule per scenario, product attach rates (card, treasury, checking, savings), balance-per-customer ramps, card spend-per-customer, take rates / yield assumptions, synergy margin. | Yes |
+| **Synergy parameters** | Corp Dev Manager's resolved assumptions: cross-sell base identity (e.g., Acquirer core product subscribers in the target geography), penetration rate schedule per scenario, product attach rates (card, treasury, checking, savings), balance-per-customer ramps, card spend-per-customer, take rates / yield assumptions, synergy margin. | Yes |
 | **Scenario definitions** | At minimum 3 cases (Seller management case, Acquirer base case, Acquirer downside). May include additional cases (street consensus, upside). | Yes |
 | **Integration cost estimates** | Cash costs, RSU retention, deal costs. May be placeholder ranges at this stage. | Yes |
 | **Calibration tab** (Excel) | Phase 0.5 output. Read-only — insert but never modify. Contains empirical segment definitions, retention curves, product attach rates, unit economics, and concentration analysis. If Phase 0.5 did not run, mark as "N/A — Insufficient Data." | If Phase 0.5 ran |
@@ -33,7 +33,7 @@ The Planner dispatches you with:
 
 **Gating check before you start**: Confirm the synergy parameters include explicit product attach rate assumptions. If the dispatch assumes 100% product attach (all customers use all products), stop and report to Planner: "100% product attach assumed — this must be confirmed or overridden by the Corp Dev Manager. Empirical attach rates from Phase 0.5 (or Phase 0 risk register) should be used unless explicitly waived."
 
-This is the single most common failure in Payments/Deposits deals (see Appendix A, Failure #1). The GS model for a prior deal assumed 100% treasury attach; actual was 10.9% — a 9× overstatement.
+This is the single most common failure in Payments/Deposits deals (see Appendix A, Failure #1). A prior deal's seller advisor model assumed 100% treasury attach; actual was 10.9% — a 9× overstatement.
 
 ---
 
@@ -86,8 +86,8 @@ FMT_ZERO_DASH = '#,##0_);(#,##0);"-"'   # zero displayed as dash
 
 **Cross-sheet formula pattern**: When referencing the seller model, use SUM() with column ranges from Dynamic_Time:
 ```python
-# Example: FY27 revenue = sum of seller model's Aug 2026 – Jul 2027 columns
-# Dynamic_Time tells you those are columns AG through AR
+# Example: FY[N+1] revenue = sum of seller model's columns spanning the Acquirer FY period
+# Dynamic_Time tells you those column boundaries (e.g., AG through AR for a 12-month FY)
 ws.cell(row=10, column=col).value = "=SUM('Summary PL'!AG7:AR7)/1000000"
 ws.cell(row=10, column=col).font = GREEN_LINK
 ```
@@ -189,17 +189,17 @@ Human-modified workbook scan (received from CDM):
 
 **Purpose**: Maps calendar year months to Acquirer fiscal year periods. This is the foundation for every cross-sheet reference that bridges CY seller data to FY Acquirer reporting.
 
-**Why it exists**: The Acquirer's fiscal year runs Aug 1 – Jul 31. Seller models are almost always calendar year. Every revenue, cost, and balance number must re-aggregate through a 5/12 + 7/12 bridge: 5 months of CY_N (Aug–Dec) + 7 months of CY_N+1 (Jan–Jul) = FY_N+1. Without Dynamic_Time, every cross-sheet SUM range must be manually calculated — this is the #1 source of off-by-one errors.
+**Why it exists**: The Acquirer's fiscal year typically differs from the calendar year (e.g., Aug 1 – Jul 31, Jul 1 – Jun 30, etc.). The FY start month is a configurable parameter in Control_Toggle. Seller models are almost always calendar year. Every revenue, cost, and balance number must re-aggregate through a CY-to-FY bridge: for a non-calendar FY, some months of CY_N plus the remaining months of CY_N+1 compose each FY period. Without Dynamic_Time, every cross-sheet SUM range must be manually calculated — this is the #1 source of off-by-one errors.
 
 **Sections**:
 
 1. **Calendar Year Map** (Row 1): Column headers mapping each column position to a CY month. Matches the seller model's monthly column layout exactly. If the seller model starts at Column B = Jan 2022, then Dynamic_Time Column B = Jan 2022. Scan the seller model's monthly tabs to determine the starting column and range. Typically 108 columns (CY22–CY30 = 9 years × 12 months).
 
-2. **Fiscal Year Map** (Row 2): For each CY month, the corresponding Acquirer FY. Aug 2026 = FY27, Jul 2027 = FY27, Aug 2027 = FY28.
+2. **Fiscal Year Map** (Row 2): For each CY month, the corresponding Acquirer FY. The mapping depends on the Acquirer's FY start month parameter (e.g., for an Aug-start FY: Aug 2026 = FY27, Jul 2027 = FY27, Aug 2027 = FY28).
 
-3. **FY Period Summary** (Row 5+): One column per FY period (stub + FY27 through FY35 or similar). Each cell contains the CY column range that maps to that FY: e.g., FY27 = "Col AG:Col AR" (Aug 2026 through Jul 2027). These ranges are what every downstream tab references for FY aggregation.
+3. **FY Period Summary** (Row 5+): One column per FY period (stub + FY[first] through FY[last] per forecast horizon). Each cell contains the CY column range that maps to that FY (e.g., for an Aug-start FY: FY27 = "Col AG:Col AR" covering Aug 2026 through Jul 2027). These ranges are what every downstream tab references for FY aggregation.
 
-4. **Stub Period** (if applicable): If close date is mid-year (e.g., May close), the stub period covers the partial FY from close to Jul 31. Dynamic_Time captures stub months.
+4. **Stub Period** (if applicable): If close date does not align with the FY start month (e.g., May close for a non-May FY), the stub period covers the partial FY from close to FY-end. Dynamic_Time captures stub months.
 
 **Mechanical patterns**:
 
@@ -220,8 +220,8 @@ for i, month_offset in enumerate(range(total_months)):
 
 **Gate**:
 - [ ] Every CY month in the seller model has a corresponding column in Dynamic_Time
-- [ ] FY boundaries are correct (Aug = start of new FY)
-- [ ] Stub period is calculated if close date is not Aug 1
+- [ ] FY boundaries are correct (FY start month parameter = start of new FY)
+- [ ] Stub period is calculated if close date does not align with FY start month
 - [ ] FY column ranges, when used in SUM() on the seller model, produce the correct period totals
 - [ ] Spot-check: manually verify 2+ FY periods by counting columns in the seller model
 
@@ -238,17 +238,17 @@ for i, month_offset in enumerate(range(total_months)):
 - Row 3–5: Scenario labels and descriptions.
 
 **Section B — Deal Parameters** (Row 7–20):
-- Codename, target name, economic archetype(s), close date, Acquirer FY year
-- Currency (typically USD for US fintechs; GBP for Crown-type UK targets)
+- Codename, target name, economic archetype(s), close date, Acquirer FY start month, Acquirer FY year
+- Currency (from Planner dispatch — typically USD for US fintechs, GBP for UK targets, etc.)
 - Seller model tab names — the agent needs to know which seller tabs to reference
 
 **Section C — Cross-Sell Base** (Row 22–35):
-- Acquirer installed base by year (e.g., [Core Product] US subscribers: CY25A, CY26E, CY27E, ...)
+- Acquirer installed base by year (e.g., Acquirer core product subscribers in the target geography: CY25A, CY26E, CY27E, ...)
 - Source: Corp Dev Manager provides these from internal planning data
 - Growth rate per scenario (CHOOSE)
 - This is the denominator for penetration math: synergy customers = base × penetration rate
 
-**Section D — [Core Product] Penetration Rate Schedule** (Row 37–55):
+**Section D — Cross-Sell Penetration Rate Schedule** (Row 37–55):
 - Per-scenario penetration rate by year (CHOOSE)
 - Typically: Year 1 = 0.5%, Year 2 = 1.0%, Year 3 = 1.5%, ramping to a terminal rate
 - This is the single most scrutinized IC input. Must be scenario-toggleable.
@@ -259,7 +259,7 @@ for i, month_offset in enumerate(range(total_months)):
 - **Deposit interest**: balance per synergy customer, interest yield (% of balances, may be Fed-sensitive), deposit attach rate (checking, treasury, savings)
 - **Treasury management**: balance per treasury customer, treasury yield
 - **Other products**: FX revenue per customer, other fee income
-- **Revenue share / partner costs**: any partner rev share agreements (e.g., Webster rev share on deposits, card cashback rates)
+- **Revenue share / partner costs**: any partner rev share agreements (e.g., banking partner rev share on deposits, card cashback rates)
 - All per-scenario via CHOOSE
 
 **Section F — Synergy Margin** (Row 92–100):
@@ -268,7 +268,7 @@ for i, month_offset in enumerate(range(total_months)):
 - Per-scenario via CHOOSE
 
 **Section G — Segment Parameters** (Row 102–130):
-- If Phase 0.5 ran and produced segment definitions (e.g., SMB / MM / Upper_MM from a prior deal cube), include per-segment overrides: segment-specific attach rates, balance-per-customer, spend-per-customer, churn rates
+- If Phase 0.5 ran and produced segment definitions (e.g., SMB / MM / Upper_MM from the cube analysis), include per-segment overrides: segment-specific attach rates, balance-per-customer, spend-per-customer, churn rates
 - If no segmentation: this section is empty, and Synergy_Forecast uses blended parameters from Section E
 - Link to Calibration tab for empirical values when available
 
@@ -292,7 +292,7 @@ for i, month_offset in enumerate(range(total_months)):
 - [ ] Cell B2 scenario selector toggles between all defined scenarios
 - [ ] CHOOSE formulas in every scenario-dependent cell reference B2
 - [ ] Cross-sell base populated for all forecast years
-- [ ] [Core Product] penetration rate schedule populated per scenario
+- [ ] Cross-sell penetration rate schedule populated per scenario
 - [ ] Product attach rates are explicit (not 100% unless Corp Dev Manager confirmed)
 - [ ] Synergy Switch toggles independently of scenario selector
 - [ ] Synergy Switch OFF zeros all penetration rates (spot-check)
@@ -333,7 +333,7 @@ This is the most formula-dense tab in the model and the one where Payments/Depos
 **Block 1: Assumptions (Rows 1–30)**
 All linked to Control_Toggle — zero hardcoded values in this block.
 - Row 3: Acquirer installed base by month (interpolated from annual in Control_Toggle, or monthly if provided)
-- Row 5: [Core Product] penetration rate by month (linear ramp between annual milestones, or stepped)
+- Row 5: Cross-sell penetration rate by month (linear ramp between annual milestones, or stepped)
 - Row 7: Synergy Switch (= Control_Toggle Synergy Switch cell, replicated)
 - Row 9: Synergy customers = Base × Penetration × Synergy Switch
 - Row 11–15: Product parameters (card spend/customer, balance/customer, take rates, attach rates)
@@ -349,7 +349,7 @@ All linked to Control_Toggle — zero hardcoded values in this block.
 This is the key formula:
 ```python
 # Synergy customers in month M
-# = [Core Product] base (month M) × cumulative penetration rate (month M) × Synergy Switch
+# = Acquirer installed base (month M) × cumulative penetration rate (month M) × Synergy Switch
 ws.cell(row=38, column=col).value = f"={base_cell}*{pen_cell}"
 ws.cell(row=40, column=col).value = f"={row38_cell}*$B$7"  # Synergy Switch gate
 ```
@@ -374,7 +374,7 @@ For each product, compute monthly revenue from synergy customers:
 
 *Deposit Interest — Treasury* (Rows 71–80):
 - Same structure as checking, with treasury-specific attach rate and yield
-- **Critical**: Treasury attach rates are typically much lower than checking. If the seller model assumes 100% and your Calibration tab shows 10–15%, use the Corp Dev Manager's resolved value from Control_Toggle — not the seller's assumption.
+- **Critical**: Treasury attach rates are typically much lower than checking (prior deal engagements have seen 10–15% actual vs. 100% assumed by the seller's advisor). If the seller model assumes 100% and your Calibration tab shows a lower empirical rate, use the Corp Dev Manager's resolved value from Control_Toggle — not the seller's assumption.
 
 *Deposit Interest — Savings* (Rows 82–88):
 - Same structure, savings-specific
@@ -404,8 +404,8 @@ For each product, compute monthly revenue from synergy customers:
 This is what Synergy_Waterfall references. For each FY period, SUM the monthly columns using Dynamic_Time ranges:
 
 ```python
-# FY27 synergy revenue = SUM of Aug 2026 through Jul 2027 columns
-# Dynamic_Time tells you those are columns AG:AR (example)
+# FY[N+1] synergy revenue = SUM of monthly columns spanning the Acquirer FY period
+# Dynamic_Time tells you the column boundaries (e.g., AG:AR for a 12-month period)
 ws.cell(row=130, column=fy_col).value = "=SUM(AG104:AR104)"
 ws.cell(row=130, column=fy_col).font = BLACK_FORMULA
 ```
@@ -528,8 +528,8 @@ Follows Model Spec A1 (Tab 6) exactly. This is the tab IC reviewers spend the mo
 **Standalone revenue**: Link from seller model via SUM() with Dynamic_Time ranges. The seller model's Summary P&L or Core Business Revenue tab contains monthly revenue by line item. Annualize using FY column ranges from Dynamic_Time.
 
 ```python
-# FY27 standalone gross revenue from seller's Summary P&L
-# Dynamic_Time says FY27 = columns AG:AR in the seller model
+# FY[N+1] standalone gross revenue from seller's Summary P&L
+# Dynamic_Time provides the column range for this FY period (e.g., AG:AR)
 ws.cell(row=10, column=fy_col).value = "=SUM('Summary PL'!AG7:AR7)/1000000"
 ws.cell(row=10, column=fy_col).font = GREEN_LINK
 ```
@@ -636,7 +636,7 @@ Follows Model Spec A1 (Tab 10). For Payments/Deposits deals, this tab is particu
 
 1. **By Product**: For card, checking, treasury, savings — revenue per customer, GP per customer, attach rate, balance/spend per customer, take rate. Show standalone (seller model) vs. synergy (Acquirer cross-sell) columns side-by-side. If Calibration tab exists, add an "Empirical" column linking to Calibration.
 
-2. **By Segment** (if segments defined): For each segment — GP/logo, deposit balance/logo, card spend/logo, product attach rates, churn rate. This is where the a prior deal lesson (blended averages mask segment dynamics) is operationalized. If the Calibration tab has segment-level data, link it.
+2. **By Segment** (if segments defined): For each segment — GP/logo, deposit balance/logo, card spend/logo, product attach rates, churn rate. This is where the lesson from prior deal engagements (blended averages mask segment dynamics) is operationalized. If the Calibration tab has segment-level data, link it.
 
 3. **Blended Summary**: Weighted average across products and segments. Include the concentration metrics if available from Calibration (top 10% of logos as % of GP).
 
@@ -703,19 +703,19 @@ The Planner reviews this handoff with the Corp Dev Manager and dispatches Phase 
 
 ## APPENDIX A: COMMON FAILURE MODES
 
-These are errors from prior deal engagements — the two Payments/Deposits deals that informed this skill stack:
+These are errors from prior deal engagements that informed this skill stack:
 
 | # | Failure | Build Step | Prevention |
 |---|---------|------------|------------|
-| 1 | 100% product attach assumption | Step 3 (Synergy_Forecast) | Use explicit attach rates from Control_Toggle. The a prior deal seller model assumed 100% treasury attach; actual was 10.9% — a 9× overstatement in deposit revenue. Always ask: does the dispatch package specify per-product attach rates? If not, stop. |
-| 2 | Churn methodology disconnect | Step 3 (customer build) | The seller model may model balance-level decay (how balances shrink per cohort) rather than logo-level attrition (how many customers leave). These are different metrics. a prior deal's "churn" rates were actually balance growth/decay rates per segment, not logo survival. Use empirical logo churn from Calibration if available. |
-| 3 | Perpetuity LTV overstating by 5–12× | Step 9 (UE_Dashboard) | Perpetuity LTV (GP/logo ÷ churn) uses active-logo denominators (survivorship bias), assumes infinite steady-state GP, and doesn't discount. Empirical LTV from cube analysis captures actual GP curve flattening. Prior deal gap: $7,362 empirical vs $86,124 perpetuity (11.7×). Always present both and flag the gap. |
-| 4 | Flattering CAC definition | Step 9 (UE_Dashboard) | The target may exclude GTM leadership comp, payroll taxes, severance from CAC — understating by 15–25%. a prior deal excluded 22.8% of S&M. Always compute three CAC definitions (target's narrow, standard S&M, fully burdened) and report all three. |
-| 5 | GP concentration masked by blended averages | Steps 3–4, Step 9 | Top 10% of logos may generate 80%+ of GP. Blended GP/logo and LTV/CAC are statistical fictions. Build per-segment when data exists. Prior deal: SMB was underwater at 0.3× empirical LTV/CAC while Upper_MM was strong at 3.7×. |
+| 1 | 100% product attach assumption | Step 3 (Synergy_Forecast) | Use explicit attach rates from Control_Toggle. A prior deal's seller advisor model assumed 100% treasury attach; actual was 10.9% — a 9× overstatement in deposit revenue. Always ask: does the dispatch package specify per-product attach rates? If not, stop. |
+| 2 | Churn methodology disconnect | Step 3 (customer build) | The seller model may model balance-level decay (how balances shrink per cohort) rather than logo-level attrition (how many customers leave). These are different metrics. In a prior deal engagement, the "churn" rates were actually balance growth/decay rates per segment, not logo survival. Use empirical logo churn from Calibration if available. |
+| 3 | Perpetuity LTV overstating by 5–12× | Step 9 (UE_Dashboard) | Perpetuity LTV (GP/logo ÷ churn) uses active-logo denominators (survivorship bias), assumes infinite steady-state GP, and doesn't discount. Empirical LTV from cube analysis captures actual GP curve flattening. A prior deal engagement showed a gap of $7,362 empirical vs $86,124 perpetuity (11.7×). Always present both and flag the gap. |
+| 4 | Flattering CAC definition | Step 9 (UE_Dashboard) | The target may exclude GTM leadership comp, payroll taxes, severance from CAC — understating by 15–25%. A prior deal engagement excluded 22.8% of S&M from the reported CAC. Always compute three CAC definitions (target's narrow, standard S&M, fully burdened) and report all three. |
+| 5 | GP concentration masked by blended averages | Steps 3–4, Step 9 | Top 10% of logos may generate 80%+ of GP. Blended GP/logo and LTV/CAC are statistical fictions. Build per-segment when data exists. A prior deal engagement showed the smallest segment was underwater at 0.3× empirical LTV/CAC while the largest segment was strong at 3.7×. |
 | 6 | Sign convention errors on integration costs | Step 6 | Integration_Costs stores positive absolutes. Detailed_PL imports × -1. Verify sign in the BU Impact row. |
 | 7 | Dynamic_Time column mapping off by one | Step 1, Step 3 | Spot-check 2+ FY periods by manually counting columns in the seller model. One-column error compounds across every downstream SUM formula. |
 | 8 | Fed rate sensitivity missing | Step 2 (Control_Toggle) | Deposit revenue is directly tied to interest rates. If the seller model has no rate sensitivity, flag for the Corp Dev Manager. A ±200bps move can swing deposit revenue 20–40%. |
-| 9 | Segment mix shift masked by totals | Step 9 (UE_Dashboard) | The best-economics segment may be declining while the worst is scaling. Prior deal: Upper_MM (strong unit econ) was flat at ~434 logos while SMB (underwater) scaled 2→3,803. Always show segment trajectory, not just current levels. |
+| 9 | Segment mix shift masked by totals | Step 9 (UE_Dashboard) | The best-economics segment may be declining while the worst is scaling. In a prior deal engagement, the strongest-unit-economics segment was flat while the weakest segment scaled rapidly. Always show segment trajectory, not just current levels. |
 | 10 | Saving with data_only=True | Any step | This destroys formulas. Never pass data_only=True to load_workbook when saving. |
 
 ---
@@ -738,11 +738,11 @@ A full Payments/Deposits model build typically fits in 2–3 sessions. If the Pl
 
 ## APPENDIX C: SUPPLEMENTARY ANALYSIS TABS (Optional)
 
-For deals where Phase 0.5 produced rich segment data (like a prior deal's cube analysis), the Corp Dev Manager may request additional analysis tabs beyond the core 10. These are not part of the standard build chain but follow the same formatting conventions:
+For deals where Phase 0.5 produced rich segment data (from the cube analysis), the Corp Dev Manager may request additional analysis tabs beyond the core 10. These are not part of the standard build chain but follow the same formatting conventions:
 
 **Segment_Data**: Intermediate data layer consolidating cube analysis output by segment. 14+ sections covering logos, activations, balances (checking/treasury/savings), card spend, revenue by product, GP, interest expense, product attach rates, and unit economics. CY actuals are blue hardcodes from the cube; CY forecast years are green links to the seller model. Core/Legacy segment groupings computed.
 
-**GS_Data_Bridge** (or seller bridge): Annualizes monthly seller model data into CY periods. Used when the seller model's monthly tabs need to feed a CY-basis analysis that Detailed_PL's FY-basis layout doesn't serve.
+**Seller_Data_Bridge** (or seller bridge): Annualizes monthly seller model data into CY periods. Used when the seller model's monthly tabs need to feed a CY-basis analysis that Detailed_PL's FY-basis layout doesn't serve.
 
 **Exhibits**: IC-facing data dashboard consolidating segment and financial data from Segment_Data and the seller bridge into a structured, formula-linked single tab. Sections cover customer metrics, balance/volume, revenue/GP by segment, per-customer metrics, full P&L, executive summary. Row insertion in this tab shifts all downstream sections — use label-based section scanning, not hardcoded row numbers.
 

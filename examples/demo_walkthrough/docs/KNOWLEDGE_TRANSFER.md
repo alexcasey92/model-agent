@@ -8,7 +8,7 @@ It is designed to do three things:
 
 1. Explain the agent chain and governance model.
 2. Show the phase-by-phase workflow in a timed or presenter-controlled walkthrough.
-3. Provide a clean demo artifact with no embedded sensitive Rhino chart data.
+3. Provide a clean demo artifact with no embedded sensitive prior deal chart data.
 
 ## Current experience
 
@@ -43,7 +43,7 @@ The demo now includes:
 - `docs/CREATIVE_AUDIT.md`
   - design rationale
 - `docs/RHINO_STYLE_MEMORY.md`
-  - what was borrowed from Rhino and what was intentionally excluded
+  - what was borrowed from prior deal and what was intentionally excluded
 - `docs/PREVIEW_SETUP.md`
   - build and verification details
 - `docs/RUN_DEMO_LOCALLY.md`
@@ -55,7 +55,7 @@ The demo now includes:
 
 - Stitch is optional, not required.
   - The source of truth is now the local React app.
-- Sensitive Rhino visuals were removed.
+- Sensitive prior deal visuals were removed.
   - The current chart system is synthetic and interactive.
 - The intro screen explains the operating model before the workflow animation begins.
 - The demo can be used in two modes:

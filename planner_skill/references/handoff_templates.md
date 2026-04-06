@@ -220,7 +220,7 @@ Wait for the Corp Dev Manager to review your clarity check before proceeding to 
 | **Seller's advisor** | [Bank/advisor] |
 | **Stage** | [Current stage] |
 | **Economic archetypes** | [SaaS / Payments / Deposits / etc.] |
-| **Cross-sell base** | [[Core Product] / CK / Mailchimp / etc.] |
+| **Cross-sell base** | [Acquirer product line used for synergy modeling] |
 
 ---
 
@@ -330,7 +330,7 @@ Wait for the Corp Dev Manager to review your clarity check before proceeding to 
 
 **Pragmatism over robustness**: [Where did you choose "good enough"? What would you do differently with unlimited context/compute?]
 
-**Deal-specific assumptions**: [What assumptions came from a prior deal/Crown/Finish data shapes rather than generalizable logic?]
+**Deal-specific assumptions**: [What assumptions came from prior deal data shapes rather than generalizable logic?]
 
 **Unhandled edge cases**: [What did you think about but decide not to handle? What inputs would produce wrong output?]
 

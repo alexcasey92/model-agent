@@ -12,7 +12,7 @@ This is a self-contained React/Vite demo that presents the model-agent workflow 
   - creative audit
   - local run instructions
   - preview/build notes
-  - Rhino style memory
+  - corporate design system style memory
   - knowledge transfer
   - Stitch prompt for optional parallel exploration
 - `run_demo.command`: one-click local launcher on Mac
