@@ -30,11 +30,11 @@ Definitions for terms used throughout the M&A Skill Stack.
 
 **Dual Waterfall** — SaaS revenue architecture where logo count and MRR are tracked as parallel but distinct cohort waterfalls. Logos decay by the retention curve; MRR decays by NRR (which includes expansion). The two diverge whenever expansion revenue exists.
 
-**Dynamic_Time** — Tab that maps calendar year periods to Acquirer fiscal year periods via the 7/12 + 5/12 bridge.
+**Dynamic_Time** — Tab that maps calendar year periods to Acquirer fiscal year periods using the configured FY start month.
 
 **Economic Archetype** — Classification of how a target company makes money. Six types: SaaS/Subscription, Payments/Interchange, Deposits/Banking, Lending/Credit, Marketplace/Platform, Ad/Lead-Gen. A target can span multiple.
 
-**FY Bridge (7/12 + 5/12)** — Acquirer's fiscal year runs Aug–Jul. Seller models are typically calendar year. The bridge formula: 5 months of CY_N + 7 months of CY_N+1 = FY_N+1. Dynamic_Time manages this mapping.
+**FY Bridge** — CY→FY mapping driven by the acquirer's configured fiscal year. For an Aug-start FY, the bridge formula is 5 months of CY_N + 7 months of CY_N+1 = FY_N+1. Dynamic_Time manages this mapping.
 
 **IB Color Standard** — Cell formatting convention: Blue = hardcoded inputs, Black = same-sheet formulas, Green = cross-sheet links, Yellow fill = key assumptions.
 

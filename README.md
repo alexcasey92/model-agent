@@ -1,21 +1,22 @@
 # model-agent
 
-**A multi-agent framework for building investment-banking-grade acquisition models using AI.**
+**A phase-based agent system for high-stakes spreadsheet-centric workflows.**
 
 ---
 
 ## The Problem
 
-Corporate Development teams rely on manual Excel workflows that take weeks to build a single acquisition model. The seller's advisor sends a forecast model, and the acquirer's team must interrogate it, build their own layer on top (synergies, integration costs, DCF), audit everything, and deliver a CEO-ready package — all under deal-speed timelines.
+This repo exists because single-session AI workflows were fast but unreliable for executive-grade analytical work. They could produce polished outputs that skipped edge cases, approximated math, trusted assumptions they should have challenged, or effectively self-approved their own mistakes.
 
-AI can do the mechanical work, but only if you separate *thinking* from *building* from *auditing*. Mixing these cognitive modes in a single session produces models that trust seller assumptions they should question, or audit their own work without adversarial rigor.
+The current proving ground is M&A execution. A seller's advisor sends a forecast model, the acquirer's team must interrogate it, build their own layer on top, calibrate assumptions from customer data when available, audit everything independently, and deliver a leadership-ready package under deal-speed timelines. The underlying idea is broader than M&A: reliability improves when *questioning*, *building*, and *auditing* are separated into different phases with explicit handoffs and human gates.
 
 ## Architecture
 
 ```
 ┌─────────────────────────────────────────────────────────┐
-│                    Corp Dev Manager                      │
-│              (human-in-the-loop at every gate)           │
+│               Human Operator / Deal Lead                 │
+│      (current deployment: Corp Dev, gatekeeper at        │
+│                    every approval point)                 │
 └────────────┬──────────────┬──────────────┬──────────────┘
              │              │              │
       ┌──────▼──────┐ ┌────▼─────┐ ┌──────▼──────┐
@@ -31,12 +32,30 @@ AI can do the mechanical work, but only if you separate *thinking* from *buildin
 - **Phase 0 — Interrogation** (Auditor mode): Structural mapping, assumption deep dive, risk register. Self-contained — does not need the Model Spec.
 - **Phase 0.5 — Customer Cube Analysis** (conditional): Segmentation, retention curves, unit economics derivation from raw customer data.
 - **Phase 1 — Acquirer Layer Build** (Builder mode): Control_Toggle → Synergy_Waterfall → Integration_Costs → EVP_PL → DCF. Full acquisition model.
-- **Phase 2 — Charting & IC Deck** (planned): Chart PNGs + PPTX assembly.
+- **Phase 2 — Charting & IC Deck** (outside current release): Chart PNGs + PPTX assembly.
 - **Phase 3 — Audit & Delivery** (Adversarial mode): Two-tier audit — continuous (every iteration) + terminal (formula, structural, calibration, narrative).
+
+## Why This Matters To Agent Builders
+
+Even though the current deployment is acquisition modeling, the repo is really a worked example of agent reliability architecture:
+
+- **Cognitive mode separation** keeps generation and validation out of the same context window.
+- **Structured handoffs** turn chat sessions into a persistent operating memory instead of relying on implicit context.
+- **Human approval gates** prevent agents from silently self-approving leadership-facing output.
+- **Locked decisions with provenance** convert painful failures into explicit policy that future sessions can inherit.
+- **Synthetic validation and eval harnesses** turn hard-won lessons into regression checks instead of tribal memory.
+
+## Fastest Proof Path
+
+If you want to evaluate the system quickly, start with the repo-owned proof artifacts:
+
+- **Synthetic dry run**: `python3 tools/run_synthetic_validation.py`
+- **Safe end-to-end rehearsal pack**: `examples/synthetic_deal/`
+- **Visual workflow demo**: `examples/demo_walkthrough/` (see `docs/RUN_DEMO_LOCALLY.md`)
 
 ## What It Produces
 
-From seller data + deal thesis, the system builds:
+From seller data + deal thesis, the current M&A implementation builds:
 
 - **Full acquisition model** (Excel): Dynamic_Time, Control_Toggle, Calibration, Revenue Engine, Synergy_Waterfall, Integration_Costs, Detailed_PL, BU Impact output, DCF, UE Dashboard
 - **Risk register** with deal-specific flags
@@ -48,14 +67,16 @@ From seller data + deal thesis, the system builds:
 | Principle | Why It Matters |
 |-----------|---------------|
 | **Cognitive mode separation** | Builder agents trust; auditor agents question. Never mix in one session. |
-| **Locked decisions** | 66+ design decisions with provenance, rationale, and lesson-learned. Prevents regression. |
+| **Locked decisions** | 66+ design decisions with provenance, rationale, and lessons learned. Prevent regression and preserve hard-won judgment. |
 | **Numbered handoffs** | Context travels between sessions via structured docs, not memory. |
 | **Read-only audit** | Phase 3 never edits the model — it flags issues for the human to resolve. |
-| **Human-in-the-loop** | Every phase gate requires Corp Dev Manager approval. Agents cannot self-approve. |
+| **Human-in-the-loop** | Every phase gate requires explicit human approval. Agents cannot self-approve. |
+| **Compounding feedback loop** | Retrospectives, lessons-learned issues, and changelog-driven refinement feed new failure patterns back into the system. |
+| **Eval-backed refinement** | Synthetic validation, holdout tests, and Phase 0.5 eval harnesses catch regressions before release. |
 
-## Deal Archetypes
+## Current Domain Coverage
 
-The framework handles targets across economic archetypes:
+The current implementation handles acquisition targets across economic archetypes:
 
 | Archetype | Depth | Notes |
 |-----------|-------|-------|
@@ -70,12 +91,7 @@ A single target can span multiple archetypes. The Planner identifies which apply
 
 ## Getting Started
 
-```bash
-git clone https://github.com/your-org/model-agent.git
-cd model-agent
-```
-
-See [QUICKSTART.md](QUICKSTART.md) for the step-by-step operational guide.
+Open the repo in Claude Code or Cursor, or upload a tested snapshot to Claude.ai. See [QUICKSTART.md](QUICKSTART.md) for the step-by-step operational guide and tool-specific setup paths.
 
 **Quick validation** (no deal data needed):
 
@@ -102,17 +118,17 @@ This runs the full test suite, synthetic deal flow, Phase 0.5 eval harness, and 
 - **173+ tests** (unit + generalization holdout)
 - **66 locked decisions** with provenance
 - **6 economic archetypes** (3 deep, 3 starter)
-- Battle-tested on real deal workflows
+- Applied to live deal workflows and synthetic validation packs
 
-## Setup
+## Setup By Tool
 
-Works with **Claude Code**, **Cursor**, or **Claude.ai** (via zip upload). See [QUICKSTART.md](QUICKSTART.md) for setup instructions per tool.
+Works with **Claude Code**, **Cursor**, or **Claude.ai** (via uploaded snapshot). See [QUICKSTART.md](QUICKSTART.md) for setup instructions per tool.
 
 ## Contributing
 
 The framework gets stronger with every deal and every piece of input:
 
-- **Point me to great models** — especially Lending, Marketplace, and Ad/Lead-Gen archetypes
+- **Share strong workflows or models** — especially Lending, Marketplace, and Ad/Lead-Gen archetypes
 - **Share domain knowledge** — each archetype has its own modeling patterns
 - **Flag what's missing** — see [How to Give Feedback](wiki/How-to-Give-Feedback.md)
 

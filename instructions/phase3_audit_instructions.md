@@ -223,7 +223,7 @@ The model uses `CHOOSE($B$5, ...)` for revenue scenarios and `CHOOSE($B$252, ...
 - [ ] Dynamic_Time stub months match the deal's close date assumption
 - [ ] First full FY starts in the correct month
 - [ ] Column mapping ranges (start column, end column) for each Acquirer FY correctly bracket the corresponding seller model CY months
-- [ ] The 7/12 + 5/12 bridge (or appropriate CY→FY mapping) is correct for the stub year
+- [ ] The configured CY→FY bridge is correct for the stub year
 - [ ] Every SUM() range in Detailed_PL that references the seller model uses the Dynamic_Time column letters (not hardcoded ranges)
 - [ ] Changing the close date in Control_Toggle (if parameterized) correctly cascades through Dynamic_Time → Detailed_PL SUM() ranges
 
@@ -354,7 +354,7 @@ This is the "what breaks" test. The builder constructed a model that works today
 - [ ] **Mid-tab checkpoint log**: For tabs with 30+ monthly columns (Synergy_Forecast, Segment Cohort tabs), verify the builder handoff doc contains a checkpoint log with column ranges, recalc results, and spot-check values. Missing checkpoint logs indicate the builder skipped intra-tab validation — the tab may contain undetected mid-column errors. If no checkpoint log exists, run Suite 1 (Formula Health Scan) with elevated scrutiny on these specific tabs, paying particular attention to columns 10–20 where early reference errors would first appear.
 - [ ] **Hardcode leaks**: Are any scenario-specific values hardcoded outside CHOOSE() structures? A builder under time pressure may hardcode a value "temporarily" and forget to convert it. Search all Acquirer tab formulas for literal numeric values that should be CHOOSE() references.
 - [ ] **Dead formulas**: Are there formula cells that reference tabs or ranges that no longer exist but don't produce an error (e.g., referencing an empty cell that returns 0 instead of the intended value)?
-- [ ] **7/12 + 5/12 bridge**: For Acquirer FY deals, verify the CY→FY conversion holds for ALL periods. The first FY (stub period) is the most common failure point.
+- [ ] **Configured CY→FY bridge**: Verify the conversion implied by the acquirer's FY start month holds for ALL periods. The first FY (stub period) is the most common failure point.
 - [ ] **Time boundary behavior**: Does the model behave correctly at the boundaries — month 1 of synergies, last month of integration window (Q8), transition from ramp to steady-state?
 
 ---

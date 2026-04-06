@@ -1,9 +1,9 @@
 # Your First Deal — Operational Quickstart
-## Acquirer Corp Dev — M&A Skill Stack
+## Current Deployment: Corp Dev / M&A
 
 This guide is for human operators setting up the repo for the first time. If you are an agent session, start from [CLAUDE.md](CLAUDE.md) instead.
 
-This guide walks you through running your first deal using the skill stack. It assumes you've read [Getting Started](wiki/Getting-Started.md) and know what the system does. This is the how-to.
+This guide walks you through running the current M&A deployment of the system. The broader pattern is phase-separated agent work with explicit handoffs, human approval gates, and adversarial audit; this document covers the acquisition-modeling implementation. It assumes you've read [Getting Started](wiki/Getting-Started.md) and know what the system does. This is the how-to.
 
 Key acronyms used throughout: VDR (Virtual Data Room), BUC (Business Unit Contribution), DCF (Discounted Cash Flow), WACC (Weighted Average Cost of Capital), PGR (Perpetuity Growth Rate). See [Glossary](wiki/Glossary.md) for the full list.
 
@@ -59,11 +59,7 @@ If you want an attachable fake deal for Planner rehearsal, use the repo-owned pa
 
 ### Claude Code
 
-```bash
-git clone https://github.com/your-org/model-agent.git
-```
-
-Point your project to the repo root. The Planner will find everything it needs.
+Use your local checkout or clone the public repository URL for this project once it is hosted. Point your project to the repo root. The Planner will find everything it needs.
 
 ### Cursor
 
@@ -139,7 +135,7 @@ The Planner will classify the input tier (1/2/3), confirm archetype classificati
 
 ## Step 6: Run Phase 2 (Charts & Deck)
 
-Phase 2 (charting and deck generation) instructions are planned but not yet included in this release. Treat Phase 2 as not yet canonical.
+Phase 2 (charting and deck generation) sits outside this release for now. Treat it as an optional downstream workflow, not part of the canonical shipped path.
 
 **When available**: Charting agents will generate PNG charts following the corporate style (1875x975px, 500 DPI, Inter fonts). A deck agent will assemble them into the IC PPTX.
 
@@ -162,7 +158,7 @@ See `instructions/phase3_audit_instructions.md` for the full methodology, check 
 
 ## Step 8: Post-Deal Retrospective
 
-After IC submission (or when the deal concludes), fill out the deal retrospective template (`templates/deal_retrospective_blank.md`). This captures what worked, what didn't, and what should change in the spec. Feed any new lessons learned to Alex for inclusion in the Model Spec appendix.
+After IC submission (or when the deal concludes), fill out the deal retrospective template (`templates/deal_retrospective_blank.md`). This captures what worked, what didn't, and what should change in the spec. Feed any new lessons learned back into the repo through the retrospective or Discussions workflow.
 
 ---
 
@@ -175,13 +171,13 @@ Phase 0 is strongly recommended — it catches seller model issues before you bu
 Common (e.g., a fintech with both Payments and Deposits revenue). The Planner handles this — it selects the relevant business type modules and the builder constructs archetype engine tabs for each.
 
 **"What if the seller model is terrible?"**
-That's what input tiers are for. A Tier 3 input (sparse data) means Phase 0 will be short and Phase 1 will require more Corp Dev Manager input on assumptions. The system adapts.
+That's what input tiers are for. A Tier 3 input (sparse data) means Phase 0 will be short and Phase 1 will require more human operator input on assumptions. The system adapts.
 
-**"How do I give feedback on the skill stack?"**
+**"How do I give feedback on the system?"**
 See [How to Give Feedback](wiki/How-to-Give-Feedback.md) for details. The fastest path: fill out the deal retrospective template after your deal, or post in the repo Discussions tab.
 
 **"I'm getting errors / the agent is confused."**
-Check that you're on the latest version of the repo (`git pull`). Verify the Planner has access to `SKILL.md` and references. If the problem persists, reach out to Alex with the conversation export.
+Check that your local checkout is on the latest version of the repo and that the Planner has access to `SKILL.md` and references. If the problem persists, open an issue or Discussion with the conversation export.
 
 **"Can I test the repo without real deal data first?"**
 Yes. Run `python3 tools/run_synthetic_validation.py` from the repo root. That uses only repo-owned synthetic cubes, the seed eval manifest, and the synthetic workflow demo.
@@ -189,4 +185,4 @@ Yes. Run `python3 tools/run_synthetic_validation.py` from the repo root. That us
 ---
 
 *Your First Deal — Operational Quickstart*
-*Acquirer Corp Dev — M&A Skill Stack*
+*Current Deployment: Corp Dev / M&A*

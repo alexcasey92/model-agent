@@ -166,11 +166,11 @@ def check_zip_structure(zip_path, results):
             results.append(("PASS", "Zip clean: no .pytest_cache entries"))
 
 
-def check_blob_master_links(root, results):
-    """Scan wiki files for blob/master links. Informational only."""
+def check_blob_main_links(root, results):
+    """Scan wiki files for blob/main links. Informational only."""
     wiki_dir = os.path.join(root, "wiki")
     if not os.path.isdir(wiki_dir):
-        results.append(("INFO", "blob/master links: wiki/ directory not found"))
+        results.append(("INFO", "blob/main links: wiki/ directory not found"))
         return
 
     count = 0
@@ -178,13 +178,18 @@ def check_blob_master_links(root, results):
         if fname.endswith(".md"):
             path = os.path.join(wiki_dir, fname)
             content = open(path).read()
-            hits = content.count("blob/master")
+            hits = content.count("blob/main")
             count += hits
 
     if count > 0:
-        results.append(("INFO", f"blob/master links: {count} found in wiki/ (expected on GitHub)"))
+        results.append(("INFO", f"blob/main links: {count} found in wiki/ (expected on GitHub)"))
     else:
-        results.append(("PASS", "blob/master links: none found in wiki/"))
+        results.append(("PASS", "blob/main links: none found in wiki/"))
+
+
+def check_blob_master_links(root, results):
+    """Backward-compatible alias for older tests/imports."""
+    check_blob_main_links(root, results)
 
 
 def main():
@@ -212,7 +217,7 @@ def main():
     else:
         results.append(("INFO", "Zip structure: skipped (no --zip provided)"))
 
-    check_blob_master_links(root, results)
+    check_blob_main_links(root, results)
 
     # Print results
     failures = 0

@@ -535,23 +535,32 @@ def extract_labeled_rows(
 
 def find_choose_formulas(
     wb,
-    intuit_tabs: Optional[List[str]] = None,
+    selected_tabs: Optional[List[str]] = None,
     max_rows: int = DEFAULT_MAX_ROWS,
     max_cols: int = DEFAULT_MAX_COLS,
+    **kwargs: Any,
 ) -> List[Dict[str, str]]:
     """
     Find all CHOOSE() formulas across specified tabs and extract the toggle cell reference.
 
     Args:
         wb: Workbook loaded with data_only=False.
-        intuit_tabs: List of tab names to scan. If None, scans all tabs.
+        selected_tabs: List of tab names to scan. If None, scans all tabs.
 
     Returns:
         List of dicts: {"sheet", "cell", "formula", "toggle_ref"}
         where toggle_ref is the cell reference inside CHOOSE (e.g., "Control_Toggle!$B$5").
     """
+    legacy_tabs = kwargs.pop("intuit_tabs", None)
+    if kwargs:
+        unknown = ", ".join(sorted(kwargs))
+        raise TypeError(f"Unexpected keyword argument(s): {unknown}")
+
+    if selected_tabs is None and legacy_tabs is not None:
+        selected_tabs = legacy_tabs
+
     results = []
-    tabs = intuit_tabs or wb.sheetnames
+    tabs = selected_tabs or wb.sheetnames
 
     choose_pattern = re.compile(r"CHOOSE\s*\(([^,]+),", re.IGNORECASE)
 
@@ -738,7 +747,7 @@ def main():
     elif args.mode == "choose":
         wb = load_safe(args.filepath)
         results = find_choose_formulas(
-            wb, intuit_tabs=args.tabs,
+            wb, selected_tabs=args.tabs,
             max_rows=args.max_rows, max_cols=args.max_cols,
         )
         wb.close()

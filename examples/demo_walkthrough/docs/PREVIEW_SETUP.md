@@ -4,25 +4,25 @@ This directory now contains a self-contained Vite/React preview app for the work
 
 ## Local Node toolchain
 
-A portable Node runtime was installed under:
+A portable Node runtime can be installed under:
 
-- `/Users/alex/Documents/Playground/.local/node-v24.14.1-darwin-arm64`
+- `$HOME/.local/node-v24.14.1-darwin-arm64`
 
 Use its binaries directly if `node` and `npm` are not on your shell path.
 
 ## Commands
 
-From `/Users/alex/Documents/Playground/model-agent/examples/demo_walkthrough`:
+From `model-agent/examples/demo_walkthrough`:
 
 ```bash
-PATH=/Users/alex/Documents/Playground/.local/node-v24.14.1-darwin-arm64/bin:$PATH npm install
-PATH=/Users/alex/Documents/Playground/.local/node-v24.14.1-darwin-arm64/bin:$PATH npm run dev
+PATH="$HOME/.local/node-v24.14.1-darwin-arm64/bin:$PATH" npm install
+PATH="$HOME/.local/node-v24.14.1-darwin-arm64/bin:$PATH" npm run dev
 ```
 
 To build for verification:
 
 ```bash
-PATH=/Users/alex/Documents/Playground/.local/node-v24.14.1-darwin-arm64/bin:$PATH npm run build
+PATH="$HOME/.local/node-v24.14.1-darwin-arm64/bin:$PATH" npm run build
 ```
 
 To preview the built static app without Vite:

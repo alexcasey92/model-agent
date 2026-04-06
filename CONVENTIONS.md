@@ -63,7 +63,7 @@ Dollar sign goes inside the parentheses: `($30)` not `$(30)`.
 
 **CHOOSE() architecture:** All scenario-dependent values use `CHOOSE($B$2, case1, case2, case3, ...)`. Switching scenarios = changing one cell (B2). Never hardcode scenario-specific values outside CHOOSE() formulas.
 
-**Dynamic_Time bridge:** Acquirer FY = Aug–Jul. Seller models are usually calendar year. The 5/12 + 7/12 bridge converts: 5 months of CY_N (Aug–Dec) + 7 months of CY_N+1 (Jan–Jul) = FY_N+1.
+**Dynamic_Time bridge:** The acquirer's FY start month is configurable. Seller models are usually calendar year. For an Aug-start FY, the bridge converts 5 months of CY_N (Aug–Dec) + 7 months of CY_N+1 (Jan–Jul) = FY_N+1.
 
 **BU Impact** is the primary valuation metric. Pre-Integration EBITDA + Integration Costs (where costs are negative), net of GAAP-only deal costs (acct 80016). This is what IC evaluates.
 

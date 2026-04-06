@@ -49,7 +49,7 @@ The single source of truth for all model assumptions. Every hardcoded input in t
 - **Scenario Toggle** (Row 2): CHOOSE-based switch. Minimum 3 cases: Seller's management case, Acquirer base case, Acquirer downside. Additional cases (street consensus, upside) are deal-specific.
 - **Synergy Switch** (Row 3): Binary ON/OFF for Acquirer cross-sell synergies. Must be independently toggleable from scenario selection.
 - **Display Currency** (Row 4): Native currency of seller model. USD for US targets, GBP/EUR/etc. for international.
-- **Period View Toggle** (Row 5): FY (Acquirer Aug–Jul) or CY (seller native). Controls display labels only — underlying data is always stored in both bases.
+- **Period View Toggle** (Row 5): FY (Acquirer fiscal year) or CY (seller native). Controls display labels only — underlying data is always stored in both bases.
 - **Time & Deal Parameters**: Close date, stub months, forecast horizon, first full FY post-close.
 - **Synergy Parameters**: Acquirer cross-sell base definition (deal-specific — could be core product subscribers, secondary platform users, adjacent product accounts, etc.), penetration rates (per scenario), base size, growth rate, gross margin assumption, volume driver assumptions (deposits, spend, subscriptions, leads, etc.). All linked from here to Synergy_Forecast.
 - **Standalone Parameters**: Summary of seller model's key metrics — customer count, revenue, GP, growth trajectory. These are *display-only summaries* that reference the seller model; they don't drive calculations.
@@ -65,14 +65,14 @@ The single source of truth for all model assumptions. Every hardcoded input in t
 
 #### Tab 2: Dynamic_Time
 
-Maps the seller model's time periods to Acquirer fiscal years. This is the bridge between "the seller model thinks in calendar-year months" and "Acquirer thinks in Aug–Jul fiscal years."
+Maps the seller model's time periods to Acquirer fiscal years. This is the bridge between "the seller model thinks in calendar-year months" and "the acquirer reports on its own fiscal-year cadence."
 
 **Required Sections**:
 - **Deal Parameters**: Close date, FY start month (8=August), stub months, first full FY.
 - **Monthly Time Map**: Every post-close month indexed with: calendar date, Acquirer FY, FY label, FY month number, CY, days in month, stub flag.
 - **Column Mapping Table**: Maps each Acquirer FY to the seller model's column range. Example: "FY27 = Aug 2026 – Jul 2027 = seller model columns AG–AR." This is the critical reference when building SUM formulas in Detailed_PL.
 
-**Why This Tab Exists**: Seller models are almost always calendar-year (Jan–Dec). Acquirer's FY is Aug–Jul. Every revenue, cost, and cash flow number must be re-aggregated on Acquirer's basis. Without this map, the SUM() ranges in Detailed_PL would be wrong. The 7/12 + 5/12 bridge (5 months of CY_N + 7 months of CY_N+1 = FY_N+1) is the fundamental conversion.
+**Why This Tab Exists**: Seller models are almost always calendar-year (Jan–Dec). The acquirer's FY start month is configurable. Every revenue, cost, and cash flow number must be re-aggregated on the acquirer's basis. Without this map, the SUM() ranges in Detailed_PL would be wrong. For an Aug-start FY, the bridge is 5 months of CY_N + 7 months of CY_N+1 = FY_N+1.
 
 #### Tab 3: Synergy_Forecast
 
@@ -86,7 +86,7 @@ The monthly-granularity cross-sell revenue engine. This is where the actual syne
 - **Monthly Synergy OpEx** (if toggled on): S&M, R&D, G&A allocations against synergy revenue, monthly.
 - **FY Aggregation Summary Rows**: At the bottom of the tab, SUM() rows that aggregate monthly columns into Acquirer FY periods using Dynamic_Time column mapping. These summary rows are what Synergy_Waterfall references.
 
-**Why Monthly**: The 7/12 + 5/12 FY bridge requires monthly precision. If synergy revenue starts in Aug 2026 (FY27 month 1) but the penetration rate ramps quarterly, the annual summary would miss the intra-year timing. Monthly also enables the Detailed_PL to pull precise stub-period values (e.g., 2 months of synergy in a Jun–Jul stub).
+**Why Monthly**: CY→FY bridges require monthly precision. If synergy revenue starts in Aug 2026 (FY27 month 1) but the penetration rate ramps quarterly, the annual summary would miss the intra-year timing. Monthly also enables the Detailed_PL to pull precise stub-period values (e.g., 2 months of synergy in a Jun–Jul stub).
 
 #### Tab 4: Synergy_Waterfall
 
@@ -422,13 +422,13 @@ These apply to every cell in every tab. No exceptions.
 
 ---
 
-### A3. Acquirer Policy Constants
+### A3. Acquirer Policy Defaults
 
-These values are set by Acquirer corporate policy and do not vary by deal:
+These values come from acquirer policy or deal configuration. The fiscal calendar must match the current acquirer; the example below uses an Aug-start year.
 
 | Parameter | Value | Source |
 |-----------|-------|--------|
-| Fiscal Year | Aug 1 – Jul 31 | Acquirer corporate |
+| Fiscal Year | Configurable by acquirer (example: Aug 1 – Jul 31) | Acquirer configuration |
 | Integration Window | 8 quarters | M&A policy |
 | Q1–Q4 Integration Funding | CEO Funds (zero-sum transfer) | M&A policy |
 | Q5–Q8 Integration Funding | Department absorbs | M&A policy |

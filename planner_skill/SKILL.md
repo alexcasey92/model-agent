@@ -188,12 +188,12 @@ When your session ends, write a handoff for the next Planner. See `references/ha
 
 ## 7. Constants & Conventions
 
-These are invariant across all deals:
+These conventions apply across all deals, with the fiscal calendar driven by the current acquirer configuration:
 
 | Parameter | Value |
 |-----------|-------|
-| Acquirer Fiscal Year | Aug 1 – Jul 31 |
-| FY/CY Bridge | 7/12 + 5/12 (5 months CY_N + 7 months CY_N+1 = FY_N+1) |
+| Acquirer Fiscal Year | Configurable by acquirer (example: Aug 1 – Jul 31) |
+| FY/CY Bridge | Derived from FY start month (example for an Aug-start FY: 5 months CY_N + 7 months CY_N+1 = FY_N+1) |
 | Integration Window | 8 quarters (Q1–Q4 CEO Funds, Q5–Q8 department absorbs) |
 | Retention RSU Duration | 3 years (standard) |
 | Deal Costs Account | 80016 (GAAP-only, excluded from BU Impact) |

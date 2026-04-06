@@ -82,9 +82,9 @@ The Planner coordinates, dispatches, validates, and writes handoffs. It never wr
 The Phase 0 agent receives only `phase0_agent_instructions.md` and the seller model. It does not receive the Model Spec. This keeps the Phase 0 agent in pure interrogation mode without anchoring to the Acquirer model architecture.
 *Provenance: Pipeline design. Locked because giving Phase 0 agents the model spec caused them to evaluate the seller model against Acquirer's framework rather than on its own terms — missing structural issues that don't map to Acquirer's tab architecture.*
 
-**18. FY/CY bridge: 7/12 + 5/12 (5 months CY_N + 7 months CY_N+1 = FY_N+1).**
-Acquirer FY is Aug 1 – Jul 31. Seller models are almost always calendar-year. The bridge formula is: 5 months of CY_N (Aug–Dec) + 7 months of CY_N+1 (Jan–Jul) = FY_N+1. Dynamic_Time tab implements this.
-*Provenance: Acquirer fiscal calendar. Locked because it's institutional fact.*
+**18. FY/CY bridge follows the configured acquirer fiscal year start month.**
+Seller models are almost always calendar-year. Dynamic_Time must derive the CY→FY bridge from the configured FY start month. For an Aug-start FY, the bridge formula is 5 months of CY_N (Aug–Dec) + 7 months of CY_N+1 (Jan–Jul) = FY_N+1.
+*Provenance: Framework design. Locked because hardcoding one corporate calendar breaks portability across acquirers.*
 
 ## Decisions from v1.3.7 Session
 

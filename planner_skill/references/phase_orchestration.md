@@ -394,7 +394,7 @@ Phase 3 uses a **two-tier architecture** that reflects the iterative reality of 
 - Negative scenario: negative EBITDA handled correctly downstream?
 - Row insertion fragility in seller model → Detailed_PL SUM() ranges
 - Hardcode leaks: scenario-specific values outside CHOOSE()?
-- 7/12 + 5/12 bridge holds for all FY periods?
+- Configured CY→FY bridge holds for all FY periods?
 - Time boundary behavior: month 1 of synergies, Q8 integration window end
 
 **Level 3 — Calibration validation** (if Phase 0.5 ran):

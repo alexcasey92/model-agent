@@ -1,12 +1,12 @@
 # Run the demo locally
 
-This runbook is for opening the Acquirer workflow demo in a browser window on this Mac.
+This runbook is for opening the Acquirer workflow demo in a browser window on your machine.
 
 ## Fastest option
 
-In Finder, go to:
+In Finder, go to the repo's demo folder:
 
-`/Users/alex/Documents/Playground/model-agent/examples/demo_walkthrough`
+`model-agent/examples/demo_walkthrough`
 
 Then double-click:
 
@@ -33,8 +33,8 @@ When finished:
 2. Run:
 
 ```bash
-cd /Users/alex/Documents/Playground/model-agent/examples/demo_walkthrough
-PATH=/Users/alex/Documents/Playground/.local/node-v24.14.1-darwin-arm64/bin:$PATH /Users/alex/Documents/Playground/.local/node-v24.14.1-darwin-arm64/bin/npm run dev -- --host 127.0.0.1 --port 4173
+cd /path/to/model-agent/examples/demo_walkthrough
+PATH="$HOME/.local/node-v24.14.1-darwin-arm64/bin:$PATH" npm run dev -- --host 127.0.0.1 --port 4173
 ```
 
 3. Open this URL in a browser:

@@ -4,9 +4,9 @@
 
 ## What This Is
 
-A domain-specific M&A skill stack for Acquirer Corp Dev. It codifies the deal workflow — seller model interrogation through CEO-ready model and deck — into structured instruction docs, Python tools, and reference files that AI agents follow across separate sessions.
+A phase-based agent system for high-stakes spreadsheet-centric workflows, proven in M&A execution. It codifies a workflow built after single-session AI proved unreliable for executive-grade work: seller-model interrogation, empirical calibration, model construction, and adversarial audit all run in separate sessions with distinct cognitive modes, explicit handoffs, and human approval gates.
 
-This is **not** a framework, not a library. It's a domain-specific tool for a Corp Dev team. The primary user is the Corp Dev Manager who orchestrates agents through this system. Key acronyms: VDR, BU Impact, DCF, WACC, PGR — see `wiki/Glossary.md` for definitions.
+This is **not** a general-purpose library. It is an opinionated schema, toolchain, and instruction stack for one demanding domain. The current proving ground is Corp Dev acquisition modeling; the transferable ideas are cognitive mode separation, cross-session memory via handoffs, read-only audit, and eval-backed refinement. Key acronyms: VDR, BU Impact, DCF, WACC, PGR — see `wiki/Glossary.md` for definitions.
 
 ## Repo Layout
 
@@ -34,13 +34,13 @@ wiki/                  ← Getting Started, Glossary, How-to-Give-Feedback
 
 This file is the canonical onboarding doc for agent sessions. Human operators should start from [README.md](README.md).
 
-The canonical artifact is the **zip file** (`model-agent-v1_3_22.zip`). Claude.ai sessions start by uploading the zip. Claude Code handles pushes. They must stay in sync — if they diverge, the most recently tested zip is authoritative.
+The canonical artifact is the current tested repo snapshot. Claude.ai sessions may start from an uploaded snapshot; repo-native tools work directly from the checkout. They must stay in sync — if they diverge, the most recently tested artifact is authoritative.
 
-**Typical deal flow:** NDA signed → VDR files downloaded → seller model uploaded to agent → Phase 0 → Phase 0.5 (conditional) → Phase 1 → Phase 2 (planned — instructions not yet shipped) → Phase 3 → CEO approval. For safe process rehearsal, use the repo-owned synthetic pack in `examples/synthetic_deal/`.
+**Typical deal flow:** NDA signed → VDR files downloaded → seller model uploaded to agent → Phase 0 → Phase 0.5 (conditional) → Phase 1 → Phase 2 (outside this release) → Phase 3 → final leadership review. For safe process rehearsal, use the repo-owned synthetic pack in `examples/synthetic_deal/`.
 
 **Each phase runs in a separate session with a separate cognitive mode.** Phase 0 = auditor, Phase 1 = builder, Phase 3 = adversarial. Modes never mix. Handoff docs carry context between sessions.
 
-**Human-in-the-loop is mandatory.** The Corp Dev Manager reviews and approves every phase gate. Agents cannot self-approve. The Corp Dev Manager may take the Excel offline, edit it manually (adjust assumptions, add rows, restructure), and re-upload the modified file for the agent to continue. This is expected workflow, not an edge case.
+**Human-in-the-loop is mandatory.** The human operator reviews and approves every phase gate. In the current deployment this is typically a Corp Dev lead. Agents cannot self-approve. The human may take the Excel offline, edit it manually (adjust assumptions, add rows, restructure), and re-upload the modified file for the agent to continue. This is expected workflow, not an edge case.
 
 ## Locked Conventions (Do Not Override)
 
@@ -61,11 +61,11 @@ These are enforced across all instruction docs and the Model Spec. See `locked_d
 - Run `recalc.py` after every meaningful change
 - Zero formula errors is a hard gate
 
-**Model architecture:** Control_Toggle → Synergy_Waterfall/Forecast → Integration_Costs → EVP_PL/Detailed_PL → DCF. Dynamic_Time maps FY/CY periods (Acquirer FY = Aug–Jul; 5/12 + 7/12 bridge). All assumptions centralized in Control_Toggle; downstream tabs pull via cross-sheet refs. Never hardcode values that should be formula-linked.
+**Model architecture:** Control_Toggle → Synergy_Waterfall/Forecast → Integration_Costs → EVP_PL/Detailed_PL → DCF. Dynamic_Time maps FY/CY periods using the configured Acquirer FY start month (for an Aug-start FY, the bridge is 5/12 + 7/12). All assumptions centralized in Control_Toggle; downstream tabs pull via cross-sheet refs. Never hardcode values that should be formula-linked.
 
 **BU Impact** is the primary valuation metric — Pre-Integration EBITDA adjusted for integration costs, net of GAAP-only deal costs (acct 80016). Not GAAP NI, not standalone EBITDA.
 
-**The Corp Dev Manager IS the data layer.** The agent specifies what benchmarks to pull and why. The human pulls from CapIQ/PitchBook/Damodaran. No API integration for market data. (Locked Decision #39.)
+**The human operator is the data layer.** The agent specifies what benchmarks to pull and why. In the current deployment, the operator pulls from CapIQ/PitchBook/Damodaran. No API integration for market data. (Locked Decision #39.)
 
 ## What Not to Do
 
@@ -88,6 +88,6 @@ Current version: **v1.3.23** (2026-03-30). 173 passed, 2 skipped (optional engin
 - Phase 0.5 eval only: `python tools/eval/run_phase05_eval.py --manifest tools/eval/fixtures/phase05_seed_manifest.json --output-dir ../eval_output`
 - All changes must pass the full test suite before creating a new zip
 - Version bumps touch: COMPATIBILITY.md (header + footer), README.md version table, SKILL.md compatibility string + decision count, phase_orchestration.md footer, CHANGELOG.md, wiki/Home.md (version + test count + decision count), wiki/Getting-Started.md (version string)
-- **Wiki links:** `wiki/*.md` files use `../blob/master/` relative paths. These resolve on GitHub but NOT in zip-uploaded Claude.ai sessions. In zip sessions, navigate files by path instead.
+- **Wiki links:** `wiki/*.md` files use `../blob/main/` relative paths. These resolve on GitHub but NOT in zip-uploaded Claude.ai sessions. In zip sessions, navigate files by path instead.
 - New locked decisions append to `locked_decisions.md` with sequential numbering, provenance, and date
 - The CHANGELOG reconstructs session work — each entry should capture what changed, why, and what was tested

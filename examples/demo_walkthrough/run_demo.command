@@ -4,7 +4,7 @@ set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 DEMO_DIR="$SCRIPT_DIR"
-PREFERRED_NODE_BIN="/Users/alex/Documents/Playground/.local/node-v24.14.1-darwin-arm64/bin"
+PREFERRED_NODE_BIN="$HOME/.local/node-v24.14.1-darwin-arm64/bin"
 
 cd "$DEMO_DIR"
 
