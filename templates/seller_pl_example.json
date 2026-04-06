@@ -1,0 +1,24 @@
+{
+  "_comment": "Seller P&L comparison data for cube_ingest.py --seller-pl flag. Extract monthly revenue and gross_profit from the seller model's P&L tab. Periods must be YYYY-MM format to match cube temporal aggregation. gross_profit is optional per period (omit if seller model doesn't break out GP). Values in raw dollars (not millions). The Planner agent should extract these values from the seller model using data_only=True to read computed values.",
+  "_format": "{ 'YYYY-MM': { 'revenue': <number>, 'gross_profit': <number|optional> } }",
+  "_usage": "python tools/phase05/cube_ingest.py cube.csv --schema schema.json --seller-pl seller_pl.json",
+
+  "2022-01": {"revenue": 1850000, "gross_profit": 740000},
+  "2022-02": {"revenue": 1920000, "gross_profit": 768000},
+  "2022-03": {"revenue": 2010000, "gross_profit": 824100},
+  "2022-04": {"revenue": 2050000, "gross_profit": 840500},
+  "2022-05": {"revenue": 2130000, "gross_profit": 873300},
+  "2022-06": {"revenue": 2200000, "gross_profit": 902000},
+  "2022-07": {"revenue": 2280000, "gross_profit": 934800},
+  "2022-08": {"revenue": 2350000, "gross_profit": 963500},
+  "2022-09": {"revenue": 2410000, "gross_profit": 988100},
+  "2022-10": {"revenue": 2500000, "gross_profit": 1025000},
+  "2022-11": {"revenue": 2580000, "gross_profit": 1057800},
+  "2022-12": {"revenue": 2650000, "gross_profit": 1086500},
+  "2023-01": {"revenue": 2730000, "gross_profit": 1119300},
+  "2023-02": {"revenue": 2800000, "gross_profit": 1148000},
+  "2023-03": {"revenue": 2900000, "gross_profit": 1189000},
+  "2023-04": {"revenue": 2980000},
+  "2023-05": {"revenue": 3050000},
+  "2023-06": {"revenue": 3150000}
+}

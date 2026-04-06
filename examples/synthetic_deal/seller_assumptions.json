@@ -1,0 +1,9 @@
+{
+  "SMB ARPC": 321.81,
+  "Enterprise ARPC": 1031.42,
+  "SMB churn": 0.034,
+  "Enterprise churn": 0.016,
+  "SMB LTV": 9800,
+  "Enterprise LTV": 38200,
+  "logo growth": 0.11
+}

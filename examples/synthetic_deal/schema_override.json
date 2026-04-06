@@ -1,0 +1,20 @@
+{
+  "identifier": [
+    "customer_id"
+  ],
+  "temporal": [
+    "month"
+  ],
+  "segment": [
+    "customer_segment"
+  ],
+  "revenue": [
+    "revenue"
+  ],
+  "profit": [
+    "gross_profit"
+  ],
+  "status": [
+    "is_active"
+  ]
+}

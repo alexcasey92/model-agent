@@ -1,0 +1,146 @@
+{
+  "name": "Phase 0.5 Synthetic Benchmarks (Seed)",
+  "description": "Repo-owned synthetic benchmark cases for Phase 0.5 eval. Real-deal manifests plug into the same harness later.",
+  "cases": [
+    {
+      "id": "seed_01_wide_format_grain",
+      "description": "Wide-format cube must be detected as unsupported grain, not long_format_monthly.",
+      "type": "gate_check",
+      "fixture": {
+        "cube_csv_inline": [
+          {"customer_id": "C001", "rev_2024_01": "1000", "rev_2024_02": "1100", "rev_2024_03": "1200", "rev_2024_04": "1300", "rev_2024_05": "1400", "rev_2024_06": "1500", "rev_2024_07": "1600", "rev_2024_08": "1700"},
+          {"customer_id": "C002", "rev_2024_01": "500", "rev_2024_02": "550", "rev_2024_03": "600", "rev_2024_04": "650", "rev_2024_05": "700", "rev_2024_06": "750", "rev_2024_07": "800", "rev_2024_08": "850"},
+          {"customer_id": "C003", "rev_2024_01": "300", "rev_2024_02": "310", "rev_2024_03": "320", "rev_2024_04": "330", "rev_2024_05": "340", "rev_2024_06": "350", "rev_2024_07": "360", "rev_2024_08": "370"}
+        ]
+      },
+      "expected": {
+        "grain": "wide_format",
+        "pipeline_completes": false
+      }
+    },
+    {
+      "id": "seed_02_contract_level_grain",
+      "description": "Contract-level cube (start_date/end_date, no period column) must be detected as unsupported.",
+      "type": "gate_check",
+      "fixture": {
+        "cube_csv_inline": [
+          {"customer_id": "C001", "contract_id": "K001", "start_date": "2023-01-01", "end_date": "2024-12-31", "contract_value": "50000"},
+          {"customer_id": "C001", "contract_id": "K002", "start_date": "2024-06-01", "end_date": "2025-12-31", "contract_value": "75000"},
+          {"customer_id": "C002", "contract_id": "K003", "start_date": "2023-03-01", "end_date": "2024-06-30", "contract_value": "30000"}
+        ]
+      },
+      "expected": {
+        "grain": "contract_level"
+      }
+    },
+    {
+      "id": "seed_03_retention_oracle",
+      "description": "KM right-censoring retention: logos active at panel end must be censored, not counted as churned.",
+      "type": "gate_check",
+      "fixture": {
+        "cube_csv_inline": [
+          {"customer_id": "C001", "month": "2024-01-01", "revenue": "1000", "is_active": "true"},
+          {"customer_id": "C001", "month": "2024-02-01", "revenue": "1000", "is_active": "true"},
+          {"customer_id": "C001", "month": "2024-03-01", "revenue": "1000", "is_active": "true"},
+          {"customer_id": "C002", "month": "2024-01-01", "revenue": "500", "is_active": "true"},
+          {"customer_id": "C002", "month": "2024-02-01", "revenue": "500", "is_active": "true"},
+          {"customer_id": "C002", "month": "2024-03-01", "revenue": "0", "is_active": "false"},
+          {"customer_id": "C003", "month": "2024-01-01", "revenue": "800", "is_active": "true"},
+          {"customer_id": "C003", "month": "2024-02-01", "revenue": "800", "is_active": "true"},
+          {"customer_id": "C003", "month": "2024-03-01", "revenue": "800", "is_active": "true"}
+        ],
+        "schema_override": {
+          "identifier": ["customer_id"],
+          "temporal": ["month"],
+          "revenue": ["revenue"],
+          "status": ["is_active"]
+        }
+      },
+      "expected": {
+        "grain": "long_format_monthly"
+      }
+    },
+    {
+      "id": "seed_04_waterfall_ndr_oracle",
+      "description": "Existing-book waterfall NDR must exclude new-logo revenue.",
+      "type": "gate_check",
+      "fixture": {
+        "cube_csv_inline": [
+          {"customer_id": "C001", "month": "2024-01-01", "revenue": "100"},
+          {"customer_id": "C001", "month": "2024-02-01", "revenue": "100"},
+          {"customer_id": "C001", "month": "2024-03-01", "revenue": "40"},
+          {"customer_id": "C002", "month": "2024-01-01", "revenue": "100"},
+          {"customer_id": "C002", "month": "2024-02-01", "revenue": "100"},
+          {"customer_id": "C002", "month": "2024-03-01", "revenue": "100"},
+          {"customer_id": "C003", "month": "2024-02-01", "revenue": "500"},
+          {"customer_id": "C003", "month": "2024-03-01", "revenue": "500"}
+        ],
+        "schema_override": {
+          "identifier": ["customer_id"],
+          "temporal": ["month"],
+          "revenue": ["revenue"]
+        }
+      },
+      "expected": {
+        "grain": "long_format_monthly"
+      }
+    },
+    {
+      "id": "seed_05_unit_econ_pooled_basis",
+      "description": "Unit econ ARPC must have both descriptive and computational pooled basis fields.",
+      "type": "gate_check",
+      "fixture": {
+        "cube_csv_inline": [
+          {"customer_id": "C001", "month": "2024-01-01", "revenue": "1000", "gp": "300"},
+          {"customer_id": "C001", "month": "2024-02-01", "revenue": "1000", "gp": "300"},
+          {"customer_id": "C001", "month": "2024-03-01", "revenue": "1000", "gp": "300"},
+          {"customer_id": "C002", "month": "2024-01-01", "revenue": "200", "gp": "60"},
+          {"customer_id": "C002", "month": "2024-02-01", "revenue": "200", "gp": "60"},
+          {"customer_id": "C002", "month": "2024-03-01", "revenue": "200", "gp": "60"},
+          {"customer_id": "C003", "month": "2024-01-01", "revenue": "500", "gp": "150"},
+          {"customer_id": "C003", "month": "2024-02-01", "revenue": "500", "gp": "150"},
+          {"customer_id": "C003", "month": "2024-03-01", "revenue": "500", "gp": "150"}
+        ],
+        "schema_override": {
+          "identifier": ["customer_id"],
+          "temporal": ["month"],
+          "revenue": ["revenue"],
+          "profit": ["gp"]
+        }
+      },
+      "expected": {
+        "grain": "long_format_monthly"
+      }
+    },
+    {
+      "id": "seed_06_recon_union_of_periods",
+      "description": "Reconciliation union-of-periods: must surface cube-only and PL-only periods.",
+      "type": "gate_check",
+      "fixture": {
+        "cube_csv_inline": [
+          {"customer_id": "C001", "month": "2024-01-01", "revenue": "1000"},
+          {"customer_id": "C001", "month": "2024-02-01", "revenue": "1000"},
+          {"customer_id": "C001", "month": "2024-03-01", "revenue": "1000"}
+        ],
+        "schema_override": {
+          "identifier": ["customer_id"],
+          "temporal": ["month"],
+          "revenue": ["revenue"]
+        },
+        "seller_pl": {
+          "2024-02": {"revenue": 1000},
+          "2024-03": {"revenue": 1000},
+          "2024-04": {"revenue": 1000}
+        }
+      },
+      "expected": {
+        "recon_status": "reconciled",
+        "metrics": {
+          "pl_reconciliation.n_periods_cube_only": {"value": 1, "tolerance": 0},
+          "pl_reconciliation.n_periods_matched": {"value": 2, "tolerance": 0},
+          "pl_reconciliation.n_periods_pl_only": {"value": 1, "tolerance": 0}
+        }
+      }
+    }
+  ]
+}

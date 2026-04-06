@@ -1,0 +1,16 @@
+{
+  "codename": "Project Aurora",
+  "target_name": "LumenFlow",
+  "description": "Synthetic SMB SaaS platform for field-service businesses with subscription revenue, modest seat expansion, and improving gross margin.",
+  "buyer_bu": "SBSG",
+  "advisor": "Synthetic Advisory Partners",
+  "archetypes": [
+    "SaaS / Subscription"
+  ],
+  "cross_sell_base": "QBO",
+  "cube_available": "Yes",
+  "start_month": "2024-01-01",
+  "n_months": 18,
+  "n_logos": 180,
+  "usage_note": "This pack is fully synthetic. Safe for onboarding, demos, prompt testing, and process rehearsal."
+}
