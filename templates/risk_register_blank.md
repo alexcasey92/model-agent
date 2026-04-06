@@ -1,5 +1,5 @@
 # [TODO: Codename] — Phase 0 Risk Register
-## Intuit Corp Dev
+## Acquirer Corp Dev
 
 **Date**: [TODO: YYYY-MM-DD]
 **Prepared by**: Agent [TODO: #] (Phase 0 Interrogation)
@@ -59,8 +59,8 @@ Covers: revenue recognition approach, bottoms-up vs. top-down build, revenue dri
 - Product attach rates assumed at 100% without adoption curve (Prior deal: treasury attach was 23%, not 100%)
 - Revenue driver divergence: different products driven by non-overlapping customer sets (Prior deal: top card logos ≠ top treasury logos, 43% overlap)
 - Adopt-early-or-never pattern: ramp assumption implies late-stage adoption that empirical data contradicts (Prior deal: treasury adoption peaked MOB 3–6)
-- Embedded synergies that prevent "show me the deal without cross-sell" analysis (Finish lesson)
-- SaaS: dual waterfall required — logo count and MRR must be tracked in parallel (Finish lesson)
+- Embedded synergies that prevent "show me the deal without cross-sell" analysis
+- SaaS: dual waterfall required — logo count and MRR must be tracked in parallel
 
 ### Category 2: Customer / Volume Assumptions
 
@@ -76,7 +76,7 @@ Covers: customer acquisition (volume, cost, ramp), customer retention (churn rat
 - Churn methodology disconnect: two tabs model churn differently without reconciliation (Prior deal: Activations at 10.6% vs. Cohort tabs implying 2.9%)
 - CAC definition excludes material cost components (Prior deal: 22.8% of S&M excluded from CAC)
 - Segment mix shift masking deterioration: blended metrics stable but composition shifting toward worse-economics segments (Prior deal: MM collapsed from 30% to <1% of activations)
-- SaaS: blended churn rate presented without segment breakdown — smallest segment may churn at 4–5x the largest (Finish: 6.8%/month vs. 1.3%/month)
+- SaaS: blended churn rate presented without segment breakdown — smallest segment may churn at 4–5x the largest
 
 ### Category 3: Margin & Unit Economics
 
@@ -106,7 +106,7 @@ Covers: interest rate assumptions (SOFR, deposit yield), FX exposure, regulatory
 **Common patterns to check:**
 - Deposit yield or treasury yield sensitive to SOFR: what happens if rates move ±200bps?
 - Balance trajectory assumptions contradicted by empirical data (Prior deal: model +6%/yr, actual flat/declining)
-- FX exposure for targets with cross-border revenue (Crown: GBP-native with USD conversion)
+- FX exposure for targets with cross-border revenue
 
 ### Category 5: Internal Consistency Checks
 
@@ -193,5 +193,5 @@ Market benchmarks the Corp Dev Manager should pull from CapIQ, PitchBook, Damoda
 ---
 
 *Phase 0 Risk Register*
-*[TODO: Codename] — Intuit Corp Dev*
+*[TODO: Codename] — Acquirer Corp Dev*
 *Date: [TODO: YYYY-MM-DD]*

@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { DEFAULT_PHASE_DURATION, LOOP_DELAY, PHASES } from "./demoContent";
 import { SCREENS } from "./demoScreens";
 import { PhaseIcon } from "./demoUi";
-import "./intuitWorkflowDemo.css";
+import "./acquirerWorkflowDemo.css";
 
 function getPhaseDuration(index) {
   return PHASES[index]?.duration ?? DEFAULT_PHASE_DURATION;
@@ -15,7 +15,7 @@ function calculateOverallProgress(step, elapsed) {
   return Math.min(100, ((elapsedBefore + currentElapsed) / totalDuration) * 100);
 }
 
-export default function IntuitWorkflowDemo() {
+export default function AcquirerWorkflowDemo() {
   const [step, setStep] = useState(0);
   const [phaseElapsed, setPhaseElapsed] = useState(0);
   const [isPlaying, setIsPlaying] = useState(true);

@@ -1,5 +1,5 @@
 # Handoff Templates Reference
-## Intuit Corp Dev — Planner Skill
+## Acquirer Corp Dev — Planner Skill
 
 This file contains the two core handoff templates: the Agent Handoff (dispatched to sub-agents) and the Planner-to-Planner Handoff (session continuity). Both templates are extracted from proven patterns in a prior deal build (Planner #5 and Planner #7 handoffs).
 
@@ -13,7 +13,7 @@ Every agent you dispatch receives a handoff doc with these eight sections. No se
 
 ```markdown
 # [Codename] — Agent [#] Handoff: [Task Title]
-## Intuit Corp Dev — [BU or "Cross-BU"] M&A
+## Acquirer Corp Dev — [BU or "Cross-BU"] M&A
 
 ---
 
@@ -23,7 +23,7 @@ You are Agent [#] in a multi-agent pipeline for [Codename]. Your cognitive mode 
 
 [2–3 sentence deal context: what the target does, what phase the deal is in, what this agent's work contributes to.]
 
-The user (Alex) is a Corp Dev Manager at Intuit. Expects IB-tier quality, direct communication, no fluff. Uses separate Claude conversations as agents — you receive this handoff, execute, and deliver output for the next agent.
+The user (Alex) is a Corp Dev Manager at [AcquirerCo]. Expects IB-tier quality, direct communication, no fluff. Uses separate Claude conversations as agents — you receive this handoff, execute, and deliver output for the next agent.
 
 ---
 
@@ -180,7 +180,7 @@ When your session ends, write this handoff so the next Planner picks up seamless
 
 ```markdown
 # [Codename] — Planner #[N] Handoff
-## Intuit Corp Dev — [BU or "Cross-BU"] M&A
+## Acquirer Corp Dev — [BU or "Cross-BU"] M&A
 
 ---
 
@@ -188,7 +188,7 @@ When your session ends, write this handoff so the next Planner picks up seamless
 
 You are Planner #[N+1] in a multi-agent pipeline building [deliverable description] for [Codename] ([Target Name], [brief description]). You coordinate specialist agents, maintain the master package, validate deliverables, and manage the deck structure doc.
 
-The user (Alex) is a Corp Dev Manager at Intuit Corp Dev. Expects IB-tier quality, direct communication, no fluff. Uses separate Claude conversations as agents — you write handoff docs + chat start notes, Alex dispatches.
+The user (Alex) is a Corp Dev Manager at [AcquirerCo] Corp Dev. Expects IB-tier quality, direct communication, no fluff. Uses separate Claude conversations as agents — you write handoff docs + chat start notes, Alex dispatches.
 
 ---
 
@@ -216,11 +216,11 @@ Wait for the Corp Dev Manager to review your clarity check before proceeding to 
 | **Codename** | [Codename] |
 | **Target** | [Target Name] |
 | **What they do** | [1–2 sentence description] |
-| **Buyer** | Intuit, via [BU] |
+| **Buyer** | [AcquirerCo], via [BU] |
 | **Seller's advisor** | [Bank/advisor] |
 | **Stage** | [Current stage] |
 | **Economic archetypes** | [SaaS / Payments / Deposits / etc.] |
-| **Cross-sell base** | [QBO / CK / Mailchimp / etc.] |
+| **Cross-sell base** | [[Core Product] / CK / Mailchimp / etc.] |
 
 ---
 
@@ -347,7 +347,7 @@ Wait for the Corp Dev Manager to review your clarity check before proceeding to 
 ---
 
 *Planner #[N] Handoff*
-*[Codename] — Intuit Corp Dev*
+*[Codename] — Acquirer Corp Dev*
 *Prepared by Planner #[N]*
 *Date: [YYYY-MM-DD]*
 *Status: [summary of current state]*
@@ -374,4 +374,4 @@ Both styles share the same structural skeleton. The emphasis shifts based on whe
 ---
 
 *Handoff Templates Reference*
-*Intuit Corp Dev — Planner Skill v1.1*
+*Acquirer Corp Dev — Planner Skill v1.1*

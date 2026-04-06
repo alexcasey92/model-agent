@@ -8,7 +8,7 @@ PORT="4174"
 
 cd "$DEMO_DIR"
 
-echo "Starting built Intuit workflow demo..."
+echo "Starting built Acquirer workflow demo..."
 echo "The demo will open in your browser in a few seconds."
 echo "Keep this Terminal window open while the demo is running."
 

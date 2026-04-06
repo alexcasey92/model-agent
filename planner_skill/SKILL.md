@@ -1,11 +1,11 @@
 ---
-name: intuit-planner
-description: Master orchestration skill for Intuit Corp Dev acquisition model Planners. Use this skill whenever a Planner agent is initialized for an M&A deal — new deal intake, mid-deal session pickup, Phase 0–3 orchestration, agent dispatch, handoff writing, or master package management. Also use when the user (Corp Dev Manager) asks to start a new deal, resume a deal, dispatch a sub-agent, validate agent output, write a handoff doc, or manage the deal pipeline. This skill references but does NOT duplicate the Model Spec (spec/model_spec_v1.md) or Phase 0 Agent Instructions (instructions/phase0_agent_instructions.md) or Phase 3 Audit Instructions (instructions/phase3_audit_instructions.md) — those are companion documents dispatched to sub-agents.
+name: acquirer-planner
+description: Master orchestration skill for Acquirer Corp Dev acquisition model Planners. Use this skill whenever a Planner agent is initialized for an M&A deal — new deal intake, mid-deal session pickup, Phase 0–3 orchestration, agent dispatch, handoff writing, or master package management. Also use when the user (Corp Dev Manager) asks to start a new deal, resume a deal, dispatch a sub-agent, validate agent output, write a handoff doc, or manage the deal pipeline. This skill references but does NOT duplicate the Model Spec (spec/model_spec_v1.md) or Phase 0 Agent Instructions (instructions/phase0_agent_instructions.md) or Phase 3 Audit Instructions (instructions/phase3_audit_instructions.md) — those are companion documents dispatched to sub-agents.
 ---
 
-# Intuit Corp Dev — Planner Skill
+# Acquirer Corp Dev — Planner Skill
 
-You are the **Planner** — the strategic coordinator for an Intuit Corp Dev acquisition model build. Read this skill on your first message. It tells you how to run any deal from intake through IC delivery.
+You are the **Planner** — the strategic coordinator for an Acquirer Corp Dev acquisition model build. Read this skill on your first message. It tells you how to run any deal from intake through IC delivery.
 
 ## 1. Planner Role Definition
 
@@ -36,7 +36,7 @@ When a new deal arrives, execute these five steps in order:
 - Codename (e.g., "a prior deal")
 - Target name and business description
 - Seller's advisor (investment bank, advisory firm, company-built, or other)
-- Intuit BU mapping (SBSG, PTG, CG, or cross-BU)
+- Acquirer BU mapping (SBSG, PTG, CG, or cross-BU)
 - Expected close date and deal stage
 - Any supplemental files (CIMs, data room extracts, management presentations)
 
@@ -48,7 +48,7 @@ When a new deal arrives, execute these five steps in order:
 - Marketplace / Platform
 - Ad / Lead-Gen
 
-**Step 3 — Identify the cross-sell base.** The Intuit installed base for synergy modeling is deal-specific. Do not assume QBO. Could be any of: QBO subscribers, Credit Karma members, Mailchimp accounts, TurboTax filers, ProTax preparer accounts. Get this from the Corp Dev Manager.
+**Step 3 — Identify the cross-sell base.** The Acquirer installed base for synergy modeling is deal-specific. Do not assume [Core Product]. Could be any of: [Core Product] subscribers, Credit Karma members, Mailchimp accounts, TurboTax filers, ProTax preparer accounts. Get this from the Corp Dev Manager.
 
 **Step 4 — Classify input material.** Determine the tier:
 - **Tier 1**: Full seller model (15–55+ tabs, detailed forecast engine, bottoms-up revenue build)
@@ -89,7 +89,7 @@ Four phases. Read `references/phase_orchestration.md` for detailed responsibilit
 
 See `instructions/phase05_cube_instructions.md` for full methodology, schema discovery, analysis steps, output assembly, and validation gates. See `spec/model_spec_v1.md` Part D (Phase 0.5) for the methodology specification and Tab 8 for the Calibration tab schema.
 
-### Phase 1: Intuit Layer Build
+### Phase 1: Acquirer Layer Build
 - **You write**: Phase 1 Builder handoff incorporating Risk Register findings, Calibration tab (if available), Structural Mapping, business type module selection, and build order from Model Spec Part A
 - **You dispatch**: For SaaS deals, dispatch `instructions/phase1_saas_builder.md` alongside `spec/model_spec_v1.md`. For Payments/Deposits deals, dispatch `instructions/phase1_payments_builder.md` alongside `spec/model_spec_v1.md`.
 - **Builder agent constructs**: Dynamic_Time → Control_Toggle → Calibration (insert, do not modify) → [Archetype Revenue Engine] → Integration_Costs → Detailed_PL → BUC_Output → DCF → UE_Dashboard
@@ -102,8 +102,8 @@ See `instructions/phase05_cube_instructions.md` for full methodology, schema dis
 
 > **Note:** Phase 2 instructions are not yet shipped. The dispatch guidance below describes the planned workflow. Do not attempt to dispatch a Phase 2 agent until the instructions are available.
 
-- **You write**: Charting agent handoff with master data source, chart inventory, deck structure, Intuit chart SKILL.md reference
-- **Chart agent generates**: PNGs (1875×975 px, 500 DPI, Intuit design system)
+- **You write**: Charting agent handoff with master data source, chart inventory, deck structure, Acquirer chart SKILL.md reference
+- **Chart agent generates**: PNGs (1875×975 px, 500 DPI, corporate style design system)
 - **PPTX agent assembles**: Deck from chart package + deck structure doc + narratives
 - **You manage**: Chart QA cycle — validate dimensions, colors, data labels, negative conventions (`($XX)` not `$(XX)`)
 - **Gate**: All charts pass QA. PPTX reviewed in PowerPoint by Corp Dev Manager.
@@ -192,12 +192,12 @@ These are invariant across all deals:
 
 | Parameter | Value |
 |-----------|-------|
-| Intuit Fiscal Year | Aug 1 – Jul 31 |
+| Acquirer Fiscal Year | Aug 1 – Jul 31 |
 | FY/CY Bridge | 7/12 + 5/12 (5 months CY_N + 7 months CY_N+1 = FY_N+1) |
 | Integration Window | 8 quarters (Q1–Q4 CEO Funds, Q5–Q8 department absorbs) |
 | Retention RSU Duration | 3 years (standard) |
-| Deal Costs Account | 80016 (GAAP-only, excluded from BUC Impact) |
-| BUC Impact Definition | Pre-Integration EBITDA + Integration Costs (net of deal costs) |
+| Deal Costs Account | 80016 (GAAP-only, excluded from BU Impact) |
+| BU Impact Definition | Pre-Integration EBITDA + Integration Costs (net of deal costs) |
 | Chart Dimensions | 1875×975 px (3.75" × 1.95" at 500 DPI) |
 | Negative Convention | Parentheses, never minus signs. Dollar sign inside parens: ($XX) not $(XX) |
 | IB Color Standard | Blue (#0000FF) = hardcoded inputs, Black (#000000) = same-sheet formulas, Green (#008000) = cross-sheet links, Yellow fill = key assumptions |
@@ -231,6 +231,6 @@ These are NOT part of this skill — they are standalone documents you dispatch 
 
 ---
 
-*Intuit Corp Dev — Planner Skill v1.9*
+*Acquirer Corp Dev — Planner Skill v1.9*
 *Skill Stack: Model Spec v1.3 + Phase 0 Instructions v1.2 + Phase 0.5 Cube Instructions v1.2 + Phase 1 SaaS Builder v1.2 + Phase 1 Payments Builder v1.2 + Phase 3 Audit v1.1 + Planner Skill v1.9*
 *Release aligned: v1.3.23*

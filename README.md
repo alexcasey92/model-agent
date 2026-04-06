@@ -1,8 +1,8 @@
-# Intuit Corp Dev — M&A Acquisition Model Skill Stack
+# Acquirer Corp Dev — M&A Acquisition Model Skill Stack
 
-> This repo contains the skill stack that powers AI-assisted M&A acquisition models at Intuit Corp Dev. It codifies our deal workflow — from initial seller model interrogation through CEO-ready model and deck delivery — into structured instructions that AI agents follow.
+> This repo contains the skill stack that powers AI-assisted M&A acquisition models at Acquirer Corp Dev. It codifies our deal workflow — from initial seller model interrogation through CEO-ready model and deck delivery — into structured instructions that AI agents follow.
 >
-> The system was built from lessons learned on real deal experience across multiple Intuit BUs. It handles any economic archetype (SaaS, Payments, Deposits, Lending, Marketplace, Ad/Lead-Gen).
+> The system was built from lessons learned on real deal experience across multiple Acquirer BUs. It handles any economic archetype (SaaS, Payments, Deposits, Lending, Marketplace, Ad/Lead-Gen).
 >
 > **New here?** Read this README for repo orientation. Starting a live deal? Go to [QUICKSTART.md](QUICKSTART.md). Starting a new agent session? Read [CLAUDE.md](CLAUDE.md) before dispatching any phase docs.
 
@@ -12,7 +12,7 @@
 |------|---------|
 | `CLAUDE.md` | Agent session primer. Read this first when starting a new AI session against this repo. Covers repo layout, locked conventions, session workflow, and anti-patterns. |
 | `CONVENTIONS.md` | One-page model formatting reference. Dual-use: hand it to a BU Finance partner editing the model, or load it as agent context. Covers color standard, number formats, sign conventions, and editing guidelines. |
-| `spec/model_spec_v1.md` | Reference architecture. Tab structure, formatting conventions, sign conventions, business type modules, Intuit policy constants. The "what a finished model must contain" doc. |
+| `spec/model_spec_v1.md` | Reference architecture. Tab structure, formatting conventions, sign conventions, business type modules, Acquirer policy constants. The "what a finished model must contain" doc. |
 | `QUICKSTART.md` | Your First Deal — step-by-step operational guide for running a deal through the skill stack. Start here if you have a deal in hand. |
 | `instructions/` | Dispatch-ready instruction docs for sub-agents. Each doc is self-contained or paired with the Model Spec. Currently: Phase 0 Interrogation (v1.2), Phase 0.5 Cube Analysis (v1.2), Phase 1 SaaS Builder (v1.2), Phase 1 Payments/Deposits Builder (v1.2), Phase 3 Audit (v1.1). |
 | `planner_skill/SKILL.md` | Master orchestration skill. The Planner agent reads this to run a deal end-to-end. |
@@ -62,7 +62,7 @@ flowchart TD
     C05 -->|"no cube"| D
     C053 --> D
 
-    D["Phase 1: Intuit Layer Build<br/>Builder Mode"]
+    D["Phase 1: Acquirer Layer Build<br/>Builder Mode"]
     D --> D1["Dynamic_Time → Control_Toggle → Calibration → Revenue Engine"]
     D --> D2["→ Integration_Costs → Detailed_PL → BUC_Output"]
     D --> D3["→ DCF → UE_Dashboard"]
@@ -70,7 +70,7 @@ flowchart TD
 
     E["Phase 2: Charting & IC Deck (planned)<br/>Chart/Deck Mode"]:::planned
     classDef planned stroke-dasharray: 5 5
-    E --> E1["Chart PNGs (Intuit design system)"]
+    E --> E1["Chart PNGs (corporate style)"]
     E --> E2["PPTX assembly"]
     E --> F
 
@@ -87,20 +87,20 @@ flowchart TD
 
 **Cognitive Mode Separation** — Each phase runs in a separate AI session with a dedicated mental frame. Phase 0 = auditor (questions everything), Phase 1 = builder (constructs the model), Phase 3 = adversarial (finds faults). Modes never mix in a single session. This prevents builder agents from trusting seller model assumptions instead of questioning them.
 
-**Economic Archetypes** — Business type modules are organized by how the target makes money (SaaS, Payments, Deposits, Lending, Marketplace, Ad/Lead-Gen), not by Intuit BU. A single target can span multiple archetypes. The Planner identifies which apply during deal intake.
+**Economic Archetypes** — Business type modules are organized by how the target makes money (SaaS, Payments, Deposits, Lending, Marketplace, Ad/Lead-Gen), not by Acquirer BU. A single target can span multiple archetypes. The Planner identifies which apply during deal intake.
 
-**The 7/12 Bridge** — Intuit's fiscal year runs Aug–Jul; seller models are typically calendar year. Every number must re-aggregate through a 5/12 + 7/12 bridge (5 months of CY_N + 7 months of CY_N+1 = FY_N+1). This is why Dynamic_Time exists and Synergy_Forecast must be monthly granularity.
+**The 7/12 Bridge** — Acquirer's fiscal year runs Aug–Jul; seller models are typically calendar year. Every number must re-aggregate through a 5/12 + 7/12 bridge (5 months of CY_N + 7 months of CY_N+1 = FY_N+1). This is why Dynamic_Time exists and Synergy_Forecast must be monthly granularity.
 
-**BUC Impact** — Intuit's primary M&A valuation metric. Pre-integration EBITDA adjusted for integration costs, net of GAAP-only deal costs (acct 80016). This is what IC evaluates — not GAAP NI, not standalone EBITDA.
+**BU Impact** — Acquirer's primary M&A valuation metric. Pre-integration EBITDA adjusted for integration costs, net of GAAP-only deal costs (acct 80016). This is what IC evaluates — not GAAP NI, not standalone EBITDA.
 
 ## Business Type Coverage
 
-The skill stack handles targets across all Intuit business units and economic archetypes:
+The skill stack handles targets across all Acquirer business units and economic archetypes:
 
-| Archetype | Depth | Lineage | Example Intuit Fit |
+| Archetype | Depth | Lineage | Example Acquirer Fit |
 |-----------|-------|---------|-------------------|
-| SaaS / Subscription | Deep | Project Finish | QBO ecosystem, Mailchimp, ProTax cloud |
-| Payments / Interchange | Deep | Multiple deals | GoPayment, QBMoney, QBO Payments |
+| SaaS / Subscription | Deep | Project Finish | [Core Product] ecosystem, Mailchimp, ProTax cloud |
+| Payments / Interchange | Deep | Multiple deals | GoPayment, QBMoney, [Core Product] Payments |
 | Deposits / Banking | Deep | Multiple deals | Credit Karma Money, QBMoney deposits |
 | Lending / Credit | Starter | — | Credit Karma personal loans |
 | Marketplace / Platform | Starter | — | QBCommerce, Credit Karma marketplace |
@@ -115,7 +115,7 @@ A single target can span multiple archetypes. The Planner identifies which apply
 Clone this repo locally. Reference the skill directory in your Claude Code configuration:
 
 ```bash
-git clone https://github.intuit.com/acasey3/model-agent.git
+git clone https://github.example.com/alexcasey92/model-agent.git
 ```
 
 Point your project to the repo root. The Planner agent will read `planner_skill/SKILL.md` on session start and load reference files as needed. Dispatch `instructions/phase0_agent_instructions.md` to Phase 0 agents (Phase 0 is self-contained — it does not need the Model Spec). Phase 1 builders need the Model Spec.
@@ -125,7 +125,7 @@ Point your project to the repo root. The Planner agent will read `planner_skill/
 Clone the repo into your project workspace or a shared reference directory:
 
 ```bash
-git clone https://github.intuit.com/acasey3/model-agent.git
+git clone https://github.example.com/alexcasey92/model-agent.git
 ```
 
 Add the files as project-level context or Cursor rules. The Planner SKILL.md is the entry point — it references everything else.
@@ -140,7 +140,7 @@ Upload the packaged release zip (e.g., `model-agent-v1_3_22.zip`) as project kno
 **Option B — Individual files from repo clone:**
 If you prefer granular control, upload the files listed below from your local clone. Do not mix Option A and Option B.
 
-1. Create a new Project: **"Intuit Corp Dev — M&A Skill Stack"**
+1. Create a new Project: **"Acquirer Corp Dev — M&A Skill Stack"**
 2. Upload these files as Project Knowledge:
    - `spec/model_spec_v1.md`
    - `instructions/phase0_agent_instructions.md`

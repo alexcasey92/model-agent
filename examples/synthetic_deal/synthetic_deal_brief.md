@@ -18,7 +18,7 @@ Nothing in this folder is derived from a real deal.
 - Buyer BU: SBSG
 - Advisor: Synthetic Advisory Partners
 - Archetype: SaaS / Subscription
-- Cross-sell base: QBO
+- Cross-sell base: [Core Product]
 - Cube available: Yes
 
 ## Expected Use

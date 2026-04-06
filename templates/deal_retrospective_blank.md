@@ -1,5 +1,5 @@
 # [TODO: Codename] — Deal Retrospective
-## Intuit Corp Dev — M&A Skill Stack Feedback Loop
+## Acquirer Corp Dev — M&A Skill Stack Feedback Loop
 
 **Date**: [TODO: YYYY-MM-DD]
 **Prepared by**: [TODO: Name / Agent #]
@@ -136,5 +136,5 @@ Format these as ready-to-append entries matching the existing Lessons Learned pa
 ---
 
 *Deal Retrospective — [TODO: Codename]*
-*Intuit Corp Dev — M&A Skill Stack*
+*Acquirer Corp Dev — M&A Skill Stack*
 *[TODO: Date]*

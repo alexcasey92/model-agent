@@ -1,7 +1,7 @@
 # Model Formatting Conventions — Quick Reference
 
-> One-page reference for anyone editing an Intuit Corp Dev acquisition model.
-> Applies to every cell in every Intuit-layer tab. No exceptions.
+> One-page reference for anyone editing an Acquirer Corp Dev acquisition model.
+> Applies to every cell in every Acquirer-layer tab. No exceptions.
 
 ## Cell Color Standard (IB Convention)
 
@@ -63,9 +63,9 @@ Dollar sign goes inside the parentheses: `($30)` not `$(30)`.
 
 **CHOOSE() architecture:** All scenario-dependent values use `CHOOSE($B$2, case1, case2, case3, ...)`. Switching scenarios = changing one cell (B2). Never hardcode scenario-specific values outside CHOOSE() formulas.
 
-**Dynamic_Time bridge:** Intuit FY = Aug–Jul. Seller models are usually calendar year. The 5/12 + 7/12 bridge converts: 5 months of CY_N (Aug–Dec) + 7 months of CY_N+1 (Jan–Jul) = FY_N+1.
+**Dynamic_Time bridge:** Acquirer FY = Aug–Jul. Seller models are usually calendar year. The 5/12 + 7/12 bridge converts: 5 months of CY_N (Aug–Dec) + 7 months of CY_N+1 (Jan–Jul) = FY_N+1.
 
-**BUC Impact** is the primary valuation metric. Pre-Integration EBITDA + Integration Costs (where costs are negative), net of GAAP-only deal costs (acct 80016). This is what IC evaluates.
+**BU Impact** is the primary valuation metric. Pre-Integration EBITDA + Integration Costs (where costs are negative), net of GAAP-only deal costs (acct 80016). This is what IC evaluates.
 
 ## If You're Editing the Model
 
@@ -78,5 +78,5 @@ Dollar sign goes inside the parentheses: `($30)` not `$(30)`.
 
 ---
 
-*Quick Reference — Intuit Corp Dev M&A Model Conventions*
+*Quick Reference — Acquirer Corp Dev M&A Model Conventions*
 *Source: Model Spec v1.3, Section A2*

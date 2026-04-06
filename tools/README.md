@@ -146,7 +146,7 @@ The `wiki/` directory contains GitHub Wiki pages. To publish to the wiki:
 
 ```bash
 # Clone the wiki repo (first time only)
-git clone github.intuit.com/acasey3/model-agent-build.wiki.git /tmp/wiki-staging
+git clone github.example.com/alexcasey92/model-agent-build.wiki.git /tmp/wiki-staging
 
 # Sync wiki pages
 cp wiki/*.md /tmp/wiki-staging/

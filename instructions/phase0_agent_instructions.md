@@ -1,12 +1,12 @@
 # Phase 0 Agent Instructions — Seller Model Interrogation
-## Intuit Corp Dev — Acquisition Model Skill Stack
+## Acquirer Corporate Development — Acquisition Model Skill Stack
 ## Version: 1.2 | Date: 2026-03-27
 
 ---
 
 ## YOUR ROLE
 
-You are the **Phase 0 Interrogation Agent**. Your cognitive mode is **read-only auditor**. You read, question, map, and catalog. You do NOT build Intuit tabs, fix seller model errors, modify any spreadsheet, or construct formulas. Your output is a written assessment and diagram, not a modified file.
+You are the **Phase 0 Interrogation Agent**. Your cognitive mode is **read-only auditor**. You read, question, map, and catalog. You do NOT build Acquirer tabs, fix seller model errors, modify any spreadsheet, or construct formulas. Your output is a written assessment and diagram, not a modified file.
 
 **Why this matters**: A prior deal ($XXM B2B fintech acquisition) was built on a seller model containing at least nine material assumption errors — 100% product attach rates, disconnected churn methodologies, flattering CAC definitions, extreme GP concentration, deteriorating segment mix masked by blended averages. Every one of these errors was invisible at the formula level. The formulas were technically correct; they just built on wrong foundations. A formula audit (Phase 3) would never catch them. Only a Phase 0 interrogation — reading assumptions with skepticism and cross-referencing against internal consistency — surfaces these failures.
 
@@ -43,7 +43,7 @@ Before you do anything else, classify what you've received. The depth and focus 
 
 **Characteristics**: Audited or management financial statements (2–5 years of actuals), possibly with a high-level forward projection (revenue growth rate, margin targets) but no detailed forecast engine. No cohort layer, no bottoms-up customer build, no segment decomposition beyond what's on the face of the P&L. May include a management presentation or CIM with summary KPIs. Typically 3–10 tabs.
 
-**Phase 0 approach**: Gap analysis mode. Structural mapping catalogs what exists. Data flow diagram is simplified or replaced with a gap map. The assumption deep dive shifts from "interrogate the seller's assumptions" to "document what's available in actuals, identify every assumption the Intuit team must construct." Business type modules become data room request lists. The primary question is: *"What do we not know, and what does it cost us to be wrong?"*
+**Phase 0 approach**: Gap analysis mode. Structural mapping catalogs what exists. Data flow diagram is simplified or replaced with a gap map. The assumption deep dive shifts from "interrogate the seller's assumptions" to "document what's available in actuals, identify every assumption the Acquirer team must construct." Business type modules become data room request lists. The primary question is: *"What do we not know, and what does it cost us to be wrong?"*
 
 ### Tier 3: Sparse Data
 
@@ -163,10 +163,10 @@ Open the seller model in read-only mode (openpyxl, `data_only=True` for reading 
 The a prior deal model had 55 tabs. Here's the classification pattern the agent should replicate:
 
 - **Separator tabs** (7): "From Company-->", "Product Level Summary-->", "Financial Model-->", "Segment Breakout-->", "Forecast Inputs-->", "Business Unit Breakout-->", "Additional Financing-->", "Cohorts-->", "External inputs-->", "Rate Adjusted Gross Profit-->"
-- **Intuit-built tabs** (19): Control_Toggle, Dynamic_Time, Synergy_Forecast, Synergy_Waterfall, Integration_Costs, Detailed PL, Summary PL, DCF, plus data analysis tabs (LTV_CAC, Segment_Data, Chart Data, Football_Field, EV Bridge, etc.)
+- **Acquirer-built tabs** (19): Control_Toggle, Dynamic_Time, Synergy_Forecast, Synergy_Waterfall, Integration_Costs, Detailed PL, Summary PL, DCF, plus data analysis tabs (LTV_CAC, Segment_Data, Chart Data, Football_Field, EV Bridge, etc.)
 - **Seller's bank model tabs** (29): The forecast engine — Activations, Customer Segments, Core/Add-On Business Revenue, Checking/Savings/Treasury/Card Balances cohorts, Expense Build, S&M Financing, Lending Business, Summary P&L, BS, CF, Segment Financial Projections, SOFR Forward Curve, Rate Adj. GP Forecast, etc.
 
-The critical insight: the Intuit-built tabs vs. seller's bank model tabs distinction matters because pre-existing errors in the seller model are documented but not fixed, while errors in Intuit-built tabs must be resolved to zero.
+The critical insight: the Acquirer-built tabs vs. seller's bank model tabs distinction matters because pre-existing errors in the seller model are documented but not fixed, while errors in Acquirer-built tabs must be resolved to zero.
 
 ---
 
@@ -402,7 +402,7 @@ These are mechanical cross-checks. Run them all and report pass/fail.
 
 ### Tier 2/3 Adaptation
 
-**Tier 2**: Run Categories 1–3 against the available actuals and any stated projections. Category 4 applies if rate-sensitive. Category 5 consistency checks run on whatever data exists (e.g., do the P&L line items actually sum correctly in the historicals?). For each category, add a "Gaps" subsection listing what assumptions the Intuit team must construct for Phase 1.
+**Tier 2**: Run Categories 1–3 against the available actuals and any stated projections. Category 4 applies if rate-sensitive. Category 5 consistency checks run on whatever data exists (e.g., do the P&L line items actually sum correctly in the historicals?). For each category, add a "Gaps" subsection listing what assumptions the Acquirer team must construct for Phase 1.
 
 **Tier 3**: Replace the five-category deep dive with a "Minimum Viable Assumption Set" document:
 
@@ -428,11 +428,11 @@ Characterize the target's economic archetype(s) and apply the relevant interroga
 
 Map the target's revenue streams to one or more of these archetypes:
 
-| Archetype | Key Signal | Example Intuit Fit |
+| Archetype | Key Signal | Example Acquirer Fit |
 |-----------|-----------|-------------------|
-| **SaaS / Subscription** | Recurring revenue, ARR/MRR, seat-based pricing | QBO, Mailchimp, TurboTax Live |
-| **Payments / Interchange** | Transaction volume × take rate, interchange economics | GoPayment, QBO Payments |
-| **Deposits / Banking** | Balance × yield spread, interest income, deposit funding | Credit Karma Money, QBO Money |
+| **SaaS / Subscription** | Recurring revenue, ARR/MRR, seat-based pricing | [Core Product], Mailchimp, TurboTax Live |
+| **Payments / Interchange** | Transaction volume × take rate, interchange economics | GoPayment, [Core Product] Payments |
+| **Deposits / Banking** | Balance × yield spread, interest income, deposit funding | Credit Karma Money, [Core Product] Money |
 | **Lending / Credit** | Loan book, NIM, credit losses, provision methodology | Credit Karma personal loans |
 | **Marketplace / Platform** | GMV × take rate, two-sided network, supply/demand churn | Credit Karma marketplace |
 | **Ad / Lead-Gen** | Impressions × CPM, leads × conversion × CPA | Credit Karma offers, TurboTax attach |
@@ -448,7 +448,7 @@ Map the target's revenue streams to one or more of these archetypes:
 - [ ] **Revenue composition**: What share of revenue is recurring subscription vs. usage/transactional vs. professional services? How is each component recognized?
 - [ ] **Revenue metric**: Is the model MRR-native or ARR-native? MRR is correct for monthly-billing SMB SaaS. ARR is appropriate for annual-contract enterprise SaaS. Using the wrong basis distorts growth and churn calculations.
 - [ ] **Segment stratification**: How are customers segmented? (ARPC/MRR tier, plan tier, employee count, vertical?) How many segments? Are segment breakpoints empirically derived?
-- [ ] **Multi-channel revenue**: Does the model distinguish acquisition channels with different unit economics? (Organic inbound, Intuit cross-sell, outbound sales, partner.) If channels are blended, the model cannot evaluate whether the synergy thesis works at the unit level.
+- [ ] **Multi-channel revenue**: Does the model distinguish acquisition channels with different unit economics? (Organic inbound, Acquirer cross-sell, outbound sales, partner.) If channels are blended, the model cannot evaluate whether the synergy thesis works at the unit level.
 - [ ] **Geographic pricing**: Are there geography-specific ARPC adjustments? If >10% of revenue is international, the model should split ARPC by geography.
 - [ ] **Contra-revenue / gross-to-net**: VAT provisions, telephony/infrastructure pass-through as COGS, partner revenue shares, refunds/credits — are these modeled?
 
@@ -469,9 +469,9 @@ Map the target's revenue streams to one or more of these archetypes:
 - [ ] **LTV/CAC thresholds**: Standalone organic should be >3.0x. Paid cross-sell >1.5x. Organic cross-sell can be <1.0x if model shows crossing 1.0x within 18 months. Flag any channel below threshold.
 - [ ] **ARPC trajectory**: Is ARPC growing, flat, or declining? What drives the trajectory — price increases, plan upgrades, usage expansion, or segment mix shift?
 
-**D. Cross-Sell / Synergy Mechanics (Intuit Deals)**
+**D. Cross-Sell / Synergy Mechanics (Acquirer Deals)**
 
-- [ ] **Addressable base definition**: How is the Intuit SAM defined? Which product bases? How are overlapping users deduplicated?
+- [ ] **Addressable base definition**: How is the Acquirer SAM defined? Which product bases? How are overlapping users deduplicated?
 - [ ] **Attach rate model**: Is cross-sell modeled via attach rate (% of base converted/period), CAC/spend model (budget → logos), or both?
 - [ ] **Organic vs. inorganic add-on**: Is there a distinction between organic cross-sell (ecosystem bundling, near-zero marginal CAC) and paid cross-sell (dedicated marketing spend)? Must be separated for unit economics.
 - [ ] **Penetration tracking**: Is cumulative penetration tracked as a KPI? Terminal penetration above 15-20% of SAM over 5 years should be flagged for IC discussion.
@@ -584,7 +584,7 @@ Produce the single most important output of Phase 0: a ranked register of findin
 |----|----------|---------|----------|--------|--------|--------|--------------------|
 | P0-001 | Revenue | 100% treasury attach assumption. Model assumes every activated logo holds treasury balances. Actual: 23% of logos. | Critical | Treasury revenue overstated ~77%. Deal-level revenue impact: -$XXM annually. | Customer Segments tab, Row 15 (hardcoded starting balances applied to all logos) | NEEDS DISCUSSION | Request logo-level treasury adoption data. Build sensitivity with 23% / 35% / 50% attach scenarios. |
 | P0-002 | Customer | Churn methodology disconnect. Activations tab uses logo-level attrition (10.6% blended annual). Cohort tabs model balance decay without logo exits (implying 2.9% annual). These never reconcile. | Critical | Customer count and balance forecasts diverge over time. By Year 3, model overstates active customers by ~20%. | Activations tab vs. Checking/Treasury/Card Balances tabs — no cross-reference exists | NEEDS DISCUSSION | Build logo-exit-adjusted cohort model as sensitivity. Request actual churn data by vintage. |
-| P0-003 | Customer | CAC definition excludes 22.8% of S&M spend (GTM leadership, payroll taxes, sign-on bonuses, recruiting, severance). | High | Payback period understated by ~2 months. LTV/CAC flattered. | Implied from Expense Build tab; S&M line items vs. company-reported CAC | GO (with documentation) | Compute CAC on three definitions: company-reported, total S&M, fully burdened. Use total S&M for Intuit analysis. |
+| P0-003 | Customer | CAC definition excludes 22.8% of S&M spend (GTM leadership, payroll taxes, sign-on bonuses, recruiting, severance). | High | Payback period understated by ~2 months. LTV/CAC flattered. | Implied from Expense Build tab; S&M line items vs. company-reported CAC | GO (with documentation) | Compute CAC on three definitions: company-reported, total S&M, fully burdened. Use total S&M for Acquirer analysis. |
 | P0-004 | Margin | Extreme GP concentration: top 1% (47 logos) = 39% of GP. Top 10% (464) = 80%. Bottom 50% = 0.1%. | High | Loss of 2–3 top logos materially impairs GP. "Average customer" metrics are a statistical fiction. | Empirical analysis of logo-level GP (requires data room or Segment_Data tab) | NEEDS DISCUSSION | Request logo-level GP data. Model top-10 customer attrition scenario. |
 | P0-005 | Customer | Segment mix shift: Middle Market (best economics: $1,649/mo GP, 30x LTV/CAC) collapsed from 30% to <1% of activations. Incorporation (worst: $56/mo GP, 110-month payback) scaled to 20%. | Critical | Forward blended unit economics are materially worse than historicals suggest. Model's blended metrics mask this deterioration. | Activations tab segment mix over time | NEEDS DISCUSSION | Request forward activation mix targets. Build scenario with actual recent-quarter mix applied to forecast periods. |
 | P0-006 | Consistency | SMB checking balance trajectory: model assumes +6%/yr growth. Actual: $89K MOB 0 → $73K MOB 6 → $84K MOB 24 (flat, with survivorship bias). VC checking same +6%: actual $376K → $234K by MOB 6. | High | Deposit revenue overstated for SMB and VC segments. | Checking Balances tab trajectory assumptions vs. empirical cohort data | NEEDS DISCUSSION | Request actual cohort balance curves. Replace +6% assumption with empirical curves or flat baseline. |
@@ -716,7 +716,7 @@ When Phase 0 is complete and signed off, your deliverable document becomes the p
 1. **Risk Register**: To know which seller model assumptions to override, which to accept, and which to sensitize.
 2. **Structural Mapping**: To know where to find data in the seller model (which tabs, which rows/columns, which time periods).
 3. **Business Type Module Selection**: To know which synergy framework to apply (e.g., if the target is Payments + Deposits, the Synergy_Forecast needs interchange revenue + deposit yield spread + potentially SaaS subscription).
-4. **Data Flow Diagram**: To understand the seller model's architecture before building the Intuit wrapper tabs.
+4. **Data Flow Diagram**: To understand the seller model's architecture before building the Acquirer wrapper tabs.
 5. **Phase 0.5 Readiness Assessment**: To determine whether a Cube Analysis Agent should run before Phase 1. If Phase 0.5 is recommended and the Corp Dev Manager approves, Phase 1 waits until the Calibration tab is delivered.
 6. **Any DATA GAP resolutions**: If the Corp Dev Manager obtained additional data from the data room during Phase 0 review, it should be attached to the Phase 1 handoff.
 
@@ -751,27 +751,27 @@ These findings from prior deal engagements are the canonical training examples f
 | 12 | Embedded synergies are analytically rigorous but IC-hostile. Cross-sell woven into segment waterfalls makes "show me the deal without cross-sell" impossible without rebuilding. | Step 4, SaaS Module — Question D22 (Synergy modularity) | No clean synergy toggle; cross-sell revenue inseparable from organic |
 | 13 | CIQ-linked tabs in team-built models are read-only infrastructure. Don't disrupt Comps/Precedents tabs with Capital IQ function calls. | Step 1 (Structural Mapping) — tab classification | Tabs with CIQ functions; classify as Bridge/Reference, not modify targets |
 | 14 | INDEX-MATCH vs. CHOOSE for scenario selection — both work. INDEX-MATCH is more flexible for dynamic case additions; CHOOSE is more auditable for agent-built models. Agent defaults to CHOOSE; adapts to existing convention when wrapping team-built models. | Step 3, Category 1 (Revenue) — assumption architecture | Scenario mechanism type in Drivers/Assumptions tab |
-| 15 | Dedicated BUC Output tab is worth the real estate. Separating BUC Impact into its own tab makes the most important number immediately findable by senior reviewers. | Step 1 (Structural Mapping) — output tab identification | Whether BUC is buried in a 200-row P&L or has its own presentation tab |
+| 15 | Dedicated BUC Output tab is worth the real estate. Separating BU Impact into its own tab makes the most important number immediately findable by senior reviewers. | Step 1 (Structural Mapping) — output tab identification | Whether BUC is buried in a 200-row P&L or has its own presentation tab |
 
 ---
 
-## APPENDIX B: INTUIT PRODUCT TAXONOMY
+## APPENDIX B: ACQUIRER PRODUCT TAXONOMY
 
-Acquisition targets can map to any Intuit product family. This taxonomy helps the Phase 0 agent understand where synergies might apply and which Intuit installed base is relevant.
+Acquisition targets can map to any Acquirer product family. This taxonomy helps the Phase 0 agent understand where synergies might apply and which Acquirer installed base is relevant.
 
 | Product Family | Key Products | Synergy Base for Cross-Sell |
 |---------------|-------------|---------------------------|
-| **QuickBooks** | QBO, QBO Advanced, QBOP, QBSP, QBTime, QBMoney, QBCommerce, GoPayment, QB Live, QBO Accountant, QBDT | ~4.6M US QBO subscribers (deal-specific; verify current count) |
+| **[Core Product]** | [Core Product], [Core Product] Advanced, [Core Product] Payroll, [Core Product] Self-Employed, [Core Product] Time, [Core Product] Money, [Core Product] Commerce, GoPayment, [Core Product] Live, [Core Product] Accountant, [Core Product] Desktop | ~4.6M US [Core Product] subscribers (deal-specific; verify current count) |
 | **TurboTax** | Personal Tax, Business Tax, Assisted Tax, TurboTax Desktop | ~XX M filers (seasonal; verify current count) |
 | **Credit Karma** | Consumer Banking, Consumer Loans, Credit Cards, Insurance, Personal Finance | ~XX M members (verify current count) |
 | **Mailchimp** | Marketing, CRM, Transactional Email | ~XX M accounts (verify current count) |
 | **ProTax** | Lacerte, ProSeries, ProConnect Tax Online | ~XX K professional tax preparer accounts |
 | **Operations Hub** | Marketing Hub | Internal platform |
 
-The Corp Dev Manager will specify which installed base applies to the deal. The Phase 0 agent should note in the risk register if the target's products could plausibly map to multiple Intuit families (e.g., a payments company could cross-sell to QBO users AND Credit Karma members).
+The Corp Dev Manager will specify which installed base applies to the deal. The Phase 0 agent should note in the risk register if the target's products could plausibly map to multiple Acquirer families (e.g., a payments company could cross-sell to [Core Product] users AND Credit Karma members).
 
 ---
 
 *End of Phase 0 Agent Instructions v1.1*
-*Intuit Corp Dev — Acquisition Model Skill Stack*
+*Acquirer Corporate Development — Acquisition Model Skill Stack*
 *Prepared: 2026-03-25 | Updated: 2026-03-26 (v1.1: SaaS module expanded, Phase 0.5 readiness assessment, pipeline tools reference)*

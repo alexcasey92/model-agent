@@ -1,5 +1,5 @@
 # Locked Design Decisions Registry
-## Intuit Corp Dev — Planner Skill
+## Acquirer Corp Dev — Planner Skill
 
 This is the canonical list of design decisions that are locked across the M&A Skill Stack. "Locked" means: these were decided deliberately, usually after a costly failure or multi-session deliberation, and must not be silently overridden. If new work conflicts with a locked decision, the agent flags it to the Corp Dev Manager — it does not resolve the conflict itself.
 
@@ -14,7 +14,7 @@ This is the canonical list of design decisions that are locked across the M&A Sk
 
 **1. Crown is the template for all future deal models.**
 Crown established the tab architecture (Control_Toggle → Synergy_Waterfall → Integration_Costs → EVP_PL → DCF) and the wrapping pattern for seller models. All new deals start from this template, not from scratch.
-*Provenance: Project Crown build sessions. Locked because Crown was the first clean-sheet Intuit layer build and the architecture proved sound through IC.*
+*Provenance: Project Crown build sessions. Locked because Crown was the first clean-sheet Acquirer layer build and the architecture proved sound through IC.*
 
 **2. openpyxl for formulas/formatting; never save in data_only mode.**
 `data_only=True` loads cached values instead of formulas. Saving in this mode destroys all formula definitions. Use `data_only=True` only for reading values (in a separate workbook load), never as the workbook you write back.
@@ -24,9 +24,9 @@ Crown established the tab architecture (Control_Toggle → Synergy_Waterfall →
 Integration cost line items are stored as positive numbers in the Integration_Costs tab. EVP_PL references them with a negative sign to show them as expenses. This prevents double-negative confusion and makes the Integration_Costs tab readable as a standalone schedule.
 *Provenance: Project Crown architecture. Locked because the alternative (storing negatives) caused sign confusion in three separate agent sessions during a prior deal.*
 
-**4. BUC Impact = Pre-Integration EBITDA + Integration Costs (net of deal costs).**
-BUC Impact is Intuit's primary M&A valuation metric. Integration costs are included (they're real cash costs). Deal costs (account 80016) are GAAP-only and excluded from BUC Impact. This is Intuit corporate policy, not a modeling choice.
-*Provenance: Intuit Corp Dev standard. Locked because it's institutional policy.*
+**4. BU Impact = Pre-Integration EBITDA + Integration Costs (net of deal costs).**
+BU Impact is Acquirer's primary M&A valuation metric. Integration costs are included (they're real cash costs). Deal costs (account 80016) are GAAP-only and excluded from BU Impact. This is Acquirer corporate policy, not a modeling choice.
+*Provenance: Acquirer Corp Dev standard. Locked because it's institutional policy.*
 
 **5. CHOOSE() architecture for scenario switching; B2 = active toggle.**
 All scenario-dependent formulas use `CHOOSE($B$2, ...)` keyed to a single cell in Control_Toggle. This allows one-click scenario switching across the entire model. B2 is the canonical toggle cell.
@@ -34,10 +34,10 @@ All scenario-dependent formulas use `CHOOSE($B$2, ...)` keyed to a single cell i
 
 **6. IB color standard: Blue = hardcoded, Black = same-sheet formula, Green = cross-sheet link.**
 Blue (#0000FF) = hardcoded inputs. Black (#000000) = formulas referencing same-sheet cells. Green (#008000) = formulas referencing other sheets. Yellow fill = key assumptions. No exceptions.
-*Provenance: Investment banking industry standard, adopted from Project Crown. Locked because it's the universal readability convention for financial models.*
+*Provenance: Investment banking industry standard. Locked because it's the universal readability convention for financial models.*
 
 **7. Seller model errors: document, don't fix.**
-Phase 0 agents document errors in the seller model but never modify the seller model itself. Fixes go in the Intuit layer. The seller model is treated as a read-only input.
+Phase 0 agents document errors in the seller model but never modify the seller model itself. Fixes go in the Acquirer layer. The seller model is treated as a read-only input.
 *Provenance: a prior deal Phase 0. Locked because fixing seller model errors creates a divergence between the version the deal team received and the version in the model — IC needs to know what the seller's advisors actually produced.*
 
 ## Pipeline Architecture Decisions
@@ -79,12 +79,12 @@ The Planner coordinates, dispatches, validates, and writes handoffs. It never wr
 *Provenance: a prior deal Planner discipline. Locked because Planner mode-mixing degrades handoff quality — the Planner starts optimizing for the build task instead of the coordination task.*
 
 **17. Phase 0 instructions are self-contained — no model spec needed.**
-The Phase 0 agent receives only `phase0_agent_instructions.md` and the seller model. It does not receive the Model Spec. This keeps the Phase 0 agent in pure interrogation mode without anchoring to the Intuit model architecture.
-*Provenance: Pipeline design. Locked because giving Phase 0 agents the model spec caused them to evaluate the seller model against Intuit's framework rather than on its own terms — missing structural issues that don't map to Intuit's tab architecture.*
+The Phase 0 agent receives only `phase0_agent_instructions.md` and the seller model. It does not receive the Model Spec. This keeps the Phase 0 agent in pure interrogation mode without anchoring to the Acquirer model architecture.
+*Provenance: Pipeline design. Locked because giving Phase 0 agents the model spec caused them to evaluate the seller model against Acquirer's framework rather than on its own terms — missing structural issues that don't map to Acquirer's tab architecture.*
 
 **18. FY/CY bridge: 7/12 + 5/12 (5 months CY_N + 7 months CY_N+1 = FY_N+1).**
-Intuit FY is Aug 1 – Jul 31. Seller models are almost always calendar-year. The bridge formula is: 5 months of CY_N (Aug–Dec) + 7 months of CY_N+1 (Jan–Jul) = FY_N+1. Dynamic_Time tab implements this.
-*Provenance: Intuit fiscal calendar. Locked because it's institutional fact.*
+Acquirer FY is Aug 1 – Jul 31. Seller models are almost always calendar-year. The bridge formula is: 5 months of CY_N (Aug–Dec) + 7 months of CY_N+1 (Jan–Jul) = FY_N+1. Dynamic_Time tab implements this.
+*Provenance: Acquirer fiscal calendar. Locked because it's institutional fact.*
 
 ## Decisions from v1.3.7 Session
 
@@ -93,7 +93,7 @@ Tier 1 is a 7-suite continuous audit library that runs throughout the deal. Tier
 *Provenance: v1.3.7 session — Phase 3 instruction doc design. Locked because the two-tier architecture reflects the iterative reality of deal work (1–2 months of model changes before IC).*
 
 **20. Charting deprioritized below all other work (code exists in separate repo).**
-Chart engine code lives in `acasey3/intuit-chart-engine`. Charting instruction doc is planned but deprioritized below all Phase 0/0.5/1/3 instruction docs and pipeline tools.
+Chart engine code lives in `alexcasey92/acquirer-chart-engine`. Charting instruction doc is planned but deprioritized below all Phase 0/0.5/1/3 instruction docs and pipeline tools.
 *Provenance: v1.3.7 prioritization decision. Locked until all builder and audit docs are complete.*
 
 **21. excel_reader.py is read-only by design — never saves workbooks.**
@@ -158,7 +158,7 @@ When a session locks a new design decision (by Corp Dev Manager agreement):
 
 A decision is "locked" when it meets one or more of these criteria:
 - It was learned from a costly failure (e.g., data_only save, mode mixing)
-- It reflects institutional policy (e.g., BUC Impact definition, FY calendar)
+- It reflects institutional policy (e.g., BU Impact definition, FY calendar)
 - It was deliberated across multiple sessions and resolved (e.g., two-tier audit)
 - Reversing it would cascade changes across multiple documents (e.g., CHOOSE() architecture)
 
@@ -174,7 +174,7 @@ Steps 2–6 tools (cube_segment through cube_output) read schema.json and cube_p
 
 **33. Test suite uses synthetic cubes, not real deal data.**
 conftest.py generates synthetic cubes with controlled distributions. Real deal cubes (a prior deal, Finish) are never committed to the repo. Tests validate structural correctness and edge-case handling, not deal-specific accuracy.
-*Provenance: v1.3.10 test infrastructure design. Locked because deal cubes contain confidential customer-level data that cannot be committed to a shared repo, even on Intuit GitHub Enterprise.*
+*Provenance: v1.3.10 test infrastructure design. Locked because deal cubes contain confidential customer-level data that cannot be committed to a shared repo, even on GitHub Enterprise.*
 
 ## Decisions from v1.3.11 Session
 
@@ -187,7 +187,7 @@ It's a different cut of data already computed in Step 3 (cohort × MOB retention
 *Provenance: v1.3.11 session. Locked because adding fine-grained vintage parameters would create a false sense of precision on small cohort counts.*
 
 **36. Red flags escalate, they don't kill.**
-Every red flag trigger has legitimate explanations. An SaaS target with NRR <70% might work if the thesis is cross-sell into Intuit's base. The checkpoint surfaces the signal; the Corp Dev Manager decides kill/continue. The Cube Agent always proceeds to Steps 5–6 even when flags fire — the concentration and assumption validation data inform the decision.
+Every red flag trigger has legitimate explanations. An SaaS target with NRR <70% might work if the thesis is cross-sell into Acquirer's base. The checkpoint surfaces the signal; the Corp Dev Manager decides kill/continue. The Cube Agent always proceeds to Steps 5–6 even when flags fire — the concentration and assumption validation data inform the decision.
 *Provenance: v1.3.11 session. Locked because auto-killing deals on heuristic thresholds removes Corp Dev Manager judgment from a judgment call.*
 
 **37. Red flag evaluation lives in cube_output.py, not a separate tool.**
@@ -331,6 +331,6 @@ Real-deal manifests plug into the same harness later without committing private 
 ---
 
 *Locked Design Decisions Registry*
-*Intuit Corp Dev — Planner Skill*
+*Acquirer Corp Dev — Planner Skill*
 *66 decisions as of v1.3.23*
 *Last updated: 2026-03-30*

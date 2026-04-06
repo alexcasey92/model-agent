@@ -53,7 +53,7 @@ CONTEXT = OrderedDict(
         ("buyer_bu", "SBSG"),
         ("advisor", "Synthetic Advisory Partners"),
         ("archetypes", ["SaaS / Subscription"]),
-        ("cross_sell_base", "QBO"),
+        ("cross_sell_base", "[Core Product]"),
         ("cube_available", "Yes"),
         ("start_month", "2024-01-01"),
         ("n_months", DEFAULT_MONTHS),

@@ -110,7 +110,7 @@ The manifest file lives outside the repo (e.g., `~/deal_evals/target_co_manifest
 
 | Deal | Available Artifacts | Notes |
 |------|-------------------|-------|
-| Crown (Apron) | Completed 23-tab model, audit report | GBP-native. Canonical template. |
+| Crown | Completed 23-tab model, audit report | GBP-native. Canonical template. |
 | a prior deal ([Target Co]) | 39-tab model, 147K-row cube, 75 charts, full IC deck | Richest dataset. |
 | Finish | Completed model | Third data point. |
 

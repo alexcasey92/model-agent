@@ -1,5 +1,5 @@
 # [TODO: Codename] — Planner #[TODO: N] Handoff
-## Intuit Corp Dev — [TODO: BU or "Cross-BU"] M&A
+## Acquirer Corp Dev — [TODO: BU or "Cross-BU"] M&A
 
 ---
 
@@ -7,7 +7,7 @@
 
 You are Planner #[TODO: N+1] in a multi-agent pipeline building [TODO: deliverable description] for [TODO: Codename] ([TODO: Target Name], [TODO: brief description]). You coordinate specialist agents, maintain the master package, validate deliverables, and manage the deck structure doc.
 
-The user (Alex) is a Corp Dev Manager at Intuit Corp Dev. Expects IB-tier quality, direct communication, no fluff. Uses separate Claude conversations as agents — you write handoff docs + chat start notes, Alex dispatches.
+The user (Alex) is a Corp Dev Manager at Acquirer Corp Dev. Expects IB-tier quality, direct communication, no fluff. Uses separate Claude conversations as agents — you write handoff docs + chat start notes, Alex dispatches.
 
 ---
 
@@ -33,11 +33,11 @@ Present to the Corp Dev Manager. Wait for review before proceeding.
 | **Codename** | [TODO] |
 | **Target** | [TODO: Target Name] |
 | **What they do** | [TODO: 1–2 sentence description] |
-| **Buyer** | Intuit, via [TODO: BU] |
+| **Buyer** | [AcquirerCo], via [TODO: BU] |
 | **Seller's advisor** | [TODO: Bank/advisor] |
 | **Stage** | [TODO: Current stage] |
 | **Economic archetypes** | [TODO: SaaS / Payments / Deposits / Lending / Marketplace / Ad-Lead-Gen] |
-| **Cross-sell base** | [TODO: QBO / CK / Mailchimp / TurboTax / ProTax] |
+| **Cross-sell base** | [TODO: [Core Product] / CK / Mailchimp / TurboTax / ProTax] |
 | **Customer cube available?** | [TODO: Yes/No — if Yes, Phase 0.5 will run] |
 | **Cross-Sell Retention Uplift** | [TODO: X% per {source}, confirmed by {Corp Dev Manager}] |
 
@@ -169,7 +169,7 @@ All findings surfaced during this Planner session — from audits, agent handoff
 
 **Pragmatism over robustness**: [TODO: Where did you choose "good enough"? What would you do differently with unlimited context/compute?]
 
-**Deal-specific assumptions**: [TODO: What assumptions came from a prior deal/Crown/Finish data shapes rather than generalizable logic?]
+**Deal-specific assumptions**: [TODO: What assumptions came from a prior deal data shapes rather than generalizable logic?]
 
 **Unhandled edge cases**: [TODO: What did you think about but decide not to handle? What inputs would produce wrong output?]
 
@@ -190,7 +190,7 @@ All findings surfaced during this Planner session — from audits, agent handoff
 ---
 
 *Planner #[TODO: N] Handoff*
-*[TODO: Codename] — Intuit Corp Dev*
+*[TODO: Codename] — Acquirer Corp Dev*
 *Prepared by Planner #[TODO: N]*
 *Date: [TODO: YYYY-MM-DD]*
 *Status: [TODO: summary of current state]*

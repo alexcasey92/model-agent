@@ -4,9 +4,9 @@
 
 ## What This Is
 
-A domain-specific M&A skill stack for Intuit Corp Dev. It codifies the deal workflow — seller model interrogation through CEO-ready model and deck — into structured instruction docs, Python tools, and reference files that AI agents follow across separate sessions.
+A domain-specific M&A skill stack for Acquirer Corp Dev. It codifies the deal workflow — seller model interrogation through CEO-ready model and deck — into structured instruction docs, Python tools, and reference files that AI agents follow across separate sessions.
 
-This is **not** a framework, not a library, not an open-source project. It's an internal tool for one team. The primary user is Alex Casey (Manager, Corp Dev) who orchestrates agents through this system. Key acronyms: VDR, BUC, DCF, WACC, PGR — see `wiki/Glossary.md` for definitions.
+This is **not** a framework, not a library, not an open-source project. It's an internal tool for one team. The primary user is Alex Casey (Manager, Corp Dev) who orchestrates agents through this system. Key acronyms: VDR, BU Impact, DCF, WACC, PGR — see `wiki/Glossary.md` for definitions.
 
 ## Repo Layout
 
@@ -61,9 +61,9 @@ These are enforced across all instruction docs and the Model Spec. See `locked_d
 - Run `recalc.py` after every meaningful change
 - Zero formula errors is a hard gate
 
-**Model architecture:** Control_Toggle → Synergy_Waterfall/Forecast → Integration_Costs → EVP_PL/Detailed_PL → DCF. Dynamic_Time maps FY/CY periods (Intuit FY = Aug–Jul; 5/12 + 7/12 bridge). All assumptions centralized in Control_Toggle; downstream tabs pull via cross-sheet refs. Never hardcode values that should be formula-linked.
+**Model architecture:** Control_Toggle → Synergy_Waterfall/Forecast → Integration_Costs → EVP_PL/Detailed_PL → DCF. Dynamic_Time maps FY/CY periods (Acquirer FY = Aug–Jul; 5/12 + 7/12 bridge). All assumptions centralized in Control_Toggle; downstream tabs pull via cross-sheet refs. Never hardcode values that should be formula-linked.
 
-**BUC Impact** is the primary valuation metric — Pre-Integration EBITDA adjusted for integration costs, net of GAAP-only deal costs (acct 80016). Not GAAP NI, not standalone EBITDA.
+**BU Impact** is the primary valuation metric — Pre-Integration EBITDA adjusted for integration costs, net of GAAP-only deal costs (acct 80016). Not GAAP NI, not standalone EBITDA.
 
 **The Corp Dev Manager IS the data layer.** The agent specifies what benchmarks to pull and why. The human pulls from CapIQ/PitchBook/Damodaran. No API integration for market data. (Locked Decision #39.)
 

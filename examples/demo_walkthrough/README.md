@@ -1,4 +1,4 @@
-# Intuit Workflow Demo
+# Acquirer Workflow Demo
 
 This is a self-contained React/Vite demo that presents the model-agent workflow as a leadership-facing product experience.
 
@@ -6,8 +6,8 @@ This is a self-contained React/Vite demo that presents the model-agent workflow 
 
 - `src/`
   - `main.jsx`: app entry point
-  - `IntuitWorkflowDemo.jsx`: primary demo component
-  - `assets/fonts/`: bundled `AvenirNextforINTUIT` font files
+  - `AcquirerWorkflowDemo.jsx`: primary demo component
+  - `assets/fonts/`: bundled `Inter` font files
 - `docs/`
   - creative audit
   - local run instructions

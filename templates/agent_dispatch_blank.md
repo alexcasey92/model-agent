@@ -1,5 +1,5 @@
 # [TODO: Codename] — Agent [TODO: #] Handoff: [TODO: Task Title]
-## Intuit Corp Dev — [TODO: BU or "Cross-BU"] M&A
+## Acquirer Corp Dev — [TODO: BU or "Cross-BU"] M&A
 
 ---
 

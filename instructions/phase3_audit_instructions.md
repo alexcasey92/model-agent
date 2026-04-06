@@ -1,5 +1,5 @@
 # Phase 3: Audit Instructions
-## Intuit Corp Dev — Acquisition Model Skill Stack
+## Acquirer Corporate Development — Acquisition Model Skill Stack
 ## Version: 1.1 | Date: 2026-03-27
 
 ---
@@ -51,7 +51,7 @@ This document defines two distinct audit scopes that serve different purposes in
 
 | Input | Description | Required |
 |-------|-------------|----------|
-| **Deal model** (Excel) | The completed (or in-progress) workbook with all Intuit tabs built | Yes |
+| **Deal model** (Excel) | The completed (or in-progress) workbook with all Acquirer tabs built | Yes |
 | **Model Spec** (`spec/model_spec_v1.md`) | The system-of-record for tab architecture, formatting, and conventions | Yes |
 | **Risk Register** (current version) | All Phase 0 findings + any Phase 1 additions | Yes |
 | **Audit scope directive** | From Planner: "Tier 1 full suite", "Tier 1 targeted [tabs]", or "Tier 2 full" | Yes |
@@ -103,7 +103,7 @@ The Tier 1 library is organized into 7 check suites. Each suite can be run indep
 - [ ] Pre-existing seller model errors documented in Risk Register (count matches prior documented count — no new seller errors introduced)
 
 **If any check fails**: Log each error with exact cell location (`Sheet!Cell`), error type, and the formula text (read via `data_only=False`). Categorize as:
-- **Intuit tab error**: Introduced during the build. Severity = High. Remediation required before any deliverable.
+- **Acquirer tab error**: Introduced during the build. Severity = High. Remediation required before any deliverable.
 - **Seller model error**: Pre-existing. Severity = Informational. Must match Risk Register documentation. If not documented, escalate — a new seller model error appearing means the build may have corrupted the seller model.
 
 ### Structured Finding Tags
@@ -120,7 +120,7 @@ All findings in the audit report — Tier 1 and Tier 2 — must include structur
 **Fix mode vocabulary**: `mechanical_fix`, `spec_first_remediation`, `human_decision_required`, `data_room_follow_up`.
 
 Mapping from existing audit categories:
-- **Intuit tab error** (formula-level) → `[formula_error]` or `[structural_error]`, owner = `builder_agent`, fix = `mechanical_fix`
+- **Acquirer tab error** (formula-level) → `[formula_error]` or `[structural_error]`, owner = `builder_agent`, fix = `mechanical_fix`
 - **Structural fragility** (Level 2) → `[structural_error]`, owner = `builder_agent`, fix = `mechanical_fix`
 - **Calibration mismatch** (Level 3) → `[math_contract_error]` or `[judgment_call]`, owner = `planner_agent` or `corp_dev_manager`, fix = `spec_first_remediation` or `human_decision_required`
 - **Narrative mismatch** (Level 4) → `[schema_contract_error]`, owner = `builder_agent`, fix = `mechanical_fix`
@@ -138,7 +138,7 @@ These checks verify that numbers flow correctly between tabs. Every cross-tab li
 - [ ] **Detailed_PL ↔ Synergy_Waterfall**: Synergy revenue, GP, and operating expense lines in Detailed_PL match Synergy_Waterfall. Green-linked cells must resolve to the correct source.
 - [ ] **Detailed_PL ↔ Integration_Costs**: Integration cost lines in Detailed_PL equal Integration_Costs totals with sign-flip applied. Positive in Integration_Costs → negative in Detailed_PL (parentheses).
 - [ ] **Detailed_PL ↔ DCF**: UFCF inputs in DCF (revenue, EBITDA, CapEx, ΔNWC, D&A) match Detailed_PL source rows exactly.
-- [ ] **Detailed_PL ↔ BUC_Output**: BUC Impact figure matches between both tabs for every period.
+- [ ] **Detailed_PL ↔ BUC_Output**: BU Impact figure matches between both tabs for every period.
 - [ ] **Control_Toggle Dashboard ↔ Detailed_PL**: Dashboard metrics (Revenue, GP, EBITDA, BUC, UFCF) in Control_Toggle match Detailed_PL computed values.
 - [ ] **Synergy_Forecast ↔ Control_Toggle**: Penetration rates, attach rates, and per-customer economics in Synergy_Forecast reference Control_Toggle inputs (not hardcoded overrides).
 
@@ -211,7 +211,7 @@ The model uses `CHOOSE($B$5, ...)` for revenue scenarios and `CHOOSE($B$252, ...
 
 **Method for color verification**: Use openpyxl to read `cell.font.color` and `cell.fill`. For formulas, read with `data_only=False` and check whether the formula contains `'Sheet'!` patterns (cross-sheet) or not (same-sheet). Compare the formula type against the font color.
 
-**Sampling protocol**: Full-tab color audit is prohibitively expensive on large models. Minimum sampling: 20 cells per color category across at least 3 Intuit tabs. If any violation is found, expand to full audit of the offending tab.
+**Sampling protocol**: Full-tab color audit is prohibitively expensive on large models. Minimum sampling: 20 cells per color category across at least 3 Acquirer tabs. If any violation is found, expand to full audit of the offending tab.
 
 ---
 
@@ -222,7 +222,7 @@ The model uses `CHOOSE($B$5, ...)` for revenue scenarios and `CHOOSE($B$252, ...
 **Checks**:
 - [ ] Dynamic_Time stub months match the deal's close date assumption
 - [ ] First full FY starts in the correct month
-- [ ] Column mapping ranges (start column, end column) for each Intuit FY correctly bracket the corresponding seller model CY months
+- [ ] Column mapping ranges (start column, end column) for each Acquirer FY correctly bracket the corresponding seller model CY months
 - [ ] The 7/12 + 5/12 bridge (or appropriate CY→FY mapping) is correct for the stub year
 - [ ] Every SUM() range in Detailed_PL that references the seller model uses the Dynamic_Time column letters (not hardcoded ranges)
 - [ ] Changing the close date in Control_Toggle (if parameterized) correctly cascades through Dynamic_Time → Detailed_PL SUM() ranges
@@ -250,7 +250,7 @@ This suite verifies end-to-end revenue logic from customer inputs through to P&L
 
 **Both deal types**:
 - [ ] Total synergy revenue in Synergy_Forecast → Synergy_Waterfall → Detailed_PL traces cleanly with no unexplained deltas
-- [ ] Standalone revenue is sourced from seller model (green links), not re-derived or hardcoded in Intuit tabs
+- [ ] Standalone revenue is sourced from seller model (green links), not re-derived or hardcoded in Acquirer tabs
 
 ---
 
@@ -296,7 +296,7 @@ This suite verifies end-to-end revenue logic from customer inputs through to P&L
 Tier 2 runs once the model and deck are considered complete. It includes all Tier 1 checks plus four additional adversarial audit levels.
 
 **Prerequisites**:
-- [ ] Phase 1 model complete (all Intuit tabs built)
+- [ ] Phase 1 model complete (all Acquirer tabs built)
 - [ ] Phase 2 deck complete (PPTX reviewed in PowerPoint), if in scope
 - [ ] Model Spec available for reference
 - [ ] Risk Register available (current version with Phase 0 + Phase 1 additions)
@@ -323,7 +323,7 @@ If no current Tier 1 report exists, or if changes have been made since the last 
 Tier 1 Suite 1 catches error values. Level 1 goes deeper — verifying that formulas reference the *correct* source, not just *a* source.
 
 **Checks**:
-- [ ] Every cell in every Intuit tab references the intended source (cross-check against Model Spec tab architecture)
+- [ ] Every cell in every Acquirer tab references the intended source (cross-check against Model Spec tab architecture)
 - [ ] No broken links: all cross-sheet references resolve to existing tabs and cells
 - [ ] No circular references (recalc.py catches these, but verify independently via openpyxl dependency tracing)
 - [ ] All CHOOSE() formulas reference the correct Control_Toggle cell (not just any cell — THE cell specified in Model Spec)
@@ -331,11 +331,11 @@ Tier 1 Suite 1 catches error values. Level 1 goes deeper — verifying that form
 - [ ] Black-font cells do NOT reference other tabs (not colored black with a cross-sheet formula)
 - [ ] No `data_only=True` artifacts: cells that should contain formulas actually contain formulas (not cached values from a save-in-data-only-mode accident)
 
-**Method**: For each Intuit tab, load `data_only=False` and inspect every formula cell. For cross-sheet references, verify the target tab and row/column are consistent with the Model Spec's stated data flow. For CHOOSE() formulas, extract the toggle cell reference and confirm it matches Control_Toggle's published cell.
+**Method**: For each Acquirer tab, load `data_only=False` and inspect every formula cell. For cross-sheet references, verify the target tab and row/column are consistent with the Model Spec's stated data flow. For CHOOSE() formulas, extract the toggle cell reference and confirm it matches Control_Toggle's published cell.
 
-**Scope**: All Intuit-built tabs. Seller model tabs are excluded (they are read-only inputs).
+**Scope**: All Acquirer-built tabs. Seller model tabs are excluded (they are read-only inputs).
 
-**Sampling or exhaustive**: For models under 5,000 formula cells in Intuit tabs, exhaustive audit is preferred. For larger models, audit every formula in Detailed_PL and DCF (highest-stakes tabs), and sample 50% of formulas in other tabs. If any sampled tab has a finding, expand to exhaustive on that tab.
+**Sampling or exhaustive**: For models under 5,000 formula cells in Acquirer tabs, exhaustive audit is preferred. For larger models, audit every formula in Detailed_PL and DCF (highest-stakes tabs), and sample 50% of formulas in other tabs. If any sampled tab has a finding, expand to exhaustive on that tab.
 
 ---
 
@@ -352,9 +352,9 @@ This is the "what breaks" test. The builder constructed a model that works today
 
 **Architecture Checks**:
 - [ ] **Mid-tab checkpoint log**: For tabs with 30+ monthly columns (Synergy_Forecast, Segment Cohort tabs), verify the builder handoff doc contains a checkpoint log with column ranges, recalc results, and spot-check values. Missing checkpoint logs indicate the builder skipped intra-tab validation — the tab may contain undetected mid-column errors. If no checkpoint log exists, run Suite 1 (Formula Health Scan) with elevated scrutiny on these specific tabs, paying particular attention to columns 10–20 where early reference errors would first appear.
-- [ ] **Hardcode leaks**: Are any scenario-specific values hardcoded outside CHOOSE() structures? A builder under time pressure may hardcode a value "temporarily" and forget to convert it. Search all Intuit tab formulas for literal numeric values that should be CHOOSE() references.
+- [ ] **Hardcode leaks**: Are any scenario-specific values hardcoded outside CHOOSE() structures? A builder under time pressure may hardcode a value "temporarily" and forget to convert it. Search all Acquirer tab formulas for literal numeric values that should be CHOOSE() references.
 - [ ] **Dead formulas**: Are there formula cells that reference tabs or ranges that no longer exist but don't produce an error (e.g., referencing an empty cell that returns 0 instead of the intended value)?
-- [ ] **7/12 + 5/12 bridge**: For Intuit FY deals, verify the CY→FY conversion holds for ALL periods. The first FY (stub period) is the most common failure point.
+- [ ] **7/12 + 5/12 bridge**: For Acquirer FY deals, verify the CY→FY conversion holds for ALL periods. The first FY (stub period) is the most common failure point.
 - [ ] **Time boundary behavior**: Does the model behave correctly at the boundaries — month 1 of synergies, last month of integration window (Q8), transition from ramp to steady-state?
 
 ---
@@ -479,7 +479,7 @@ When an audit (Tier 1 or Tier 2) produces findings that require fixes:
 
 ### Dispatch Rules
 
-1. **Formula errors in Intuit tabs** → Dispatch to Phase 1 Builder agent. Scope: specific tab(s) and cell(s) only. Builder runs targeted fix + recalc.py + Tier 1 Suites 1–2 on affected tabs.
+1. **Formula errors in Acquirer tabs** → Dispatch to Phase 1 Builder agent. Scope: specific tab(s) and cell(s) only. Builder runs targeted fix + recalc.py + Tier 1 Suites 1–2 on affected tabs.
 
 2. **Structural fragility** (Level 2 finding) → Dispatch to Phase 1 Builder agent with explicit instructions on what to reinforce. Example: "Convert hardcoded value in Synergy_Forecast!G47 to a CHOOSE() formula referencing Control_Toggle!B5." Builder runs fix + recalc.py + Tier 1 full suite.
 
@@ -487,7 +487,7 @@ When an audit (Tier 1 or Tier 2) produces findings that require fixes:
 
 4. **Narrative mismatch** (Level 4 finding) → Dispatch to Phase 2 Chart/Deck agent. Scope: specific slide(s). Agent regenerates charts or updates metrics from current model values.
 
-5. **Seller model error discovered** (new, not pre-existing) → Escalate to Corp Dev Manager immediately. A new error in the seller model means the Intuit build may have corrupted the source. This is a Critical finding regardless of magnitude.
+5. **Seller model error discovered** (new, not pre-existing) → Escalate to Corp Dev Manager immediately. A new error in the seller model means the Acquirer build may have corrupted the source. This is a Critical finding regardless of magnitude.
 
 ### Re-Audit Scoping
 
@@ -709,7 +709,7 @@ Tier 2 audit is complete when:
 Produce the final handoff document for the Planner containing:
 1. **Tier 2 Audit Report** (full)
 2. **Audit trail**: List of all Tier 1 reports generated during the deal lifecycle, with dates and outcomes
-3. **Model health summary**: Total formulas, total Intuit tabs, any accepted Medium/Low findings with rationale
+3. **Model health summary**: Total formulas, total Acquirer tabs, any accepted Medium/Low findings with rationale
 4. **Delivery checklist**: Model file (Excel), deck (PPTX), Calibration tab (if applicable), Risk Register (final version)
 
 ### If REMEDIATION REQUIRED
@@ -725,5 +725,5 @@ Produce the remediation dispatch for the Planner containing:
 ---
 
 *Phase 3 Audit Instructions*
-*Intuit Corp Dev — Acquisition Model Skill Stack*
+*Acquirer Corporate Development — Acquisition Model Skill Stack*
 *v1.0 — 2026-03-27*

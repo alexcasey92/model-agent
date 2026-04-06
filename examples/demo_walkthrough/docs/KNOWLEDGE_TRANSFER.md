@@ -2,7 +2,7 @@
 
 ## What this package is
 
-This is a self-contained React/Vite demo that presents the model-agent workflow as a leadership-facing product experience in an Intuit-style visual system.
+This is a self-contained React/Vite demo that presents the model-agent workflow as a leadership-facing product experience in a corporate style visual system.
 
 It is designed to do three things:
 
@@ -26,14 +26,14 @@ The demo now includes:
   - top-level orientation
 - `src/main.jsx`
   - React entry point
-- `src/IntuitWorkflowDemo.jsx`
+- `src/AcquirerWorkflowDemo.jsx`
   - main application component
   - phase definitions
   - intro tree
   - synthetic charts
   - styling
 - `src/assets/fonts/`
-  - `AvenirNextforINTUIT` font assets
+  - `Inter` font assets
 - `run_demo.command`
   - starts Vite dev server and opens browser
 - `run_built_demo.command`

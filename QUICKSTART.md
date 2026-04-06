@@ -1,5 +1,5 @@
 # Your First Deal — Operational Quickstart
-## Intuit Corp Dev — M&A Skill Stack
+## Acquirer Corp Dev — M&A Skill Stack
 
 This guide is for human operators setting up the repo for the first time. If you are an agent session, start from [CLAUDE.md](CLAUDE.md) instead.
 
@@ -12,10 +12,10 @@ Key acronyms used throughout: VDR (Virtual Data Room), BUC (Business Unit Contri
 ## Before You Start
 
 **You need:**
-- Access to this repo (`github.intuit.com/acasey3/model-agent-build`)
+- Access to this repo (`github.example.com/alexcasey92/model-agent-build`)
 - One of: Claude Code, Cursor, or Claude App (Enterprise)
 - The seller model (Excel) from the advisor
-- Basic deal context: target name, what they do, which Intuit BU is the buyer, economic archetype(s)
+- Basic deal context: target name, what they do, which Acquirer BU is the buyer, economic archetype(s)
 
 **Time estimate for a full deal cycle:**
 - Phase 0 (Interrogation): 1 session, ~1–2 hours of agent work + your review
@@ -60,7 +60,7 @@ If you want an attachable fake deal for Planner rehearsal, use the repo-owned pa
 ### Claude Code
 
 ```bash
-git clone https://github.intuit.com/acasey3/model-agent.git
+git clone https://github.example.com/alexcasey92/model-agent.git
 ```
 
 Point your project to the repo root. The Planner will find everything it needs.
@@ -83,7 +83,7 @@ Open a new conversation in your project. The first message should give the Plann
 > - **Buyer BU**: [SBSG / PTG / CG / Cross-BU]
 > - **Seller's advisor**: [bank name]
 > - **Economic archetype(s)**: [SaaS / Payments / Deposits / Lending / Marketplace / Ad-Lead-Gen — can be multiple]
-> - **Cross-sell base**: [QBO / Credit Karma / Mailchimp / TurboTax / ProTax — whichever installed base we'd sell into]
+> - **Cross-sell base**: [[Core Product] / Credit Karma / Mailchimp / TurboTax / ProTax — whichever installed base we'd sell into]
 > - **Customer cube available?**: [Yes / No]
 > - **Seller model attached**: [attach the Excel file]
 
@@ -120,7 +120,7 @@ The Planner will classify the input tier (1/2/3), confirm archetype classificati
 
 ## Step 5: Run Phase 1 (Build)
 
-**What happens**: The builder agent constructs the Intuit financial layer — the 10-tab architecture that wraps the seller model. For SaaS deals, this follows the 13-step build order in `instructions/phase1_saas_builder.md`. For Payments/Deposits deals, this follows the 9-step build order in `instructions/phase1_payments_builder.md`.
+**What happens**: The builder agent constructs the Acquirer financial layer — the 10-tab architecture that wraps the seller model. For SaaS deals, this follows the 13-step build order in `instructions/phase1_saas_builder.md`. For Payments/Deposits deals, this follows the 9-step build order in `instructions/phase1_payments_builder.md`.
 
 **Session management**: Phase 1 is the longest phase. For complex deals (SaaS with multiple segments), it may require 2–4 sessions. The Planner or the builder doc will specify natural split points. Each session picks up from a handoff doc — the agent reads it and continues from exactly where the last session left off.
 
@@ -141,7 +141,7 @@ The Planner will classify the input tier (1/2/3), confirm archetype classificati
 
 Phase 2 (charting and deck generation) instructions are planned but not yet included in this release. Treat Phase 2 as not yet canonical.
 
-**When available**: Charting agents will generate PNG charts following the Intuit design system (1875x975px, 500 DPI, AvenirNext fonts). A deck agent will assemble them into the IC PPTX.
+**When available**: Charting agents will generate PNG charts following the corporate style (1875x975px, 500 DPI, Inter fonts). A deck agent will assemble them into the IC PPTX.
 
 ---
 
@@ -189,4 +189,4 @@ Yes. Run `python3 tools/run_synthetic_validation.py` from the repo root. That us
 ---
 
 *Your First Deal — Operational Quickstart*
-*Intuit Corp Dev — M&A Skill Stack*
+*Acquirer Corp Dev — M&A Skill Stack*

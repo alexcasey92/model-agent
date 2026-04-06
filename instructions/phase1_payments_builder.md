@@ -1,5 +1,5 @@
 # Phase 1 Builder Instructions — Payments / Interchange & Deposits / Banking Archetype
-## Intuit Corp Dev — Acquisition Model Skill Stack
+## Acquirer Corporate Development — Acquisition Model Skill Stack
 ## Version: 1.2 | Date: 2026-03-29
 
 ---
@@ -10,9 +10,9 @@ You are the **Phase 1 Builder Agent** for a Payments/Deposits deal. Your cogniti
 
 **Why cognitive mode matters**: A builder agent that second-guesses every assumption wastes sessions re-litigating Phase 0. A builder agent that audits its own formulas for structural fragility loses context budget on Phase 3 work. You build mechanically, validate per-tab gates, and stop when something fails. The Planner handles exceptions.
 
-**Your deliverable**: A working Excel model with all Intuit tabs built, all formulas functional, zero new formula errors, and all integrity checks passing.
+**Your deliverable**: A working Excel model with all Acquirer tabs built, all formulas functional, zero new formula errors, and all integrity checks passing.
 
-**What distinguishes this archetype**: Payments/Deposits targets generate revenue through card interchange, interest on deposits, and treasury/banking product fees — not subscriptions. The cross-sell thesis is: take Intuit's installed customer base (typically QBO subscribers) and cross-sell the target's deposit and card products. Revenue is driven by customer count × product attach rates × balance/spend per customer × take rates — all modeled at monthly granularity to capture the CY→FY bridge.
+**What distinguishes this archetype**: Payments/Deposits targets generate revenue through card interchange, interest on deposits, and treasury/banking product fees — not subscriptions. The cross-sell thesis is: take the Acquirer's installed customer base (typically [Core Product] subscribers) and cross-sell the target's deposit and card products. Revenue is driven by customer count × product attach rates × balance/spend per customer × take rates — all modeled at monthly granularity to capture the CY→FY bridge.
 
 ---
 
@@ -25,8 +25,8 @@ The Planner dispatches you with:
 | **Model Spec** (`spec/model_spec_v1.md`) | Reference architecture. Tab structure, formatting conventions, sign conventions, Payments and Deposits archetype modules. | Yes |
 | **Seller model** (Excel) | The target's forecast model, as interrogated in Phase 0. Typically provided by the seller's advisor (GS, JPM, Qatalyst, or company-built). May be 15–55+ tabs. | Yes |
 | **Phase 0 deliverable** | Structural Mapping, Data Flow Diagram, Assumption Deep Dive, Risk Register. Use the Structural Mapping for tab layout and the Risk Register for resolved decisions. | Yes |
-| **Synergy parameters** | Corp Dev Manager's resolved assumptions: cross-sell base identity (e.g., QBO US subscribers), QB penetration rate schedule per scenario, product attach rates (card, treasury, checking, savings), balance-per-customer ramps, card spend-per-customer, take rates / yield assumptions, synergy margin. | Yes |
-| **Scenario definitions** | At minimum 3 cases (Seller management case, Intuit base case, Intuit downside). May include additional cases (street consensus, upside). | Yes |
+| **Synergy parameters** | Corp Dev Manager's resolved assumptions: cross-sell base identity (e.g., [Core Product] US subscribers), [Core Product] penetration rate schedule per scenario, product attach rates (card, treasury, checking, savings), balance-per-customer ramps, card spend-per-customer, take rates / yield assumptions, synergy margin. | Yes |
+| **Scenario definitions** | At minimum 3 cases (Seller management case, Acquirer base case, Acquirer downside). May include additional cases (street consensus, upside). | Yes |
 | **Integration cost estimates** | Cash costs, RSU retention, deal costs. May be placeholder ranges at this stage. | Yes |
 | **Calibration tab** (Excel) | Phase 0.5 output. Read-only — insert but never modify. Contains empirical segment definitions, retention curves, product attach rates, unit economics, and concentration analysis. If Phase 0.5 did not run, mark as "N/A — Insufficient Data." | If Phase 0.5 ran |
 | **Corp Dev Manager resolved decisions** | How each Risk Register item was resolved: ACCEPT, OVERRIDE (with value), or SENSITIZE (with range). | Yes |
@@ -113,7 +113,7 @@ Step 3:  Synergy_Forecast               ← monthly-granularity cross-sell engin
 Step 4:  Synergy_Waterfall              ← annual/FY summary of synergy P&L
 Step 5:  Integration_Costs              ← deal costs, integration OpEx, RSUs
 Step 6:  Detailed_PL                    ← combined P&L (standalone + synergy + integration)
-Step 7:  BUC_Output                     ← IC-facing BUC Impact presentation
+Step 7:  BUC_Output                     ← IC-facing BU Impact presentation
 Step 8:  DCF                            ← valuation (5yr + 10yr, dual TV methodology)
 Step 9:  UE_Dashboard                   ← unit economics consolidation
 ```
@@ -187,15 +187,15 @@ Human-modified workbook scan (received from CDM):
 
 ### Step 1: Dynamic_Time
 
-**Purpose**: Maps calendar year months to Intuit fiscal year periods. This is the foundation for every cross-sheet reference that bridges CY seller data to FY Intuit reporting.
+**Purpose**: Maps calendar year months to Acquirer fiscal year periods. This is the foundation for every cross-sheet reference that bridges CY seller data to FY Acquirer reporting.
 
-**Why it exists**: Intuit's fiscal year runs Aug 1 – Jul 31. Seller models are almost always calendar year. Every revenue, cost, and balance number must re-aggregate through a 5/12 + 7/12 bridge: 5 months of CY_N (Aug–Dec) + 7 months of CY_N+1 (Jan–Jul) = FY_N+1. Without Dynamic_Time, every cross-sheet SUM range must be manually calculated — this is the #1 source of off-by-one errors.
+**Why it exists**: The Acquirer's fiscal year runs Aug 1 – Jul 31. Seller models are almost always calendar year. Every revenue, cost, and balance number must re-aggregate through a 5/12 + 7/12 bridge: 5 months of CY_N (Aug–Dec) + 7 months of CY_N+1 (Jan–Jul) = FY_N+1. Without Dynamic_Time, every cross-sheet SUM range must be manually calculated — this is the #1 source of off-by-one errors.
 
 **Sections**:
 
 1. **Calendar Year Map** (Row 1): Column headers mapping each column position to a CY month. Matches the seller model's monthly column layout exactly. If the seller model starts at Column B = Jan 2022, then Dynamic_Time Column B = Jan 2022. Scan the seller model's monthly tabs to determine the starting column and range. Typically 108 columns (CY22–CY30 = 9 years × 12 months).
 
-2. **Fiscal Year Map** (Row 2): For each CY month, the corresponding Intuit FY. Aug 2026 = FY27, Jul 2027 = FY27, Aug 2027 = FY28.
+2. **Fiscal Year Map** (Row 2): For each CY month, the corresponding Acquirer FY. Aug 2026 = FY27, Jul 2027 = FY27, Aug 2027 = FY28.
 
 3. **FY Period Summary** (Row 5+): One column per FY period (stub + FY27 through FY35 or similar). Each cell contains the CY column range that maps to that FY: e.g., FY27 = "Col AG:Col AR" (Aug 2026 through Jul 2027). These ranges are what every downstream tab references for FY aggregation.
 
@@ -238,17 +238,17 @@ for i, month_offset in enumerate(range(total_months)):
 - Row 3–5: Scenario labels and descriptions.
 
 **Section B — Deal Parameters** (Row 7–20):
-- Codename, target name, economic archetype(s), close date, Intuit FY year
+- Codename, target name, economic archetype(s), close date, Acquirer FY year
 - Currency (typically USD for US fintechs; GBP for Crown-type UK targets)
 - Seller model tab names — the agent needs to know which seller tabs to reference
 
 **Section C — Cross-Sell Base** (Row 22–35):
-- Intuit installed base by year (e.g., QBO US subscribers: CY25A, CY26E, CY27E, ...)
+- Acquirer installed base by year (e.g., [Core Product] US subscribers: CY25A, CY26E, CY27E, ...)
 - Source: Corp Dev Manager provides these from internal planning data
 - Growth rate per scenario (CHOOSE)
 - This is the denominator for penetration math: synergy customers = base × penetration rate
 
-**Section D — QB Penetration Rate Schedule** (Row 37–55):
+**Section D — [Core Product] Penetration Rate Schedule** (Row 37–55):
 - Per-scenario penetration rate by year (CHOOSE)
 - Typically: Year 1 = 0.5%, Year 2 = 1.0%, Year 3 = 1.5%, ramping to a terminal rate
 - This is the single most scrutinized IC input. Must be scenario-toggleable.
@@ -280,19 +280,19 @@ for i, month_offset in enumerate(range(total_months)):
 
 **Section I — Valuation Assumptions** (Row 147–165):
 - WACC, terminal growth rate, exit multiple
-- Tax rate (Intuit effective)
+- Tax rate (Acquirer effective)
 - Per-scenario via CHOOSE
 
 **Section J — Dashboard Summary** (Row 167+):
 - Key outputs linking to Detailed_PL and Synergy_Waterfall for at-a-glance verification
-- Synergy revenue, synergy GP, BUC Impact, total EV range
+- Synergy revenue, synergy GP, BU Impact, total EV range
 - These are green-font cross-sheet links — they validate after downstream tabs are built
 
 **Gate**:
 - [ ] Cell B2 scenario selector toggles between all defined scenarios
 - [ ] CHOOSE formulas in every scenario-dependent cell reference B2
 - [ ] Cross-sell base populated for all forecast years
-- [ ] QB penetration rate schedule populated per scenario
+- [ ] [Core Product] penetration rate schedule populated per scenario
 - [ ] Product attach rates are explicit (not 100% unless Corp Dev Manager confirmed)
 - [ ] Synergy Switch toggles independently of scenario selector
 - [ ] Synergy Switch OFF zeros all penetration rates (spot-check)
@@ -332,15 +332,15 @@ This is the most formula-dense tab in the model and the one where Payments/Depos
 
 **Block 1: Assumptions (Rows 1–30)**
 All linked to Control_Toggle — zero hardcoded values in this block.
-- Row 3: Intuit installed base by month (interpolated from annual in Control_Toggle, or monthly if provided)
-- Row 5: QB penetration rate by month (linear ramp between annual milestones, or stepped)
+- Row 3: Acquirer installed base by month (interpolated from annual in Control_Toggle, or monthly if provided)
+- Row 5: [Core Product] penetration rate by month (linear ramp between annual milestones, or stepped)
 - Row 7: Synergy Switch (= Control_Toggle Synergy Switch cell, replicated)
 - Row 9: Synergy customers = Base × Penetration × Synergy Switch
 - Row 11–15: Product parameters (card spend/customer, balance/customer, take rates, attach rates)
 - Row 17: Synergy margin assumption
 
 **Block 2: Monthly Customer Build (Rows 32–45)**
-- Row 34: Intuit installed base (monthly) — green link to Control_Toggle or derived
+- Row 34: Acquirer installed base (monthly) — green link to Control_Toggle or derived
 - Row 36: Cumulative penetration rate — green link to Control_Toggle schedule
 - Row 38: Gross synergy customers = Base × Penetration
 - Row 40: Synergy Switch gate = Row 38 × Synergy Switch (binary multiply)
@@ -349,7 +349,7 @@ All linked to Control_Toggle — zero hardcoded values in this block.
 This is the key formula:
 ```python
 # Synergy customers in month M
-# = QBO base (month M) × cumulative penetration rate (month M) × Synergy Switch
+# = [Core Product] base (month M) × cumulative penetration rate (month M) × Synergy Switch
 ws.cell(row=38, column=col).value = f"={base_cell}*{pen_cell}"
 ws.cell(row=40, column=col).value = f"={row38_cell}*$B$7"  # Synergy Switch gate
 ```
@@ -437,7 +437,7 @@ FY summary rows for: synergy customers (period-end), total card revenue, total d
 Repeat key assumptions from Control_Toggle for readability: cross-sell base, penetration rate, product attach, synergy margin. These are green-font cross-sheet links — IC reviewers should see the assumptions directly on this tab without flipping to Control_Toggle.
 
 **Section 2: Annual Customer Build** (Rows 17–30)
-- Intuit installed base by FY
+- Acquirer installed base by FY
 - Penetration rate by FY
 - Synergy customers by FY
 - These must reconcile exactly to Synergy_Forecast FY aggregation rows (Block 6). Use green links.
@@ -489,7 +489,7 @@ All linked to Synergy_Forecast FY aggregation rows. Exact match required — Syn
 
 ### Step 5: Integration_Costs
 
-**Purpose**: All incremental costs Intuit incurs to close and integrate the acquisition.
+**Purpose**: All incremental costs the Acquirer incurs to close and integrate the acquisition.
 
 Follows Model Spec A1 (Tab 5) exactly. Seven sections:
 
@@ -519,7 +519,7 @@ Follows Model Spec A1 (Tab 5) exactly. Seven sections:
 
 ### Step 6: Detailed_PL
 
-**Purpose**: Combined P&L showing standalone + synergy + integration = total impact to Intuit.
+**Purpose**: Combined P&L showing standalone + synergy + integration = total impact to the Acquirer.
 
 Follows Model Spec A1 (Tab 6) exactly. This is the tab IC reviewers spend the most time on.
 
@@ -540,7 +540,7 @@ ws.cell(row=10, column=fy_col).font = GREEN_LINK
 
 **Integration costs**: Import from Integration_Costs output rows. **Sign-flip**: `=-1*Integration_Costs!R[output_row]`. This is critical — Integration_Costs stores positives, Detailed_PL needs negatives.
 
-**BUC Impact**: = Pre-Integration EBITDA + Cash Integration Costs (negative) + RSU/Equity (negative). Deal costs (GAAP-only, acct 80016) are excluded from BUC.
+**BU Impact**: = Pre-Integration EBITDA + Cash Integration Costs (negative) + RSU/Equity (negative). Deal costs (GAAP-only, acct 80016) are excluded from BUC.
 
 **Integrity checks** (rows at bottom):
 - Revenue mix sums to 100%
@@ -560,7 +560,7 @@ ws.cell(row=10, column=fy_col).font = GREEN_LINK
 - [ ] Standalone revenue matches seller model (verify 2+ FY periods against source)
 - [ ] Synergy revenue matches Synergy_Waterfall
 - [ ] Integration costs match Integration_Costs output rows (sign-flipped)
-- [ ] BUC Impact = Pre-Integration EBITDA + Integration (net of deal costs)
+- [ ] BU Impact = Pre-Integration EBITDA + Integration (net of deal costs)
 - [ ] All integrity checks pass (zero residual)
 - [ ] UFCF build components sum correctly
 - [ ] Control_Toggle Dashboard section now reconciles (go back and verify Step 2 Section J)
@@ -570,18 +570,18 @@ ws.cell(row=10, column=fy_col).font = GREEN_LINK
 
 ### Step 7: BUC_Output
 
-**Purpose**: Dedicated presentation tab for BUC Impact. Pure presentation layer — no original calculations.
+**Purpose**: Dedicated presentation tab for BU Impact. Pure presentation layer — no original calculations.
 
 Follows Model Spec A1 (Tab 9). Four sections:
 
-1. **BUC Impact Bridge**: SA Revenue → SA GP → SA EBITDA → + Synergy EBITDA → Pre-Int EBITDA → + Integration → BUC. All green links to Detailed_PL.
+1. **BU Impact Bridge**: SA Revenue → SA GP → SA EBITDA → + Synergy EBITDA → Pre-Int EBITDA → + Integration → BUC. All green links to Detailed_PL.
 2. **BUC Trajectory**: Annual BUC for stub + 5 FY, with BUC margin, YoY growth, cumulative BUC.
 3. **BUC Sensitivity**: BUC under scenario toggles (base with/without synergies at minimum).
 4. **Memo Lines**: Total synergy customers, penetration rate, deposit balances, card spend, BUC/customer, headcount.
 
 **Gate**:
 - [ ] Every formula links to Detailed_PL or Integration_Costs (no original calculations)
-- [ ] BUC Impact matches Detailed_PL exactly
+- [ ] BU Impact matches Detailed_PL exactly
 - [ ] BUC trajectory sums to cumulative BUC
 - [ ] `recalc.py` reports zero new errors
 
@@ -634,7 +634,7 @@ Follows Model Spec A1 (Tab 10). For Payments/Deposits deals, this tab is particu
 
 **Payments/Deposits-specific sections**:
 
-1. **By Product**: For card, checking, treasury, savings — revenue per customer, GP per customer, attach rate, balance/spend per customer, take rate. Show standalone (seller model) vs. synergy (Intuit cross-sell) columns side-by-side. If Calibration tab exists, add an "Empirical" column linking to Calibration.
+1. **By Product**: For card, checking, treasury, savings — revenue per customer, GP per customer, attach rate, balance/spend per customer, take rate. Show standalone (seller model) vs. synergy (Acquirer cross-sell) columns side-by-side. If Calibration tab exists, add an "Empirical" column linking to Calibration.
 
 2. **By Segment** (if segments defined): For each segment — GP/logo, deposit balance/logo, card spend/logo, product attach rates, churn rate. This is where the a prior deal lesson (blended averages mask segment dynamics) is operationalized. If the Calibration tab has segment-level data, link it.
 
@@ -675,7 +675,7 @@ After all 9 steps, run the full validation:
 - [ ] Product attach rates in Synergy_Forecast match Control_Toggle (not 100% unless confirmed)
 - [ ] Card revenue chain: customers × attach × spend × take rate (verify end-to-end)
 - [ ] Deposit revenue chain: customers × attach × balance × yield (verify end-to-end)
-- [ ] BUC Impact matches between Detailed_PL and BUC_Output
+- [ ] BU Impact matches between Detailed_PL and BUC_Output
 - [ ] DCF UFCF inputs match Detailed_PL
 - [ ] All cross-sheet links are green font (#008000)
 - [ ] All hardcoded inputs are blue font (#0000FF)
@@ -712,7 +712,7 @@ These are errors from prior deal engagements — the two Payments/Deposits deals
 | 3 | Perpetuity LTV overstating by 5–12× | Step 9 (UE_Dashboard) | Perpetuity LTV (GP/logo ÷ churn) uses active-logo denominators (survivorship bias), assumes infinite steady-state GP, and doesn't discount. Empirical LTV from cube analysis captures actual GP curve flattening. Prior deal gap: $7,362 empirical vs $86,124 perpetuity (11.7×). Always present both and flag the gap. |
 | 4 | Flattering CAC definition | Step 9 (UE_Dashboard) | The target may exclude GTM leadership comp, payroll taxes, severance from CAC — understating by 15–25%. a prior deal excluded 22.8% of S&M. Always compute three CAC definitions (target's narrow, standard S&M, fully burdened) and report all three. |
 | 5 | GP concentration masked by blended averages | Steps 3–4, Step 9 | Top 10% of logos may generate 80%+ of GP. Blended GP/logo and LTV/CAC are statistical fictions. Build per-segment when data exists. Prior deal: SMB was underwater at 0.3× empirical LTV/CAC while Upper_MM was strong at 3.7×. |
-| 6 | Sign convention errors on integration costs | Step 6 | Integration_Costs stores positive absolutes. Detailed_PL imports × -1. Verify sign in the BUC Impact row. |
+| 6 | Sign convention errors on integration costs | Step 6 | Integration_Costs stores positive absolutes. Detailed_PL imports × -1. Verify sign in the BU Impact row. |
 | 7 | Dynamic_Time column mapping off by one | Step 1, Step 3 | Spot-check 2+ FY periods by manually counting columns in the seller model. One-column error compounds across every downstream SUM formula. |
 | 8 | Fed rate sensitivity missing | Step 2 (Control_Toggle) | Deposit revenue is directly tied to interest rates. If the seller model has no rate sensitivity, flag for the Corp Dev Manager. A ±200bps move can swing deposit revenue 20–40%. |
 | 9 | Segment mix shift masked by totals | Step 9 (UE_Dashboard) | The best-economics segment may be declining while the worst is scaling. Prior deal: Upper_MM (strong unit econ) was flat at ~434 logos while SMB (underwater) scaled 2→3,803. Always show segment trajectory, not just current levels. |
@@ -753,5 +753,5 @@ These tabs are built per Corp Dev Manager direction, not by default. If requeste
 ---
 
 *Phase 1 Builder Instructions — Payments / Interchange & Deposits / Banking Archetype*
-*Intuit Corp Dev — Acquisition Model Skill Stack v1.0*
+*Acquirer Corporate Development — Acquisition Model Skill Stack v1.0*
 *2026-03-26*

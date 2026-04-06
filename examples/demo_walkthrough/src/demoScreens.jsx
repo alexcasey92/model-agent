@@ -209,7 +209,7 @@ function PlannerScreen({ elapsed }) {
     { label: "Economic archetype", value: "Payments and deposits", delay: 100 },
     { label: "Input tier", value: "Tier 1 seller model", delay: 180 },
     { label: "Calendar logic", value: "August to July bridge", delay: 260 },
-    { label: "Cross-sell base", value: "QBO US installed base", delay: 340 },
+    { label: "Cross-sell base", value: "[Core Product] US installed base", delay: 340 },
   ];
 
   const agents = [
@@ -490,7 +490,7 @@ function Phase1Screen({ elapsed }) {
         <div className="iwf-sheet-topbar">
           <div>
             <div className="iwf-section-title">Model build</div>
-            <div className="iwf-list-name">intuit_model_v1.xlsx</div>
+            <div className="iwf-list-name">acquirer_model_v1.xlsx</div>
           </div>
           <span className="iwf-chip">Scenario-ready</span>
         </div>
@@ -623,7 +623,7 @@ function OutputScreen({ elapsed }) {
   ];
 
   const deliverables = [
-    { label: "Leadership model", file: "intuit_model_final.xlsx", delay: 160 },
+    { label: "Leadership model", file: "acquirer_model_final.xlsx", delay: 160 },
     { label: "Risk register", file: "risk_register_final.md", delay: 240 },
     { label: "Calibration package", file: "calibration.xlsx", delay: 320 },
     { label: "Executive summary", file: "executive_summary.md", delay: 400 },

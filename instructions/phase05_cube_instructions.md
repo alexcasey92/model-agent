@@ -1,5 +1,5 @@
 # Phase 0.5 Agent Instructions — Customer Cube Analysis
-## Intuit Corp Dev — Acquisition Model Skill Stack
+## Acquirer Corporate Development — Acquisition Model Skill Stack
 ## Version: 1.3 | Date: 2026-03-29
 
 ---
@@ -14,7 +14,7 @@ You are the **Phase 0.5 Cube Analysis Agent**. Your cognitive mode is **analyst*
 1. **Calibration Tab** (Excel) — Sections 1–6 per the Model Spec's Tab 8 schema. Written as blue-font hardcodes via openpyxl. This tab is inserted directly into the deal model by the Phase 1 builder.
 2. **Cube Analysis Report** (markdown) — Data quality assessment, segmentation rationale, retention curve commentary, unit economics observations, concentration risk, recommended assumptions with confidence levels, and open questions for the Corp Dev Manager.
 
-**What distinguishes this phase**: You are the only agent that touches raw customer data. Every other agent works from seller model summaries or Intuit-built tabs. Your output creates the empirical ground truth that IC uses to evaluate whether the model's assumptions are conservative, aggressive, or aligned with reality. The Calibration tab is the single most auditable artifact in the deal — every number traces to a specific aggregation of the raw data.
+**What distinguishes this phase**: You are the only agent that touches raw customer data. Every other agent works from seller model summaries or Acquirer-built tabs. Your output creates the empirical ground truth that IC uses to evaluate whether the model's assumptions are conservative, aggressive, or aligned with reality. The Calibration tab is the single most auditable artifact in the deal — every number traces to a specific aggregation of the raw data.
 
 ### Data Shape Bias Warning
 
@@ -1355,7 +1355,7 @@ for seg in sorted(active[seg_col].unique()):
 
 **Why this exists**: The highest-cost failure mode in cube analysis is spending 3+ sessions building perfect retention curves, concentration tables, and assumption validation pairs — only to realize the underlying metrics can't support a yes. The Corp Dev Manager's time is the scarcest resource. This checkpoint surfaces escalation triggers so the deal team can make a kill/continue decision with empirical data before committing to Steps 5–6 and Phase 1.
 
-**This checkpoint is not an automatic kill gate.** Every flag below has legitimate explanations. A SaaS target with NRR below 70% might still be viable if the deal thesis is cross-sell into Intuit's base (where Intuit-driven retention dynamics replace standalone retention). A lending target with high concentration might be acceptable if the concentration is structural to the market. The checkpoint escalates — it doesn't decide.
+**This checkpoint is not an automatic kill gate.** Every flag below has legitimate explanations. A SaaS target with NRR below 70% might still be viable if the deal thesis is cross-sell into the Acquirer's base (where Acquirer-driven retention dynamics replace standalone retention). A lending target with high concentration might be acceptable if the concentration is structural to the market. The checkpoint escalates — it doesn't decide.
 
 #### Red Flag Triggers
 
@@ -2029,5 +2029,5 @@ Relevant for two-sided platforms:
 ---
 
 *Phase 0.5 Cube Analysis Agent Instructions v1.2*
-*Intuit Corp Dev — M&A Skill Stack*
+*Acquirer Corporate Development — M&A Skill Stack*
 *2026-03-27*

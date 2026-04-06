@@ -6,7 +6,7 @@ I'm starting a new synthetic test deal. Here are the parameters:
 - **Buyer BU**: SBSG
 - **Seller's advisor**: Synthetic Advisory Partners
 - **Economic archetype(s)**: SaaS / Subscription
-- **Cross-sell base**: QBO
+- **Cross-sell base**: [Core Product]
 - **Customer cube available?**: Yes
 - **Seller model attached**: `project_aurora_seller_model.xlsx`
 - **Customer cube attached**: `project_aurora_customer_cube.csv`

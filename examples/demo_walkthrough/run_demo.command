@@ -23,7 +23,7 @@ if [ ! -d "node_modules" ]; then
   npm install
 fi
 
-echo "Starting Intuit workflow demo..."
+echo "Starting Acquirer workflow demo..."
 echo "The demo will open in your browser in a few seconds."
 echo "Keep this Terminal window open while the demo is running."
 

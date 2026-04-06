@@ -1,28 +1,9 @@
-@font-face {
-  font-family: "Avenir Next for INTUIT";
-  src: url("./assets/fonts/AvenirNextforINTUIT-Regular.otf") format("opentype");
-  font-style: normal;
-  font-weight: 400;
-}
-
-@font-face {
-  font-family: "Avenir Next for INTUIT";
-  src: url("./assets/fonts/AvenirNextforINTUIT-Medium.otf") format("opentype");
-  font-style: normal;
-  font-weight: 500;
-}
-
-@font-face {
-  font-family: "Avenir Next for INTUIT";
-  src: url("./assets/fonts/AvenirNextforINTUIT-Demi.otf") format("opentype");
-  font-style: normal;
-  font-weight: 600 700;
-}
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 :root {
   color: #333333;
   background: #f7faff;
-  font-family: "Avenir Next for INTUIT", "Avenir Next", "Avenir", system-ui, sans-serif;
+  font-family: "Inter", system-ui, sans-serif;
 }
 
 html,

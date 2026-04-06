@@ -1,5 +1,5 @@
 # Phase Orchestration Reference
-## Intuit Corp Dev — Planner Skill
+## Acquirer Corp Dev — Planner Skill
 
 Detailed Planner responsibilities, gate checklists, and decision trees for each phase. The SKILL.md provides the overview; read this file when entering a phase or handling exceptions.
 
@@ -149,7 +149,7 @@ Phase 0.5 results contradict Phase 0 findings
 
 ---
 
-### Phase 1: Intuit Layer Build
+### Phase 1: Acquirer Layer Build
 
 **Duration**: 2–5 agent sessions depending on model complexity.
 
@@ -183,10 +183,10 @@ Phase 0.5 results contradict Phase 0 findings
 | Synergy_Forecast | 3rd | Mid-tab checkpoints completed and logged (cols 1-5, 6-15, remainder). Monthly granularity (55+ columns). All inputs linked to Control_Toggle (zero hardcoded values). FY aggregation rows at bottom match Dynamic_Time column mapping. |
 | Synergy_Waterfall | 4th | Annual figures reconcile to Synergy_Forecast FY aggregation rows (exact match, zero tolerance). Unit economics computed. |
 | Integration_Costs | 5th | All costs stored as positive absolutes. Grand Total correct. Output rows clearly labeled for Detailed_PL import. 8-quarter window with Q1–Q4 CEO Funds / Q5–Q8 department mapping. |
-| Detailed_PL | 6th | Standalone revenue matches seller model via SUM() with Dynamic_Time ranges. Synergy revenue matches Synergy_Waterfall. Integration costs imported with sign-flip. BUC Impact = Pre-Integration EBITDA + Integration Costs (net of deal costs). Integrity checks (rows 89–91 equivalent) all pass. UFCF build components sum correctly. |
+| Detailed_PL | 6th | Standalone revenue matches seller model via SUM() with Dynamic_Time ranges. Synergy revenue matches Synergy_Waterfall. Integration costs imported with sign-flip. BU Impact = Pre-Integration EBITDA + Integration Costs (net of deal costs). Integrity checks (rows 89–91 equivalent) all pass. UFCF build components sum correctly. |
 | DCF | 8th (core) | UFCF inputs match Detailed_PL. Discount factors use mid-year convention with stub proration. PV of UFCF = sum of discounted annual UFCFs within $0.1M rounding. Sensitivity grids populated (minimum 5×5). |
 | Calibration | Insert (do not modify) | Inserted from Phase 0.5 output. Read-only — model builder references it but never modifies it. If Phase 0.5 did not run, tab is marked "N/A — Insufficient Data." |
-| BUC_Output | 9th | All formulas link to Detailed_PL and Integration_Costs. No original calculations. BUC Impact bridge is complete. BUC trajectory matches Detailed_PL. |
+| BUC_Output | 9th | All formulas link to Detailed_PL and Integration_Costs. No original calculations. BU Impact bridge is complete. BUC trajectory matches Detailed_PL. |
 | UE_Dashboard | 10th | Per-channel and per-segment metrics populated. All formulas link to Detailed_PL, Archetype Revenue Engine, S&M, and Calibration. Empirical column links to Calibration tab. Blended summary cross-foots. |
 
 **SaaS-specific build order** (when Archetype Revenue Engine = Segment Cohort Tabs):
@@ -199,7 +199,7 @@ The Payments/Deposits build order above uses Synergy_Forecast (3rd) → Synergy_
 | Segment Cohort Tabs 2–N (remaining segments) | 4th | Mid-tab checkpoint after first 5 columns to verify clone preserved correct cross-sheet refs. Clone Tab 1 structure. Only Control_Toggle row references change — formula structure is identical. Same gates as Tab 1 per segment. Each tab independently validated before proceeding. |
 | Summary Tab | 5th (archetype) | Aggregates all segment tabs via SUM across segments for each row. Total logos, total MRR, total new logos, total churn all cross-foot. Blended retention rates computed (weighted by logo count or MRR as appropriate). Per-channel aggregation populated for unit economics. |
 | Revenue Tab | 6th (archetype) | MRR-to-recognized-revenue conversion correct. Subscription revenue = Σ(monthly MRR) annualized via Dynamic_Time column mapping. Usage revenue modeled (% of subscription or standalone driver). Revenue by segment and by channel populated. Revenue growth and mix rows computed. Check rows pass. |
-| Model Tab (consolidation) | 7th (archetype) | Revenue from Revenue tab. Contra-revenue, COGS, and OpEx sections populated. Gross profit and margin correct. Integration expenses linked from Integration_Costs (with sign-flip). BUC Impact computed. CAC, LTV, LTV/CAC, ARPC metrics feed UE_Dashboard. All formulas reference upstream tabs — no original hardcoded values. |
+| Model Tab (consolidation) | 7th (archetype) | Revenue from Revenue tab. Contra-revenue, COGS, and OpEx sections populated. Gross profit and margin correct. Integration expenses linked from Integration_Costs (with sign-flip). BU Impact computed. CAC, LTV, LTV/CAC, ARPC metrics feed UE_Dashboard. All formulas reference upstream tabs — no original hardcoded values. |
 
 Note: "Build order" numbers above are within the archetype engine. The full deal build order is: Dynamic_Time (1st) → Control_Toggle (2nd) → Calibration (insert) → Segment Cohort Tabs → Summary → Revenue → Model → Integration_Costs → Detailed_PL → BUC_Output → DCF → UE_Dashboard. Integration_Costs follows the Model tab because the Model tab's integration expense rows link *from* Integration_Costs — but Integration_Costs itself has no dependency on the archetype engine and can be built in parallel if needed.
 
@@ -210,7 +210,7 @@ Note: "Build order" numbers above are within the archetype engine. The full deal
 - [ ] Retention curves per segment match Calibration tab values (or documented overrides in Control_Toggle)
 - [ ] Summary tab totals cross-foot to sum of individual segment tabs (zero tolerance)
 - [ ] Revenue tab annualization uses Dynamic_Time column mapping (not hardcoded month counts)
-- [ ] Model tab BUC Impact matches Detailed_PL BUC Impact (or feeds it, depending on consolidation approach)
+- [ ] Model tab BU Impact matches Detailed_PL BU Impact (or feeds it, depending on consolidation approach)
 
 **Phase 1 master gate:**
 - [ ] All core tabs built (7 core + up to 3 supporting)
@@ -226,7 +226,7 @@ Note: "Build order" numbers above are within the archetype engine. The full deal
 ```
 Builder finds seller model inconsistency not caught in Phase 0
     │
-    ├── Inconsistency affects Intuit layer formulas?
+    ├── Inconsistency affects Acquirer layer formulas?
     │   ├── YES → Add to Risk Register. Builder stops on affected tab.
     │   │   Planner writes the override assumption with Corp Dev Manager.
     │   │   Builder resumes with override applied.
@@ -266,7 +266,7 @@ Corp Dev Manager changes deal parameters mid-build
 - [ ] Master data workbook created (prior deal pattern: [DealName]_Master_Data.xlsx with reconciled tabs)
 - [ ] Deck structure document written (slide inventory, chart placements, narrative arc)
 - [ ] Chart inventory defined (chart ID, title, chart type, data source, slide placement)
-- [ ] Intuit chart SKILL.md available (styling rules, color palette, dimension specs)
+- [ ] Acquirer chart SKILL.md available (styling rules, color palette, dimension specs)
 - [ ] Narrative text drafted for Type A slides (or assigned to a separate narrative agent)
 
 **Phase 2 agent chain (typical):**
@@ -297,7 +297,7 @@ The Planner manages this chain. Common sub-agent patterns from a prior deal:
 - [ ] Narrative text present on all Type A slides, absent on Type B slides
 - [ ] Source lines correct per slide (note any slides with non-standard source lines)
 - [ ] Slide titles match deck structure doc (including any rewrites)
-- [ ] Fonts render correctly (AvenirNext forINTUIT)
+- [ ] Fonts render correctly (Inter)
 - [ ] Opens and renders in PowerPoint without errors
 
 **Decision tree — Phase 2 exceptions:**
@@ -359,7 +359,7 @@ Phase 3 uses a **two-tier architecture** that reflects the iterative reality of 
 **Duration**: 1–2 agent sessions.
 
 **Planner's pre-dispatch checklist:**
-- [ ] Phase 1 model complete (all Intuit tabs — 7 core + supporting tabs)
+- [ ] Phase 1 model complete (all Acquirer tabs — 7 core + supporting tabs)
 - [ ] Phase 2 deck complete (PPTX reviewed in PowerPoint), if narrative audit is in scope
 - [ ] `instructions/phase3_audit_instructions.md` ready to dispatch
 - [ ] Model Spec available for Auditor reference
@@ -380,7 +380,7 @@ Phase 3 uses a **two-tier architecture** that reflects the iterative reality of 
 **Auditor runs Tier 1 verification + four adversarial levels:**
 
 **Level 1 — Deep formula audit:**
-- Every cell in every Intuit tab references the *correct* source (not just a source)
+- Every cell in every Acquirer tab references the *correct* source (not just a source)
 - No broken links (all cross-sheet references resolve)
 - No circular references
 - All CHOOSE() formulas reference the correct Control_Toggle cell
@@ -438,7 +438,7 @@ Phase 3 uses a **two-tier architecture** that reflects the iterative reality of 
 - Deal context: target description, economic archetype(s), synergy thesis in 2–3 sentences, key financial headlines (revenue, EBITDA, implied multiple, synergy magnitude)
 
 **IC Simulation Agent prompt template:**
-> You are a skeptical IC member at Intuit. You have 30 minutes with this deck and model before the presentation. Your job is to find the 3–5 weakest analytical points — not formula errors, but places where the underlying logic, assumptions, or narrative would not survive aggressive questioning in the room.
+> You are a skeptical IC member at [AcquirerCo]. You have 30 minutes with this deck and model before the presentation. Your job is to find the 3–5 weakest analytical points — not formula errors, but places where the underlying logic, assumptions, or narrative would not survive aggressive questioning in the room.
 >
 > For each weakness:
 > 1. State the vulnerability in one sentence
@@ -563,5 +563,5 @@ Multiple deals active simultaneously
 ---
 
 *Phase Orchestration Reference*
-*Intuit Corp Dev — Planner Skill v1.4*
+*Acquirer Corp Dev — Planner Skill v1.4*
 *Release aligned: v1.3.23*

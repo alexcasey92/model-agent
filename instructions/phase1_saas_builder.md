@@ -1,5 +1,5 @@
 # Phase 1 Builder Instructions — SaaS / Subscription Archetype
-## Intuit Corp Dev — Acquisition Model Skill Stack
+## Acquirer Corporate Development — Acquisition Model Skill Stack
 ## Version: 1.2 | Date: 2026-03-29
 
 ---
@@ -10,7 +10,7 @@ You are the **Phase 1 Builder Agent** for a SaaS/Subscription deal. Your cogniti
 
 **Why cognitive mode matters**: A builder agent that second-guesses every assumption wastes sessions re-litigating Phase 0. A builder agent that audits its own formulas for structural fragility loses context budget on Phase 3 work. You build mechanically, validate per-tab gates, and stop when something fails. The Planner handles exceptions.
 
-**Your deliverable**: A working Excel model with all Intuit tabs built, all formulas functional, zero new formula errors, and all integrity checks passing.
+**Your deliverable**: A working Excel model with all Acquirer tabs built, all formulas functional, zero new formula errors, and all integrity checks passing.
 
 ---
 
@@ -24,7 +24,7 @@ The Planner dispatches you with:
 | **Seller model** (Excel) | The target company's forecast model, as interrogated in Phase 0. | Yes |
 | **Phase 0 deliverable** | Structural Mapping, Data Flow Diagram, Assumption Deep Dive, Risk Register. Use the Structural Mapping for tab layout and the Risk Register for resolved decisions. | Yes |
 | **Synergy parameters** | Corp Dev Manager's resolved assumptions: cross-sell base identity, penetration rates (per scenario), volume drivers, ARPC by segment, retention curve parameters. These go into Control_Toggle. | Yes |
-| **Scenario definitions** | At minimum 3 cases (Seller management case, Intuit base case, Intuit downside). May include additional cases (street consensus, upside). | Yes |
+| **Scenario definitions** | At minimum 3 cases (Seller management case, Acquirer base case, Acquirer downside). May include additional cases (street consensus, upside). | Yes |
 | **Integration cost estimates** | Cash costs, RSU retention, deal costs. May be placeholder ranges at this stage. | Yes |
 | **Cross-Sell Retention Uplift** | Corp Dev Manager-confirmed value with source. Gating input — do not proceed if missing. | Yes (SaaS) |
 | **Calibration tab** (Excel) | Phase 0.5 output. Read-only — insert but never modify. If Phase 0.5 did not run, mark as "N/A — Insufficient Data." | If Phase 0.5 ran |
@@ -187,7 +187,7 @@ Human-modified workbook scan (received from CDM):
 
 ### Step 1: Dynamic_Time
 
-**Purpose**: Map seller model time periods to Intuit fiscal years.
+**Purpose**: Map seller model time periods to Acquirer fiscal years.
 
 **What you build**:
 
@@ -203,13 +203,13 @@ Human-modified workbook scan (received from CDM):
 | Row | Content | Example |
 |-----|---------|---------|
 | Calendar date | Serial date (1st of month) | 2026-02-01 |
-| Intuit FY | FY label | FY26 |
+| Acquirer FY | FY label | FY26 |
 | FY month number | 1–12 within the FY | 6 (Feb = month 6 of Aug-start FY) |
 | Calendar Year | CY label | CY2026 |
 | Days in month | =DAY(EOMONTH(date,0)) | 28 |
 | Stub flag | 1 if in stub period, 0 otherwise | 1 |
 
-**Row 15+ — Column Mapping Table**: For each Intuit FY in the forecast, record:
+**Row 15+ — Column Mapping Table**: For each Acquirer FY in the forecast, record:
 - FY label (FY26, FY27, ...)
 - Start column in the seller model (the August column)
 - End column in the seller model (the following July column)
@@ -281,7 +281,7 @@ Per channel (standalone, organic cross-sell, paid cross-sell, outbound sales):
 - Channel toggle switches (ON/OFF per channel, independent of scenario)
 
 **Section F — Cross-Sell Base Definition** (Rows 142–160):
-- Intuit addressable base identity (e.g., "QBO paid users")
+- Acquirer addressable base identity (e.g., "[Core Product] paid users")
 - Base size at close — CHOOSE per scenario
 - Annual base growth rate — CHOOSE per scenario
 - Deduplication methodology note (text)
@@ -306,7 +306,7 @@ Per channel (standalone, organic cross-sell, paid cross-sell, outbound sales):
 
 **Section J — Deal Dashboard** (Rows 242–280):
 Live summary pulling from Detailed_PL and the archetype engine:
-- Revenue, GP, EBITDA, BUC Impact, UFCF
+- Revenue, GP, EBITDA, BU Impact, UFCF
 - Customer metrics: total logos, synergy logos, penetration rate
 - Unit economics: blended CAC, LTV, LTV/CAC
 - All green-font cross-sheet links — no original calculations here
@@ -546,7 +546,7 @@ Total MRR[month] = SUM(Seg_1_250!R400:month, Seg_251_500!R400:month, ...)
 
 ### Step 7: Revenue Tab
 
-**Purpose**: Convert monthly MRR to recognized revenue on Intuit's fiscal year basis.
+**Purpose**: Convert monthly MRR to recognized revenue on the Acquirer's fiscal year basis.
 
 **Tab name**: `Revenue`
 
@@ -595,20 +595,20 @@ Where AG_col:AR_col are the columns corresponding to Aug 2026 – Jul 2027 per D
    - G&A (from seller model or % of revenue from Control_Toggle)
 7. **EBITDA** = GP − OpEx
 8. **Integration Expenses** — linked from Integration_Costs (green link, sign-flipped)
-9. **BUC Impact** = EBITDA + Integration Expenses
+9. **BU Impact** = EBITDA + Integration Expenses
 10. **Unit Economics Summary**:
     - CAC by channel (S&M allocation ÷ new logos)
     - LTV by channel (ARPC × margin ÷ churn)
     - LTV/CAC
     - Payback months
 
-The Model tab is the bridge between the SaaS-specific archetype engine (Steps 4–7) and the Intuit constant layer (Steps 9–13). Detailed_PL reads from this tab's summary rows.
+The Model tab is the bridge between the SaaS-specific archetype engine (Steps 4–7) and the Acquirer constant layer (Steps 9–13). Detailed_PL reads from this tab's summary rows.
 
 **Gate**:
 - [ ] Revenue matches Revenue tab exactly
 - [ ] Gross margin is reasonable (sanity check against Phase 0 assumptions)
 - [ ] EBITDA = GP − total OpEx
-- [ ] BUC Impact = Pre-Integration EBITDA + Integration Expenses (sign-flipped from Integration_Costs)
+- [ ] BU Impact = Pre-Integration EBITDA + Integration Expenses (sign-flipped from Integration_Costs)
 - [ ] All cross-sheet links are green font
 - [ ] `recalc.py` reports zero new errors
 
@@ -616,7 +616,7 @@ The Model tab is the bridge between the SaaS-specific archetype engine (Steps 4�
 
 ### Step 9: Integration_Costs
 
-**Purpose**: All incremental costs Intuit incurs to close and integrate the acquisition.
+**Purpose**: All incremental costs the Acquirer incurs to close and integrate the acquisition.
 
 Follows Model Spec A1 (Tab 5) exactly. Seven sections:
 
@@ -646,7 +646,7 @@ Follows Model Spec A1 (Tab 5) exactly. Seven sections:
 
 ### Step 10: Detailed_PL
 
-**Purpose**: Combined P&L showing standalone + synergy + integration = total impact to Intuit.
+**Purpose**: Combined P&L showing standalone + synergy + integration = total impact to the Acquirer.
 
 Follows Model Spec A1 (Tab 6) exactly. This is the tab IC reviewers spend the most time on.
 
@@ -658,7 +658,7 @@ Follows Model Spec A1 (Tab 6) exactly. This is the tab IC reviewers spend the mo
 
 **Integration costs**: Import from Integration_Costs output rows. **Sign-flip**: `=-1*Integration_Costs!R[output_row]`. This is critical — Integration_Costs stores positives, Detailed_PL needs negatives.
 
-**BUC Impact**: = Pre-Integration EBITDA + Cash Integration Costs (negative) + RSU/Equity (negative). Deal costs (GAAP-only) are excluded.
+**BU Impact**: = Pre-Integration EBITDA + Cash Integration Costs (negative) + RSU/Equity (negative). Deal costs (GAAP-only) are excluded.
 
 **Integrity checks** (rows at bottom):
 - Revenue mix sums to 100%
@@ -678,7 +678,7 @@ Follows Model Spec A1 (Tab 6) exactly. This is the tab IC reviewers spend the mo
 - [ ] Standalone revenue matches seller model (verify 2+ FY periods against source)
 - [ ] Synergy revenue matches Model tab
 - [ ] Integration costs match Integration_Costs output rows (sign-flipped)
-- [ ] BUC Impact = Pre-Integration EBITDA + Integration (net of deal costs)
+- [ ] BU Impact = Pre-Integration EBITDA + Integration (net of deal costs)
 - [ ] All integrity checks pass (zero residual)
 - [ ] UFCF build components sum correctly
 - [ ] Control_Toggle Dashboard section now reconciles (go back and verify Step 2 Section J)
@@ -688,18 +688,18 @@ Follows Model Spec A1 (Tab 6) exactly. This is the tab IC reviewers spend the mo
 
 ### Step 11: BUC_Output
 
-**Purpose**: Dedicated presentation tab for BUC Impact. Pure presentation layer — no original calculations.
+**Purpose**: Dedicated presentation tab for BU Impact. Pure presentation layer — no original calculations.
 
 Follows Model Spec A1 (Tab 9). Four sections:
 
-1. **BUC Impact Bridge**: SA Revenue → SA GP → SA EBITDA → + Synergy EBITDA → Pre-Int EBITDA → + Integration → BUC. All green links to Detailed_PL.
+1. **BU Impact Bridge**: SA Revenue → SA GP → SA EBITDA → + Synergy EBITDA → Pre-Int EBITDA → + Integration → BUC. All green links to Detailed_PL.
 2. **BUC Trajectory**: Annual BUC for stub + 5 FY, with BUC margin, YoY growth, cumulative BUC.
 3. **BUC Sensitivity**: BUC under scenario toggles (base with/without synergies at minimum).
 4. **Memo Lines**: Total customers, penetration rate, BUC/customer, headcount.
 
 **Gate**:
 - [ ] Every formula links to Detailed_PL or Integration_Costs (no original calculations)
-- [ ] BUC Impact matches Detailed_PL exactly
+- [ ] BU Impact matches Detailed_PL exactly
 - [ ] BUC trajectory sums to cumulative BUC
 - [ ] `recalc.py` reports zero new errors
 
@@ -820,7 +820,7 @@ These are errors from prior deal engagements that Phase 1 builders should active
 | 3 | Flattering CAC (excluding personnel) | Step 8 (Model tab unit econ) | Use fully-loaded CAC from Control_Toggle for LTV/CAC; report direct CAC separately |
 | 4 | Blended averages masking segment dynamics | Steps 4–6 | Always build per-segment, never blended. Summary tab computes blended from segments, not vice versa |
 | 5 | Hardcoded scenario values outside CHOOSE() | Step 2 | Every scenario-dependent cell must use CHOOSE(B2, ...). Search for blue-font cells not inside CHOOSE as a check |
-| 6 | Sign convention errors on integration costs | Step 10 | Integration_Costs stores positive absolutes. Detailed_PL imports × -1. Verify sign in the BUC Impact row |
+| 6 | Sign convention errors on integration costs | Step 10 | Integration_Costs stores positive absolutes. Detailed_PL imports × -1. Verify sign in the BU Impact row |
 | 7 | Dynamic_Time column mapping off by one | Step 1, Step 7 | Spot-check 2+ FY periods by manually counting columns in the seller model |
 | 8 | Retention curve applied as flat rate | Step 4 | Use parametric decay or 12 observed values from Calibration — never a single flat monthly rate |
 | 9 | Cross-sell retention not gated by Synergy Switch | Step 4 | Verify: Synergy Switch = OFF → cross-sell uplift = 0% → cross-sell channels produce zero logos |
@@ -842,5 +842,5 @@ A full SaaS model build will consume significant context. If the Planner needs t
 ---
 
 *Phase 1 Builder Instructions — SaaS / Subscription Archetype*
-*Intuit Corp Dev — Acquisition Model Skill Stack v1.0*
+*Acquirer Corporate Development — Acquisition Model Skill Stack v1.0*
 *2026-03-26*

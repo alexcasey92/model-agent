@@ -1,5 +1,5 @@
 # Agent Management Patterns Reference
-## Intuit Corp Dev — Planner Skill
+## Acquirer Corp Dev — Planner Skill
 
 Proven patterns from a prior deal build, codified for reuse across all deals. The Planner reads this file when dispatching agents, splitting sub-agents, or managing the master package.
 
@@ -104,7 +104,7 @@ Every handoff's YOUR ROLE section must include:
 3. What the agent does NOT do (negative scope — the mode boundary)
 
 Example from Phase 0:
-> "Your cognitive mode is **read-only auditor**. You read, question, map, and catalog. You do NOT build Intuit tabs, fix seller model errors, modify any spreadsheet, or construct formulas."
+> "Your cognitive mode is **read-only auditor**. You read, question, map, and catalog. You do NOT build Acquirer tabs, fix seller model errors, modify any spreadsheet, or construct formulas."
 
 Example for a Builder:
 > "Your cognitive mode is **builder**. You construct tabs, write formulas, and format cells per the Model Spec. You do NOT question assumptions that were resolved in Phase 0 — those decisions are documented in the Risk Register and are final."
@@ -291,11 +291,11 @@ These are rough estimates based on prior deals experience. Actual costs vary by 
 | Activity | Estimated Tokens | Notes |
 |----------|-----------------|-------|
 | Reading a seller model tab (openpyxl scan) | 2–5K per tab | Varies with row/column count. 40-tab model = 80–200K for full read |
-| Writing a single Intuit tab (formulas + formatting) | 5–15K per tab | Includes iteration, error correction, validation |
+| Writing a single Acquirer tab (formulas + formatting) | 5–15K per tab | Includes iteration, error correction, validation |
 | openpyxl error trace + fix cycle | 3–8K per cycle | Each formula error costs context on the read-diagnose-fix loop |
 | Reading a cube file (CSV/Excel, profiling) | 5–20K | Depends on row count and column count |
 | Phase 0 full interrogation (Tier 1 seller model) | 100–150K total | 40-tab read + risk register + structural mapping |
-| Phase 1 full build (8–10 Intuit tabs) | 120–170K total | Often needs A/B split |
+| Phase 1 full build (8–10 Acquirer tabs) | 120–170K total | Often needs A/B split |
 | Phase 3 Tier 1 audit (single suite) | 15–30K | Focused check, few tabs read |
 | Phase 3 Tier 2 full audit | 100–150K total | Reads every tab + stress testing |
 | Chart generation (per chart PNG) | 1–2K per chart | Script modification + execution + validation |
@@ -334,4 +334,4 @@ When a split is needed, these are the natural break points:
 ---
 
 *Agent Management Patterns Reference*
-*Intuit Corp Dev — Planner Skill v1.1*
+*Acquirer Corp Dev — Planner Skill v1.1*

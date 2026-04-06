@@ -1,6 +1,6 @@
 # Run the demo locally
 
-This runbook is for opening the Intuit workflow demo in a browser window on this Mac.
+This runbook is for opening the Acquirer workflow demo in a browser window on this Mac.
 
 ## Fastest option
 
@@ -45,7 +45,7 @@ PATH=/Users/alex/Documents/Playground/.local/node-v24.14.1-darwin-arm64/bin:$PAT
 
 You should see:
 
-- a light blue / white Intuit-style workflow shell
+- a light blue / white corporate style workflow shell
 - a first-screen agent chain overview diagram
 - left navigation with phases like `New deal arrives`, `Planner session`, `Phase 0`, `Phase 0.5`, `Human review gate`
 - animated progression through the workflow

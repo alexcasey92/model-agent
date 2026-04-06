@@ -1,10 +1,10 @@
-Redesign this React workflow demo to feel like an Intuit / QuickBooks-style product experience for Corp Dev and finance leadership.
+Redesign this React workflow demo to feel like a corporate style product experience for Corp Dev and finance leadership.
 
 Use this visual direction:
 
 - Primary accent color: `Super Blue #236CFF`
 - Overall palette: light background, white cards, light blue secondary panels, dark text `#333333`, muted gray `#6B6C72`, note gray `#999999`, border gray `#D9D9D9`
-- Typography: `Avenir Next for INTUIT`, fallback to `Avenir Next`, `Avenir`, `system-ui`
+- Typography: `Inter`, fallback to `Avenir Next`, `Avenir`, `system-ui`
 - Case and hierarchy: sentence case by default, restrained font weights, minimal all-caps
 - Motion: subtle fades and small slides only; no blinking cursors, pulsing glows, or theatrical effects
 - Surfaces: thin borders, soft shadows, large radii, clean spacing, no glassmorphism, no neon, no rainbow phase coloring
@@ -41,7 +41,7 @@ Preferred final-screen metrics:
 
 Preferred deliverables on the final screen:
 
-- `intuit_model_final.xlsx`
+- `acquirer_model_final.xlsx`
 - `risk_register_final.md`
 - `calibration.xlsx`
 - `executive_summary.md`

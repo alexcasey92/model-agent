@@ -16,7 +16,7 @@ on:
 
 jobs:
   validation:
-    uses: actions-intuit/ibp-wf/.github/workflows/validation.yml@v1
+    uses: actions-acquirer/ibp-wf/.github/workflows/validation.yml@v1
 
   test:
     needs: validation

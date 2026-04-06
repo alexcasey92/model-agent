@@ -1,4 +1,4 @@
-# Intuit Corp Dev — Acquisition Model Specification
+# [AcquirerCo] Corp Dev — Acquisition Model Specification
 ## Reference Architecture for AI-Assisted M&A Financial Models
 
 **Version**: 1.3
@@ -10,23 +10,23 @@
 
 ## Purpose
 
-This document defines the reference architecture for all acquisition models built by Intuit Corp Dev. It serves three functions:
+This document defines the reference architecture for all acquisition models built by Acquirer Corp Dev. It serves three functions:
 
 1. **For Corp Dev Managers**: The canonical spec for what a finished model must contain, how tabs connect, and what formatting/sign conventions to follow.
 2. **For AI agents**: The system-of-record that Planner and Builder agents reference when constructing or auditing model tabs. If it's not in this spec, the agent doesn't assume it.
 3. **For IC reviewers**: A map of the model's logic chain so Directors, VPs, and EVPs can trace any output back to its source assumptions.
 
-The spec is organized into two layers: the **Intuit Constant Layer** (tabs, conventions, and structures that are identical across every deal) and the **Seller Model Interface** (how to ingest, validate, and wrap whatever model the target's advisors provide).
+The spec is organized into two layers: the **Acquirer Constant Layer** (tabs, conventions, and structures that are identical across every deal) and the **Seller Model Interface** (how to ingest, validate, and wrap whatever model the target's advisors provide).
 
 ---
 
-## PART A: INTUIT CONSTANT LAYER
+## PART A: ACQUIRER CONSTANT LAYER
 
-These tabs, conventions, and structures are deal-agnostic. They apply whether the target is SaaS, payments, banking, lending, or any other business model. The Intuit layer wraps the seller's forecast model and produces Intuit-basis financials.
+These tabs, conventions, and structures are deal-agnostic. They apply whether the target is SaaS, payments, banking, lending, or any other business model. The Acquirer layer wraps the seller's forecast model and produces Acquirer-basis financials.
 
 ### A1. Tab Architecture
 
-The Intuit layer consists of seven core tabs plus three supporting tabs (Calibration, BUC Output, Unit Economics Dashboard) that form a dependency chain. Every deal model must include the seven core tabs; the three supporting tabs are included in all new builds and recommended for existing models. Tabs are built in order — each tab's inputs must be complete before the next tab is started.
+The Acquirer layer consists of seven core tabs plus three supporting tabs (Calibration, BUC Output, Unit Economics Dashboard) that form a dependency chain. Every deal model must include the seven core tabs; the three supporting tabs are included in all new builds and recommended for existing models. Tabs are built in order — each tab's inputs must be complete before the next tab is started.
 
 ```
 Dynamic_Time → Control_Toggle → Calibration → [Archetype Revenue Engine] → Integration_Costs → Detailed_PL → BUC_Output → DCF → UE_Dashboard
@@ -46,33 +46,33 @@ For Payments/Deposits deals, it remains: **Synergy_Forecast → Synergy_Waterfal
 The single source of truth for all model assumptions. Every hardcoded input in the model lives here or links here. No other tab contains hardcoded assumptions.
 
 **Required Sections** (in order):
-- **Scenario Toggle** (Row 2): CHOOSE-based switch. Minimum 3 cases: Seller's management case, Intuit base case, Intuit downside. Additional cases (street consensus, upside) are deal-specific.
-- **Synergy Switch** (Row 3): Binary ON/OFF for Intuit cross-sell synergies. Must be independently toggleable from scenario selection.
+- **Scenario Toggle** (Row 2): CHOOSE-based switch. Minimum 3 cases: Seller's management case, Acquirer base case, Acquirer downside. Additional cases (street consensus, upside) are deal-specific.
+- **Synergy Switch** (Row 3): Binary ON/OFF for Acquirer cross-sell synergies. Must be independently toggleable from scenario selection.
 - **Display Currency** (Row 4): Native currency of seller model. USD for US targets, GBP/EUR/etc. for international.
-- **Period View Toggle** (Row 5): FY (Intuit Aug–Jul) or CY (seller native). Controls display labels only — underlying data is always stored in both bases.
+- **Period View Toggle** (Row 5): FY (Acquirer Aug–Jul) or CY (seller native). Controls display labels only — underlying data is always stored in both bases.
 - **Time & Deal Parameters**: Close date, stub months, forecast horizon, first full FY post-close.
-- **Synergy Parameters**: Intuit cross-sell base definition (deal-specific — could be QBO subscribers, Credit Karma users, Mailchimp accounts, TurboTax filers, etc.), penetration rates (per scenario), base size, growth rate, gross margin assumption, volume driver assumptions (deposits, spend, subscriptions, leads, etc.). All linked from here to Synergy_Forecast.
+- **Synergy Parameters**: Acquirer cross-sell base definition (deal-specific — could be [Core Product] subscribers, Credit Karma users, Mailchimp accounts, TurboTax filers, etc.), penetration rates (per scenario), base size, growth rate, gross margin assumption, volume driver assumptions (deposits, spend, subscriptions, leads, etc.). All linked from here to Synergy_Forecast.
 - **Standalone Parameters**: Summary of seller model's key metrics — customer count, revenue, GP, growth trajectory. These are *display-only summaries* that reference the seller model; they don't drive calculations.
 - **Rate Sensitivity**: SOFR (or equivalent rate) override toggle, manual rate input, basis-point shock. Only relevant for rate-sensitive business models (deposits, lending).
 - **Segment Mix Override**: Toggle to override seller's segment projections with manual assumptions. Useful when seller's mix assumptions are questionable.
 - **Incremental Business Line Toggles**: Individual ON/OFF switches for each of the seller's product lines. Allows IC to evaluate the deal with/without speculative revenue streams.
-- **Intuit Expense Allocation**: Org mapping (deal-specific — could be SBSG, PTG, CG, etc.), integration cost source toggle (detailed vs. % of revenue), integration window (8Q standard), retention RSU duration (3yr standard), deal costs treatment (GAAP-only, acct 80016).
+- **Acquirer Expense Allocation**: Org mapping (deal-specific — could be SBSG, PTG, CG, etc.), integration cost source toggle (detailed vs. % of revenue), integration window (8Q standard), retention RSU duration (3yr standard), deal costs treatment (GAAP-only, acct 80016).
 - **Synergy OpEx Parameters**: Toggle between three modes — (0) 100% GP→EBITDA passthrough, (1) % of synergy revenue, (2) headcount-driven. Mode 0 for early-stage analysis, switch to 1 or 2 as integration planning matures.
-- **Deal Dashboard**: Live summary pulling from Detailed_PL — revenue, GP, EBITDA, BUC Impact, UFCF, customer metrics, per-customer economics. This is the "at a glance" panel that should match the IC deck's key metrics exactly.
+- **Deal Dashboard**: Live summary pulling from Detailed_PL — revenue, GP, EBITDA, BU Impact, UFCF, customer metrics, per-customer economics. This is the "at a glance" panel that should match the IC deck's key metrics exactly.
 - **Model Information Block**: Version, date, currency, FY definition, tab count, author, source model reference.
 
 **Key Design Principle**: The CHOOSE() architecture. All scenario-dependent values use `CHOOSE(B2, case1, case2, case3, ...)` where B2 is the active scenario toggle. This means switching scenarios is a single cell change that propagates everywhere. Agents must NEVER hardcode scenario-specific values outside of CHOOSE() formulas.
 
 #### Tab 2: Dynamic_Time
 
-Maps the seller model's time periods to Intuit fiscal years. This is the bridge between "the seller model thinks in calendar-year months" and "Intuit thinks in Aug–Jul fiscal years."
+Maps the seller model's time periods to Acquirer fiscal years. This is the bridge between "the seller model thinks in calendar-year months" and "Acquirer thinks in Aug–Jul fiscal years."
 
 **Required Sections**:
 - **Deal Parameters**: Close date, FY start month (8=August), stub months, first full FY.
-- **Monthly Time Map**: Every post-close month indexed with: calendar date, Intuit FY, FY label, FY month number, CY, days in month, stub flag.
-- **Column Mapping Table**: Maps each Intuit FY to the seller model's column range. Example: "FY27 = Aug 2026 – Jul 2027 = seller model columns AG–AR." This is the critical reference when building SUM formulas in Detailed_PL.
+- **Monthly Time Map**: Every post-close month indexed with: calendar date, Acquirer FY, FY label, FY month number, CY, days in month, stub flag.
+- **Column Mapping Table**: Maps each Acquirer FY to the seller model's column range. Example: "FY27 = Aug 2026 – Jul 2027 = seller model columns AG–AR." This is the critical reference when building SUM formulas in Detailed_PL.
 
-**Why This Tab Exists**: Seller models are almost always calendar-year (Jan–Dec). Intuit's FY is Aug–Jul. Every revenue, cost, and cash flow number must be re-aggregated on Intuit's basis. Without this map, the SUM() ranges in Detailed_PL would be wrong. The 7/12 + 5/12 bridge (5 months of CY_N + 7 months of CY_N+1 = FY_N+1) is the fundamental conversion.
+**Why This Tab Exists**: Seller models are almost always calendar-year (Jan–Dec). Acquirer's FY is Aug–Jul. Every revenue, cost, and cash flow number must be re-aggregated on Acquirer's basis. Without this map, the SUM() ranges in Detailed_PL would be wrong. The 7/12 + 5/12 bridge (5 months of CY_N + 7 months of CY_N+1 = FY_N+1) is the fundamental conversion.
 
 #### Tab 3: Synergy_Forecast
 
@@ -80,11 +80,11 @@ The monthly-granularity cross-sell revenue engine. This is where the actual syne
 
 **Required Sections**:
 - **Assumptions Block**: All inputs linked to Control_Toggle. No hardcoded values.
-- **Monthly Customer Build**: Intuit installed base (deal-specific — e.g., QBO subscribers, CK users, Mailchimp accounts) × penetration rate × synergy switch = synergy customers per month. Penetration rates ramp according to the scenario-dependent schedule from Control_Toggle. Typically 55+ columns covering the post-close forecast horizon.
+- **Monthly Customer Build**: Acquirer installed base (deal-specific — e.g., [Core Product] subscribers, CK users, Mailchimp accounts) × penetration rate × synergy switch = synergy customers per month. Penetration rates ramp according to the scenario-dependent schedule from Control_Toggle. Typically 55+ columns covering the post-close forecast horizon.
 - **Monthly Revenue Build by Product**: For each cross-sellable product, compute at the monthly level: synergy customers × deal-specific volume driver (deposits, spend, subscriptions, ad impressions, leads, seats, transactions) × take rate or unit price = revenue. Monthly granularity captures seasonality, ramp timing, and the precise CY-to-FY aggregation required by Dynamic_Time.
 - **Monthly Synergy GP**: Revenue × synergy margin assumption, computed monthly.
 - **Monthly Synergy OpEx** (if toggled on): S&M, R&D, G&A allocations against synergy revenue, monthly.
-- **FY Aggregation Summary Rows**: At the bottom of the tab, SUM() rows that aggregate monthly columns into Intuit FY periods using Dynamic_Time column mapping. These summary rows are what Synergy_Waterfall references.
+- **FY Aggregation Summary Rows**: At the bottom of the tab, SUM() rows that aggregate monthly columns into Acquirer FY periods using Dynamic_Time column mapping. These summary rows are what Synergy_Waterfall references.
 
 **Why Monthly**: The 7/12 + 5/12 FY bridge requires monthly precision. If synergy revenue starts in Aug 2026 (FY27 month 1) but the penetration rate ramps quarterly, the annual summary would miss the intra-year timing. Monthly also enables the Detailed_PL to pull precise stub-period values (e.g., 2 months of synergy in a Jun–Jul stub).
 
@@ -94,7 +94,7 @@ The annual/FY summary of the synergy P&L. This tab presents the cross-sell story
 
 **Required Sections**:
 - **Assumptions Block**: All inputs linked to Control_Toggle (mirrored from Synergy_Forecast for readability). No hardcoded values.
-- **Annual Customer Build**: Intuit installed base × penetration rate × synergy switch = synergy customers per annual period. These should reconcile exactly to the FY aggregation rows in Synergy_Forecast.
+- **Annual Customer Build**: Acquirer installed base × penetration rate × synergy switch = synergy customers per annual period. These should reconcile exactly to the FY aggregation rows in Synergy_Forecast.
 - **Annual Revenue Build by Product**: For each cross-sellable product: volume driver × take rate = revenue. Annual figures that match the Synergy_Forecast monthly rollups.
 - **Synergy P&L Summary**: Total synergy GR, GP (at synergy margin assumption), synergy OpEx (if applicable), synergy EBITDA contribution.
 - **Unit Economics**: Per-synergy-customer metrics — revenue/customer, GP/customer, and deal-specific volume metrics (e.g., deposit balance/customer, spend/customer, subscriptions/customer, leads/customer).
@@ -103,20 +103,20 @@ The annual/FY summary of the synergy P&L. This tab presents the cross-sell story
 
 **Design Principles**:
 - Synergy revenue starts no earlier than the first full FY post-close (FY27 in a typical May close). No synergy in the stub period.
-- Synergy is always additive — it never cannibalizes the seller's standalone forecast. If there's overlap risk (e.g., some Intuit customers already use the target's product), the penetration rate should be adjusted downward, not modeled as displacement.
+- Synergy is always additive — it never cannibalizes the seller's standalone forecast. If there's overlap risk (e.g., some Acquirer customers already use the target's product), the penetration rate should be adjusted downward, not modeled as displacement.
 - The synergy margin assumption (typically 70%) is deliberately conservative relative to standalone margins because cross-sell economics differ from organic customer acquisition.
 
 #### Tab 5: Integration_Costs
 
-All incremental costs Intuit incurs to close and integrate the acquisition.
+All incremental costs the Acquirer incurs to close and integrate the acquisition.
 
-**Required Sections** (in order, matching Intuit's XFN template):
+**Required Sections** (in order, matching the Acquirer's XFN template):
 1. **One-Time Transaction Costs** (acct 80016): Legal, regulatory filings (HSR/CFIUS), due diligence, transfer taxes. Event-type costs at close.
 2. **Integration Operating Costs** (dept 6010): Systems integration, data migration, rebranding/GTM, retention packages (cash), compliance/audit, customer migration. 8-quarter window: Q1–Q4 CEO Funds (zero-sum transfer), Q5–Q8 department absorbs.
 3. **Core Integration Total**: Sum of Sections 1 + 2. Represents BUC-impacting integration expense.
 4. **Retention RSU / Equity** (non-cash SBC): Separate from cash integration costs. Duration linked to Control_Toggle (default 3yr vest). Vesting schedule flags active/inactive periods.
 5. **Geographic Expansion**: Only applicable for international targets requiring US + RoE buildout. US-native targets set this to zero.
-6. **Deal Costs — GAAP-Only** (acct 80016): Seller advisory fees, buy-side advisory, escrow/D&O tail. Excluded from BUC Impact and management budgets. Appears on GAAP P&L only.
+6. **Deal Costs — GAAP-Only** (acct 80016): Seller advisory fees, buy-side advisory, escrow/D&O tail. Excluded from BU Impact and management budgets. Appears on GAAP P&L only.
 7. **Grand Total**: Rollup of all sections with cumulative tracking.
 
 **Sign Convention**: All costs stored as **positive absolutes** in this tab. The Detailed_PL imports them with a sign-flip (multiply by -1). This prevents sign errors and makes the Integration_Costs tab readable on its own.
@@ -128,19 +128,19 @@ All incremental costs Intuit incurs to close and integrate the acquisition.
 
 #### Tab 6: Detailed_PL (a.k.a. EVP_PL)
 
-The combined P&L that shows the full picture: standalone + synergy + integration costs = total impact to Intuit. This is the tab IC reviewers will spend the most time on.
+The combined P&L that shows the full picture: standalone + synergy + integration costs = total impact to the Acquirer. This is the tab IC reviewers will spend the most time on.
 
 **Required Sections** (in order, row references from a prior deal for illustration):
 1. **Standalone Gross Revenue** — by product line, sourced from seller model via SUM() with Dynamic_Time column mapping.
-2. **Revenue Adjustments** — Intuit-basis adjustments (e.g., SOFR sensitivity, contra-revenue reclassification). Net standalone revenue = GR + adjustments.
+2. **Revenue Adjustments** — Acquirer-basis adjustments (e.g., SOFR sensitivity, contra-revenue reclassification). Net standalone revenue = GR + adjustments.
 3. **Synergy Revenue** — Linked from Synergy_Waterfall. Includes customer build, per-product revenue, GP.
 4. **Total Combined Gross Revenue** — Standalone + Synergy.
 5. **Gross Profit** — Standalone GP (from seller model) + Synergy GP + adjustments.
 6. **Operating Expenses** — Standalone OpEx (from seller model) + Synergy OpEx (if toggled on in Control_Toggle) + Cost synergies.
 7. **Pre-Integration EBITDA** — GP + OpEx. The "what does this business earn before we account for deal costs" line.
 8. **Incremental Deal Expense** — Cash integration, RSU/equity, transaction costs (GAAP-only). All imported from Integration_Costs with sign-flip.
-9. **BUC Impact** — Pre-Integration EBITDA + Deal Expense. This is Intuit's primary M&A valuation metric. "What does this deal contribute to the business unit after all integration costs?"
-10. **Bridge to GAAP Net Income** — BUC Impact + GAAP-only items (deal costs, D&A, taxes).
+9. **BU Impact** — Pre-Integration EBITDA + Deal Expense. This is the Acquirer's primary M&A valuation metric. "What does this deal contribute to the business unit after all integration costs?"
+10. **Bridge to GAAP Net Income** — BU Impact + GAAP-only items (deal costs, D&A, taxes).
 11. **Unlevered Free Cash Flow (UFCF) Build** — Pre-Integration EBITDA + D&A – CapEx – ΔNWC – Cash Integration Costs. Feeds DCF tab.
 12. **EBITDA Bridge** — Decomposition showing SA Revenue → SA COGS → SA OpEx → Synergy Rev → Synergy GP → Integration → BUC.
 13. **Integrity Checks** — Cross-foot validations. Revenue mix sums to 100%, EBITDA bridge reconciles to BUC, UFCF components sum correctly. Zero errors is the acceptance criterion.
@@ -163,7 +163,7 @@ Discounted cash flow valuation using UFCF from Detailed_PL.
 **Required Sections**:
 - **Valuation Assumptions**: WACC, terminal growth rate, exit EV/EBITDA multiple, extended UFCF growth rate (for 10yr version), tax rate. All hardcoded here (blue font) — these are the valuation team's inputs, not model-derived.
 - **5-Year DCF** (Stub + 4 full years):
-  - Period metrics: months, revenue, BUC Impact, GAAP NI, UFCF, UFCF growth/margin, BUC margin.
+  - Period metrics: months, revenue, BU Impact, GAAP NI, UFCF, UFCF growth/margin, BUC margin.
   - Terminal value: dual methodology — PGR (perpetuity growth rate) and exit multiple. Both computed, Corp Dev Manager chooses which to weight.
   - Discount factors: mid-year convention, stub period prorated.
   - PV of UFCF + PV of TV = Enterprise Value.
@@ -177,7 +177,7 @@ Discounted cash flow valuation using UFCF from Detailed_PL.
 
 The empirical reference layer. This tab contains summary statistics derived from the target company's raw customer data (the "cube"), computed by the Phase 0.5 Cube Analysis Agent. It serves as the auditable bridge between "what the data says" and "what the model assumes."
 
-**Why This Tab Exists**: A prior deal build revealed that seller model assumptions (churn rates, attach rates, ARPU trajectories) often diverge materially from empirical reality. The Finish build revealed that even Intuit-built models contain hardcoded parameters (terminal churn, ARPC by segment, retention curves) whose provenance is undocumented. The Calibration tab closes this gap. Every key assumption in Control_Toggle has a paired empirical value in Calibration, enabling IC to see the delta between "what we assume" and "what the data shows."
+**Why This Tab Exists**: A prior deal build revealed that seller model assumptions (churn rates, attach rates, ARPU trajectories) often diverge materially from empirical reality. The Finish build revealed that even Acquirer-built models contain hardcoded parameters (terminal churn, ARPC by segment, retention curves) whose provenance is undocumented. The Calibration tab closes this gap. Every key assumption in Control_Toggle has a paired empirical value in Calibration, enabling IC to see the delta between "what we assume" and "what the data shows."
 
 The Calibration tab is **read-only during Phase 1**. The Cube Analysis Agent populates it in Phase 0.5; the Model Builder Agent reads from it but never modifies it. If the Corp Dev Manager overrides an empirical value (e.g., uses a higher churn rate as a conservative assumption), the override lives in Control_Toggle and the delta is visible by comparison.
 
@@ -254,7 +254,7 @@ When the cube contains sufficient channel-specific data (i.e., the Cube Analysis
 
 When the cube lacks channel-specific retention data (e.g., the deal is pre-acquisition and no cross-sell customers exist yet), the Calibration tab should include:
 - Standalone retention curves (empirical, from cube)
-- A note: "No empirical cross-sell retention data available. Cross-sell retention derived from standalone curves × Cross-Sell Retention Uplift in Control_Toggle. Uplift value set by Corp Dev Manager based on current Intuit multi-product retention benchmarks."
+- A note: "No empirical cross-sell retention data available. Cross-sell retention derived from standalone curves × Cross-Sell Retention Uplift in Control_Toggle. Uplift value set by Corp Dev Manager based on current Acquirer multi-product retention benchmarks."
 
 This ensures the Calibration tab always documents whether the cross-sell retention assumption has an empirical basis or is an applied uplift — and IC can see which it is.
 
@@ -302,13 +302,13 @@ Flag values: **Conservative** (assumption is worse than empirical), **Aggressive
 
 #### Tab 9: BUC Output
 
-A dedicated presentation tab for Intuit's primary M&A valuation metric. Extracts the BUC Impact calculation from Detailed_PL and presents it in a format optimized for Director/VP/EVP review.
+A dedicated presentation tab for the Acquirer's primary M&A valuation metric. Extracts the BU Impact calculation from Detailed_PL and presents it in a format optimized for Director/VP/EVP review.
 
-**Why This Tab Exists**: BUC Impact is the single most important number in the deal. In prior models, BUC was calculated within Detailed_PL — correct but buried in a 200+ row tab. Isolating BUC into a dedicated output tab means reviewers can find it immediately, the bridge from standalone EBITDA to BUC is explicit, and the tab can be printed or screenshotted for the IC one-pager.
+**Why This Tab Exists**: BU Impact is the single most important number in the deal. In prior models, BUC was calculated within Detailed_PL — correct but buried in a 200+ row tab. Isolating BUC into a dedicated output tab means reviewers can find it immediately, the bridge from standalone EBITDA to BUC is explicit, and the tab can be printed or screenshotted for the IC one-pager.
 
 **Required Sections** (in order):
 
-1. **BUC Impact Bridge** — The waterfall from standalone performance to BUC:
+1. **BU Impact Bridge** — The waterfall from standalone performance to BUC:
    - Standalone Revenue (from Detailed_PL)
    - Standalone COGS → Standalone GP
    - Standalone OpEx → Standalone EBITDA
@@ -317,19 +317,19 @@ A dedicated presentation tab for Intuit's primary M&A valuation metric. Extracts
    - Synergy OpEx (if applicable)
    - Pre-Integration EBITDA (= Standalone EBITDA + Synergy EBITDA)
    - Cash Integration Costs (from Integration_Costs, sign-flipped)
-   - **BUC Impact** (= Pre-Integration EBITDA + Cash Integration Costs)
+   - **BU Impact** (= Pre-Integration EBITDA + Cash Integration Costs)
    - Memo: GAAP-only deal costs (acct 80016, excluded from BUC)
 
-2. **BUC Trajectory** — Annual BUC Impact for the forecast horizon (stub + 5 full years minimum), with:
+2. **BUC Trajectory** — Annual BU Impact for the forecast horizon (stub + 5 full years minimum), with:
    - BUC margin (BUC / Total Revenue)
    - YoY BUC growth
    - Cumulative BUC
 
-3. **BUC Sensitivity** — Compact sensitivity table showing BUC Impact under scenario toggles (at minimum: base case with and without synergies).
+3. **BUC Sensitivity** — Compact sensitivity table showing BU Impact under scenario toggles (at minimum: base case with and without synergies).
 
 4. **Memo Lines** — Key operating metrics that contextualize BUC:
    - Total customers (standalone + synergy)
-   - Penetration rate (synergy customers ÷ Intuit addressable base)
+   - Penetration rate (synergy customers ÷ Acquirer addressable base)
    - BUC per customer
    - Headcount (current + incremental)
 
@@ -365,7 +365,7 @@ A consolidation of per-channel and per-segment unit economics in a single tab. D
 
 3. **Blended Summary**: Weighted average across all channels and segments. This is the "headline" unit economics row that matches the IC deck's summary metrics.
 
-4. **Cross-Sell Thesis Validation**: Specific to Intuit deals where cross-sell is the synergy thesis:
+4. **Cross-Sell Thesis Validation**: Specific to Acquirer deals where cross-sell is the synergy thesis:
    - Addressable base (from Control_Toggle)
    - Cumulative penetration rate by year
    - Cross-sell logos as % of total logo growth
@@ -422,31 +422,31 @@ These apply to every cell in every tab. No exceptions.
 
 ---
 
-### A3. Intuit Policy Constants
+### A3. Acquirer Policy Constants
 
-These values are set by Intuit corporate policy and do not vary by deal:
+These values are set by Acquirer corporate policy and do not vary by deal:
 
 | Parameter | Value | Source |
 |-----------|-------|--------|
-| Fiscal Year | Aug 1 – Jul 31 | Intuit corporate |
+| Fiscal Year | Aug 1 – Jul 31 | Acquirer corporate |
 | Integration Window | 8 quarters | M&A policy |
 | Q1–Q4 Integration Funding | CEO Funds (zero-sum transfer) | M&A policy |
 | Q5–Q8 Integration Funding | Department absorbs | M&A policy |
 | Retention RSU Duration | 3 years (standard) | People team |
 | Deal Costs Account | 80016 (GAAP-only) | Finance |
 | Deal Costs in BUC | Excluded | M&A policy |
-| BUC Impact Definition | Pre-Integration EBITDA + Integration Costs (net of deal costs) | Finance |
-| Primary Valuation Metric | BUC Impact | Corp Dev |
+| BU Impact Definition | Pre-Integration EBITDA + Integration Costs (net of deal costs) | Finance |
+| Primary Valuation Metric | BU Impact | Corp Dev |
 
 ---
 
 ## PART B: SELLER MODEL INTERFACE
 
-The seller model is the variable input. It could be a bank-prepared 33-tab forecast, an advisory firm's model, a deck with a backing model, or a company-built spreadsheet. The Intuit layer must ingest whatever arrives and produce standardized outputs.
+The seller model is the variable input. It could be a bank-prepared 33-tab forecast, an advisory firm's model, a deck with a backing model, or a company-built spreadsheet. The Acquirer layer must ingest whatever arrives and produce standardized outputs.
 
 ### B1. What We Need to Extract
 
-Regardless of who built the seller model or what format it takes, the Intuit layer needs these data streams:
+Regardless of who built the seller model or what format it takes, the Acquirer layer needs these data streams:
 
 | Data Stream | Feeds Into | Granularity Needed |
 |-------------|-----------|-------------------|
@@ -461,7 +461,7 @@ Regardless of who built the seller model or what format it takes, the Intuit lay
 
 ### B2. Seller Model Intake Checklist
 
-When the seller model first arrives, the Corp Dev Manager (or agent) must complete this checklist before any Intuit tabs are built:
+When the seller model first arrives, the Corp Dev Manager (or agent) must complete this checklist before any Acquirer tabs are built:
 
 **Structural Mapping**
 - [ ] Identify all tabs and their purpose (data vs. calculation vs. presentation)
@@ -488,7 +488,7 @@ When the seller model first arrives, the Corp Dev Manager (or agent) must comple
 
 ## PART C: PHASE 0 — SELLER MODEL INTERROGATION
 
-This is the most critical phase of any deal model build. It must be completed and signed off before any Intuit layer tabs are constructed. Phase 0 exists because a prior deal build revealed that building on top of unexamined seller assumptions propagates errors through the entire model — errors that are invisible at the formula level because the formulas are technically correct, just built on wrong foundations.
+This is the most critical phase of any deal model build. It must be completed and signed off before any Acquirer layer tabs are constructed. Phase 0 exists because a prior deal build revealed that building on top of unexamined seller assumptions propagates errors through the entire model — errors that are invisible at the formula level because the formulas are technically correct, just built on wrong foundations.
 
 ### C1. Purpose
 
@@ -567,7 +567,7 @@ These questions are additive to the universal checklist in Part C2. Apply this m
 
 3. **Segment stratification**: How are customers segmented? Common bases: ARPC/MRR tier, plan tier (free/starter/pro/enterprise), employee count, industry vertical. How many segments? Are the segment breakpoints empirically derived or assumed? (Finish reference: 4 MRR tiers — $1-250, $251-500, $501-1K, $1K+ — with dramatically different churn and ARPC profiles per tier.)
 
-4. **Multi-channel revenue**: Does the model distinguish acquisition channels with different unit economics? Typical channels: organic inbound ("front door"), Intuit ecosystem cross-sell ("add-on"), outbound sales, partner/channel. If channels are blended, the model cannot evaluate whether the synergy thesis works at the unit economics level. (Finish reference: three distinct channels — standalone, ecosystem add-on, mid-market outbound — each with independent CAC, ARPC, and retention.)
+4. **Multi-channel revenue**: Does the model distinguish acquisition channels with different unit economics? Typical channels: organic inbound ("front door"), Acquirer ecosystem cross-sell ("add-on"), outbound sales, partner/channel. If channels are blended, the model cannot evaluate whether the synergy thesis works at the unit economics level. (Finish reference: three distinct channels — standalone, ecosystem add-on, mid-market outbound — each with independent CAC, ARPC, and retention.)
 
 5. **Geographic pricing**: Are there geography-specific ARPC adjustments? European SaaS customers often pay lower ARPC due to competitive dynamics, regulatory costs, or currency effects. If >10% of revenue is international, the model should split ARPC by geography. (Finish reference: European ARPC discount applied as a percentage haircut in Drivers.)
 
@@ -581,12 +581,12 @@ These questions are additive to the universal checklist in Part C2. Apply this m
 
 9. **Retention by segment (mandatory)**: Do retention rates vary by customer tier? In SMB SaaS, the answer is always yes. Small customers churn dramatically faster than large ones. (Finish reference: monthly churn ranges from 6.8% for $1-250 logos to 1.3% for $1K+ logos — a 5x spread. A blended rate would be meaningless.)
 
-10. **Retention by acquisition channel**: Do cross-sell customers retain differently than standalone organic customers? Intuit's internal data consistently shows that customers with multiple Intuit products attached retain better and have higher ARPC than single-product customers.
+10. **Retention by acquisition channel**: Do cross-sell customers retain differently than standalone organic customers? Acquirer's internal data consistently shows that customers with multiple Acquirer products attached retain better and have higher ARPC than single-product customers.
 
     **Default behavior when the Synergy Switch is ON**: The model applies a **Cross-Sell Retention Uplift** to cross-sell/add-on customers' retention curves. This uplift is a multiplier applied to the standalone retention rate (e.g., a 15% uplift means cross-sell monthly retention = standalone monthly retention × 1.15, capped at 99.5% to prevent mathematical artifacts).
 
     **Control_Toggle implementation**: The uplift is a named, visible parameter in Control_Toggle with the following structure:
-    - **Cross-Sell Retention Uplift (%)** — hardcoded input (blue font), scenario-toggleable via CHOOSE(). Default: the Corp Dev Manager sets this per deal based on the most current internal Intuit multi-product retention data. There is no universal default baked into the spec — the right number changes as Intuit's product ecosystem evolves.
+    - **Cross-Sell Retention Uplift (%)** — hardcoded input (blue font), scenario-toggleable via CHOOSE(). Default: the Corp Dev Manager sets this per deal based on the most current internal Acquirer multi-product retention data. There is no universal default baked into the spec — the right number changes as the Acquirer's product ecosystem evolves.
     - **Uplift Source** — text field documenting the basis (e.g., "Multi-product retention analysis, Q3 FY26, provided by [team]").
     - When Synergy Switch = OFF, the uplift is automatically zeroed regardless of the hardcoded value.
 
@@ -610,15 +610,15 @@ These questions are additive to the universal checklist in Part C2. Apply this m
 
 17. **ARPC trajectory**: Is ARPC growing, flat, or declining? What drives the trajectory — price increases, plan upgrades, usage expansion, or segment mix shift? Is the ARPC growth assumption validated against historical trends in the Calibration tab? (Finish reference: ARPC growth modeled per segment per year in Drivers, with growth rates varying by case.)
 
-**D. Cross-Sell / Synergy Mechanics (Intuit Deals)**
+**D. Cross-Sell / Synergy Mechanics (Acquirer Deals)**
 
-18. **Addressable base definition**: How is the Intuit SAM (serviceable addressable market) defined? Which product user bases are included (QBO, Mailchimp, Credit Karma, TurboTax, etc.)? How are mutual/overlapping users deduplicated? (Finish reference: QBO paid users + Mailchimp, deduplicated for mutual users → total SBSG paid users → assumed SAM within ICP.)
+18. **Addressable base definition**: How is the Acquirer SAM (serviceable addressable market) defined? Which product user bases are included ([Core Product], Mailchimp, Credit Karma, TurboTax, etc.)? How are mutual/overlapping users deduplicated? (Finish reference: [Core Product] paid users + Mailchimp, deduplicated for mutual users → total SBSG paid users → assumed SAM within ICP.)
 
 19. **Attach rate model**: Is cross-sell penetration modeled via an **attach rate** (% of addressable base converted per period), a **CAC/spend model** (marketing budget → logos via cost-per-acquisition), or both? The recommended approach is to model both mechanisms and allow them to be toggled independently. (Finish reference: organic cross-sell via attach rate on the ecosystem base, plus paid cross-sell via marketing spend.)
 
-20. **Organic vs. inorganic add-on**: Is there a distinction between organic cross-sell (ecosystem integration / product bundling) and paid cross-sell (dedicated marketing spend targeting the Intuit base)? These have fundamentally different cost structures: organic add-on has near-zero marginal CAC; paid add-on has a real, measurable CAC. The model must separate them for unit economics to be meaningful. (Finish reference: explicit separation with distinct logo acquisition paths and cost tracking for each.)
+20. **Organic vs. inorganic add-on**: Is there a distinction between organic cross-sell (ecosystem integration / product bundling) and paid cross-sell (dedicated marketing spend targeting the Acquirer base)? These have fundamentally different cost structures: organic add-on has near-zero marginal CAC; paid add-on has a real, measurable CAC. The model must separate them for unit economics to be meaningful. (Finish reference: explicit separation with distinct logo acquisition paths and cost tracking for each.)
 
-21. **Penetration tracking**: Is cumulative penetration of the Intuit addressable base tracked as a KPI? What is the terminal penetration assumption? Penetration above 15–20% of SAM over a 5-year horizon should be flagged for IC discussion — it implies either a very strong product-market fit or an overly narrow SAM definition. (Finish reference: Penetration rate tracked as a memo line on the P&L.)
+21. **Penetration tracking**: Is cumulative penetration of the Acquirer addressable base tracked as a KPI? What is the terminal penetration assumption? Penetration above 15–20% of SAM over a 5-year horizon should be flagged for IC discussion — it implies either a very strong product-market fit or an overly narrow SAM definition. (Finish reference: Penetration rate tracked as a memo line on the P&L.)
 
 22. **Synergy modularity**: Can synergy revenue be cleanly toggled off to show the standalone deal? The recommended approach depends on the archetype:
     - **Modular** (prior deal pattern): Synergy revenue lives in Synergy_Forecast / Synergy_Waterfall. Synergy Switch in Control_Toggle zeros it out. Clean separation.
@@ -704,7 +704,7 @@ Model Tab (consolidation):
     ├── Gross Profit + Margin
     ├── Operating Expenses (G&A, S&M, R&D — personnel + non-personnel)
     ├── Integration Expenses (from Integration_Costs)
-    ├── BUC Impact
+    ├── BU Impact
     └── Other Metrics (CAC, LTV, LTV/CAC, ARPC — feeds UE_Dashboard)
 ```
 
@@ -775,7 +775,7 @@ The handoff doc for Phase 1 should specify which headcount mode to use.
 | Pre-LOI, Tier 1 seller model, no cube | No | Skip — use seller model assumptions with Phase 0 risk flags |
 | Post-LOI, company provides raw data | Yes | Run Phase 0.5 — this is the highest-value application |
 | Post-LOI, company provides summary data only | Partial | Run abbreviated Phase 0.5 — derive what's possible, mark gaps |
-| No seller model (Intuit builds from scratch) | Depends | If cube exists, Phase 0.5 is critical — the cube IS the basis for the model |
+| No seller model (Acquirer builds from scratch) | Depends | If cube exists, Phase 0.5 is critical — the cube IS the basis for the model |
 
 **Cube Analysis Methodology** (6 steps):
 
@@ -806,11 +806,11 @@ The handoff doc for Phase 1 should specify which headcount mode to use.
 
 **Iteration with Phase 0**: Phase 0.5 may run concurrently with Phase 0 (if the cube arrives alongside the seller model) or sequentially. If Phase 0.5 results contradict Phase 0 findings, the Corp Dev Manager should update the Risk Register to reflect the new evidence.
 
-### Phase 1: Intuit Layer Build
+### Phase 1: Acquirer Layer Build
 - **Agent mode**: Builder (formula construction, tab assembly)
 - **Input**: Signed-off Risk Register, Calibration tab (if available), seller model (if applicable), Control_Toggle assumptions from deal team
 - **Build order**: Dynamic_Time → Control_Toggle → Calibration (insert, do not modify) → [Archetype Revenue Engine] → Integration_Costs → Detailed_PL → BUC_Output → DCF → UE_Dashboard
-- **Output**: Working Excel model with all Intuit tabs
+- **Output**: Working Excel model with all Acquirer tabs
 - **Gate**: Zero formula errors. All integrity checks pass. Dashboard metrics match Detailed_PL. Assumption Validation Pairs (Calibration Section 6) populated and reviewed.
 - **Duration**: 2–5 agent sessions depending on model complexity
 
@@ -819,7 +819,7 @@ The handoff doc for Phase 1 should specify which headcount mode to use.
 **Status: Planned — not yet canonical.**
 
 - **Agent mode**: Builder (chart generation, PPTX assembly)
-- **Input**: Completed model, Intuit chart SKILL.md, deck structure doc
+- **Input**: Completed model, chart SKILL.md, deck structure doc
 - **Output**: PNG chart package + PPTX deck
 - **Gate**: All chart data traces to master data. All formatting passes QA gates (dimensions, colors, labels, negative conventions).
 - **Duration**: 3–6 agent sessions (charts are compute-intensive)
@@ -919,9 +919,9 @@ These are methodological observations from the Finish build. They are included a
 
 11. **INDEX-MATCH vs. CHOOSE for scenario selection**: The Finish model used INDEX-MATCH on a grid layout; the agent standard uses CHOOSE with inline values. Both work. INDEX-MATCH is more flexible for deals with dynamic case additions; CHOOSE is more auditable for agent-built models where case structure is fixed at build time. **Lesson**: The agent defaults to CHOOSE. When wrapping a team-built model that already uses INDEX-MATCH, the agent should not refactor the scenario mechanism — adapt to the existing convention.
 
-12. **Dedicated BUC Output tab is worth the real estate**: The Finish model separated BUC Impact into its own tab. This made the single most important number in the deal immediately findable by senior reviewers who don't want to scroll through a 200-row P&L. **Lesson**: BUC Output is now Tab 9 in the constant layer. Every deal model includes it.
+12. **Dedicated BUC Output tab is worth the real estate**: The Finish model separated BU Impact into its own tab. This made the single most important number in the deal immediately findable by senior reviewers who don't want to scroll through a 200-row P&L. **Lesson**: BUC Output is now Tab 9 in the constant layer. Every deal model includes it.
 
 ---
 
 *End of Model Specification v1.3*
-*Intuit Corp Dev*
+*[AcquirerCo] Corp Dev*

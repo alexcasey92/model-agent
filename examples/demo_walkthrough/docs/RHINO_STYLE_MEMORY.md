@@ -5,9 +5,9 @@ Source archive: `/Users/alex/Library/Mobile Documents/com~apple~CloudDocs/rhino_
 ## Extracted primitives
 
 - Fonts present in archive:
-  - `AvenirNextforINTUIT-Regular.otf`
-  - `AvenirNextforINTUIT-Medium.otf`
-  - `AvenirNextforINTUIT-Demi.otf`
+  - `Inter-Regular.otf`
+  - `Inter-Medium.otf`
+  - `Inter-Demi.otf`
 - Core chart palette from `SKILL.md` and chart generators:
   - `BLU #236CFF`
   - `ACT #6B6C72`

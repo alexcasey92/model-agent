@@ -37,7 +37,7 @@ Tracks which versions of each document work together. When updating one document
 
 | Document | Target Version | Depends On |
 |----------|---------------|-----------|
-| Phase 2 Charting Instructions | v1.0 | Intuit Chart Engine SKILL.md |
+| Phase 2 Charting Instructions | v1.0 | Acquirer Chart Engine SKILL.md |
 
 ---
 

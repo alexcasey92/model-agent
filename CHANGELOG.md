@@ -242,10 +242,10 @@ Ran the v1.3.14 zip + handoff through Codex (o3, xHigh) as an independent audit.
 
 ### Added — Gap Analysis Sprint (repo infrastructure + human-in-the-loop workflow)
 
-Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice, mk-knight23/AGENTS-COLLECTION, langchain-ai/langchain) against model-agent v1.3.12 to identify structural gaps. Filtered findings through the actual Intuit Corp Dev deal workflow to separate high-ROI additions from framework-scale infrastructure that doesn't apply to a single-domain tool.
+Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice, mk-knight23/AGENTS-COLLECTION, langchain-ai/langchain) against model-agent v1.3.12 to identify structural gaps. Filtered findings through the actual Acquirer Corp Dev deal workflow to separate high-ROI additions from framework-scale infrastructure that doesn't apply to a single-domain tool.
 
 - **CLAUDE.md** (88 lines): Agent session primer. Tells an AI agent what the repo is, where things are, what conventions are locked, and what to never do. Designed to be the first file read in any session. Covers repo layout, entry points by role, session workflow, locked conventions (IB color standard, sign conventions, number formats, Excel discipline), anti-patterns, and dev instructions. Replaces the need to read the full README for agent orientation.
-- **CONVENTIONS.md** (87 lines): Dual-use formatting quick-reference. Written so it can be handed to a BU Finance partner editing the model AND loaded as agent context. Covers color standard with "why it matters" explanation, number formats, negative conventions with right/wrong examples, sign convention table, unit rules, key structural rules (Control_Toggle, CHOOSE(), Dynamic_Time bridge, BUC Impact), and "If You're Editing the Model" section with 6 guidelines. Sources from Model Spec Section A2 but restructured for scan-ability.
+- **CONVENTIONS.md** (87 lines): Dual-use formatting quick-reference. Written so it can be handed to a BU Finance partner editing the model AND loaded as agent context. Covers color standard with "why it matters" explanation, number formats, negative conventions with right/wrong examples, sign convention table, unit rules, key structural rules (Control_Toggle, CHOOSE(), Dynamic_Time bridge, BU Impact), and "If You're Editing the Model" section with 6 guidelines. Sources from Model Spec Section A2 but restructured for scan-ability.
 - **"Resuming on a Human-Modified Workbook"** section in both Phase 1 builder docs: 5-point pre-build integrity scan for when the Corp Dev Manager or a BU Finance partner has edited the model between agent sessions. Checks: (1) recalc + error count comparison, (2) color compliance spot-check, (3) sign convention verification, (4) CHOOSE() formula integrity, (5) cross-sheet reference structural check. Includes log template for handoff docs. Escalation protocol if scan reveals significant structural damage.
 - **`.github/workflows/tests.yml`** (30 lines): CI workflow — runs pytest on push/PR to main, triggered only when `tools/` or `tests/` change. Python 3.11, installs from `tools/requirements.txt`.
 - **`.pre-commit-config.yaml`** (17 lines): Lightweight quality gates for Claude Code sessions. Hooks: trailing whitespace, merge conflict markers, JSON validation, YAML validation, ruff lint + format (scoped to `tools/` and `tests/` only).
@@ -491,7 +491,7 @@ Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice,
 ### Added
 - SaaS/Subscription archetype module — full 24-question interrogation framework with recommended waterfall architecture (from Project Finish analysis)
 - Calibration tab (Tab 8) — empirical reference layer bridging customer cube data to model assumptions
-- BUC Output tab (Tab 9) — dedicated presentation tab for BUC Impact
+- BUC Output tab (Tab 9) — dedicated presentation tab for BU Impact
 - Unit Economics Dashboard tab (Tab 10) — per-channel and per-segment unit economics consolidation
 - Phase 0.5: Customer Cube Analysis — conditional workflow phase for deriving model parameters from raw customer data
 - Cross-Sell Retention Uplift parameter — visible, scenario-toggleable retention uplift for cross-sell customers in Control_Toggle
@@ -499,7 +499,7 @@ Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice,
 
 ### Changed
 - Model Spec version bumped to v1.3
-- Intuit Constant Layer expanded from 7 tabs to 10 (7 core + 3 supporting)
+- Acquirer Constant Layer expanded from 7 tabs to 10 (7 core + 3 supporting)
 - Phase 1 build order updated to include Calibration, BUC_Output, and UE_Dashboard
 - Phase 3 audit checklist expanded with Calibration validation
 - SaaS/Subscription checklist replaced (was 6 questions, now 24-question framework)
@@ -531,7 +531,7 @@ Catalyst: Analyzed three external repos (shanraisshan/claude-code-best-practice,
 ## [1.0.0] — 2026-03-25
 
 ### Added
-- Model Specification v1 (`spec/model_spec_v1.md`) — reference architecture for all Intuit Corp Dev acquisition models
+- Model Specification v1 (`spec/model_spec_v1.md`) — reference architecture for all Acquirer Corp Dev acquisition models
 - Phase 0 Agent Instructions (`phase0_agent_instructions.md`) — dispatch-ready seller model interrogation agent
 - Planner Skill (`planner_skill/SKILL.md`) with reference documents for handoff templates, phase orchestration, and agent patterns
 - Example Planner handoffs from Project Rhino (Planner 5 and Planner 7)

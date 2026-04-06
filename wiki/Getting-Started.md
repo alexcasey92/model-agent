@@ -2,7 +2,7 @@
 
 ## What This Is
 
-The M&A Skill Stack is a set of structured instruction documents that AI agents read to build acquisition models for Intuit Corp Dev. It was built and validated across multiple real Intuit Corp Dev deal engagements spanning different archetypes (payments/deposits, SaaS) and codifies the team's methodology into a repeatable, AI-assisted workflow. Instead of starting from scratch on every deal, agents follow a proven playbook that catches common errors and enforces IB-quality standards.
+The M&A Skill Stack is a set of structured instruction documents that AI agents read to build acquisition models for Acquirer Corp Dev. It was built and validated across multiple real Acquirer Corp Dev deal engagements spanning different archetypes (payments/deposits, SaaS) and codifies the team's methodology into a repeatable, AI-assisted workflow. Instead of starting from scratch on every deal, agents follow a proven playbook that catches common errors and enforces IB-quality standards.
 
 ## How It Works (Plain English)
 
@@ -12,9 +12,9 @@ When a new deal arrives, a **Planner agent** coordinates the entire process. Thi
 
 **Phase 0.5 — Cube Analysis (when available).** If the deal team has access to raw customer data, a separate agent analyzes it to derive empirical retention curves, unit economics, and segment breakpoints. These feed into the model as the Calibration tab — so every key assumption has a data-backed benchmark. This phase is conditional and skipped when no customer-level data is available.
 
-**Phase 1 — Build.** A builder agent constructs the Intuit financial layer: the 10-tab architecture (7 core + 3 supporting) that wraps whatever seller model the advisors provided. This includes the Calibration reference layer, synergy or cohort-based revenue forecasting, integration costs, the combined P&L, BUC Output, a DCF, and the Unit Economics Dashboard. Everything maps through the fiscal year bridge (Aug–Jul) automatically.
+**Phase 1 — Build.** A builder agent constructs the Acquirer financial layer: the 10-tab architecture (7 core + 3 supporting) that wraps whatever seller model the advisors provided. This includes the Calibration reference layer, synergy or cohort-based revenue forecasting, integration costs, the combined P&L, BUC Output, a DCF, and the Unit Economics Dashboard. Everything maps through the fiscal year bridge (Aug–Jul) automatically.
 
-**Phase 2 — Charts & Deck (planned).** Phase 2 instructions are planned but not yet included in this release. The target workflow: separate agents generate chart PNGs following the Intuit design system, then assemble them into the IC deck with narratives and formatting.
+**Phase 2 — Charts & Deck (planned).** Phase 2 instructions are planned but not yet included in this release. The target workflow: separate agents generate chart PNGs following the corporate style, then assemble them into the IC deck with narratives and formatting.
 
 **Phase 3 — Audit.** An independent agent reviews the finished model and deck in adversarial mode — actively looking for formula errors, structural issues, and narrative inconsistencies. Phase 3 uses a two-tier architecture: a Continuous Audit Library (7 modular check suites) that runs after every meaningful model change throughout the deal lifecycle, and a Terminal IC Audit that adds deep structural stress testing, calibration validation, and narrative review before the model is marked IC-ready.
 
@@ -26,7 +26,7 @@ Each phase runs in a separate AI session so the agent is in the right mindset. T
 |----------|-----------|
 | [`CLAUDE.md`](../blob/master/CLAUDE.md) | Agent session primer. Read this first when starting a new AI session. Covers repo layout, locked conventions, session workflow, and anti-patterns. |
 | [`CONVENTIONS.md`](../blob/master/CONVENTIONS.md) | One-page formatting reference. Hand it to a BU Finance partner editing the model, or load it as agent context. Covers color standard, number formats, sign conventions, and editing guidelines. |
-| [`spec/model_spec_v1.md`](../blob/master/spec/model_spec_v1.md) | The reference architecture. Defines what a finished model must contain — tab structure, formatting, sign conventions, business type modules, Intuit policy constants. |
+| [`spec/model_spec_v1.md`](../blob/master/spec/model_spec_v1.md) | The reference architecture. Defines what a finished model must contain — tab structure, formatting, sign conventions, business type modules, Acquirer policy constants. |
 | [`instructions/phase0_agent_instructions.md`](../blob/master/instructions/phase0_agent_instructions.md) | Instructions for the Phase 0 seller model interrogation agent. Self-contained — the agent reads this and knows how to interrogate any seller model. |
 | [`instructions/phase05_cube_instructions.md`](../blob/master/instructions/phase05_cube_instructions.md) | Instructions for the Phase 0.5 cube analysis agent. Schema-agnostic workflow for deriving empirical parameters from raw customer data. Dispatch alongside the Model Spec. |
 | [`instructions/phase1_saas_builder.md`](../blob/master/instructions/phase1_saas_builder.md) | Instructions for the Phase 1 builder agent on SaaS/Subscription deals. 13-step build order from Dynamic_Time through UE_Dashboard with per-tab acceptance gates. |

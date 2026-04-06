@@ -25,7 +25,7 @@
 
 | Assumption | Value | Source |
 |-----------|-------|--------|
-| QBO US install base | 4.6M | Internal — BU Finance |
+| [Core Product] US install base | 4.6M | Internal — BU Finance |
 | Cross-sell penetration (Base) | 1.0% | Deal team estimate |
 | Revenue per converted customer | $1,200/yr | Seller model, validated |
 | Gross margin | 85% | Seller model |
