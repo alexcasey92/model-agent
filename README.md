@@ -2,6 +2,14 @@
 
 **A phase-based agent system for high-stakes spreadsheet-centric workflows.**
 
+<p align="center">
+  <img src="docs/images/demo_overview.png" alt="Workflow overview" width="720" />
+</p>
+
+<p align="center">
+  <img src="docs/images/demo_builder.png" alt="Phase 1 model build" width="720" />
+</p>
+
 ---
 
 ## The Problem
